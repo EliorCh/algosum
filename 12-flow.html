@@ -230,7 +230,7 @@
   </div>
 
   <p class="lead">
-    זה הפרק האחרון של הקורס. הבעיה: בהינתן רשת של צינורות עם קיבולות, כמה מים אפשר להעביר ממקור <span class="term">s</span> לבור <span class="term">t</span>?
+    זה הפרק האחרון של הקורס. הבעיה: בהינתן רשת של צינורות עם קיבולות, כמה מים אפשר להעביר ממקור \(s\) לבור \(t\)?
     <strong>המבט החדש:</strong> המסלולים ברשת מתנגשים על קשתות, ועלינו לאזן ביניהם. המפתח לכל מה שעובד פה הוא <strong>הגרף השיורי</strong> — צילום של "מה עוד אפשר להזרים".
     <strong>התוצאה המרכזית:</strong> זרימה מקסימלית = חתך מינימלי (משפט max-flow min-cut). שתי בעיות שונות לחלוטין, אותה תשובה.
   </p>
@@ -244,28 +244,28 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>רשת זרימה</div>
     <div class="box-body">
-      <p><strong>רשת זרימה</strong>: גרף מכוון <span class="term">G = (V, E)</span> עם:</p>
+      <p><strong>רשת זרימה</strong>: גרף מכוון \(G = (V, E)\) עם:</p>
       <ul>
-        <li><strong>פונקציית קיבול</strong> <span class="term">c: E → ℝ⁺</span> (קיבול כל קשת חיובי).</li>
-        <li>שני קודקודים מיוחדים: <strong>מקור</strong> <span class="term">s</span> ו<strong>בור</strong> <span class="term">t</span>.</li>
+        <li><strong>פונקציית קיבול</strong> \(c: E \to \mathbb{R}^{+}\) (קיבול כל קשת חיובי).</li>
+        <li>שני קודקודים מיוחדים: <strong>מקור</strong> \(s\) ו<strong>בור</strong> \(t\).</li>
       </ul>
 
-      <p><strong>פונקציית זרימה</strong> <span class="term">f: E → ℝ⁺</span> חוקית אם מקיימת:</p>
+      <p><strong>פונקציית זרימה</strong> \(f: E \to \mathbb{R}^{+}\) חוקית אם מקיימת:</p>
       <ol>
-        <li><strong>חוק הקיבול:</strong> <span class="term">0 ≤ f(e) ≤ c(e)</span> לכל קשת.</li>
-        <li><strong>שימור זרימה:</strong> לכל <span class="term">v ≠ s, t</span>: כמות הזרימה הנכנסת = כמות היוצאת.</li>
+        <li><strong>חוק הקיבול:</strong> \(0 \le f(e) \le c(e)\) לכל קשת.</li>
+        <li><strong>שימור זרימה:</strong> לכל \(v \neq s, t\): כמות הזרימה הנכנסת = כמות היוצאת.</li>
       </ol>
 
-      <p><strong>ערך הזרימה</strong> <span class="term">|f| = </span> זרימה יוצאת מ-<span class="term">s</span> פחות זרימה נכנסת ל-<span class="term">s</span>.</p>
-      <p><strong>בעיית הזרימה המקסימלית:</strong> מצא פונקציית זרימה <span class="term">f</span> שמקסמת את <span class="term">|f|</span>.</p>
+      <p><strong>ערך הזרימה</strong> \(|f| =\) זרימה יוצאת מ-\(s\) פחות זרימה נכנסת ל-\(s\).</p>
+      <p><strong>בעיית הזרימה המקסימלית:</strong> מצא פונקציית זרימה \(f\) שמקסמת את \(|f|\).</p>
     </div>
   </div>
 
   <div class="box warn">
     <div class="box-head"><span class="icon">⚠</span>הנחה טכנית — אין קשתות אנטי-מקבילות</div>
     <div class="box-body">
-      <p>בהגדרה הסטנדרטית של רשת זרימה דורשים שלא יהיו <strong>קשתות אנטי-מקבילות</strong> — כלומר אסור שגם <span class="term">(u,v)</span> וגם <span class="term">(v,u)</span> יהיו ב-<span class="term">E</span> בו-זמנית. הסיבה: זה מסבך את הגדרת הגרף השיורי (כי קשת אחורית של <span class="term">(u,v)</span> תהיה במקום שיש בו כבר קשת קדמית).</p>
-      <p><strong>פתרון:</strong> אם הגרף מכיל זוג אנטי-מקבילי, מוסיפים קודקוד-ביניים <span class="term">u'</span> ומחליפים <span class="term">(v,u)</span> ב-<span class="term">(v,u')</span> ו-<span class="term">(u',u)</span> עם אותו קיבול. עכשיו הגרף לא מכיל אנטי-מקבילים, אבל ה-max-flow נשמר.</p>
+      <p>בהגדרה הסטנדרטית של רשת זרימה דורשים שלא יהיו <strong>קשתות אנטי-מקבילות</strong> — כלומר אסור שגם \((u,v)\) וגם \((v,u)\) יהיו ב-\(E\) בו-זמנית. הסיבה: זה מסבך את הגדרת הגרף השיורי (כי קשת אחורית של \((u,v)\) תהיה במקום שיש בו כבר קשת קדמית).</p>
+      <p><strong>פתרון:</strong> אם הגרף מכיל זוג אנטי-מקבילי, מוסיפים קודקוד-ביניים \(u'\) ומחליפים \((v,u)\) ב-\((v,u')\) ו-\((u',u)\) עם אותו קיבול. עכשיו הגרף לא מכיל אנטי-מקבילים, אבל ה-max-flow נשמר.</p>
     </div>
   </div>
 
@@ -274,7 +274,7 @@
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>דוגמה: רשת זרימה עם זרימה חוקית</div>
     <div class="box-body">
-      <p>נתבונן ברשת קטנה עם 4 קודקודים <span class="term">s, a, b, t</span> ונראה זרימה חוקית של 12 יחידות:</p>
+      <p>נתבונן ברשת קטנה עם 4 קודקודים \(s, a, b, t\) ונראה זרימה חוקית של 12 יחידות:</p>
 
       <div style="text-align:center; margin: 12px 0;">
         <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
@@ -323,11 +323,11 @@
         </svg>
       </div>
 
-      <p><strong>הפורמט בכל קשת:</strong> <span class="term">f(e) / c(e)</span> — זרימה נוכחית / קיבול.</p>
+      <p><strong>הפורמט בכל קשת:</strong> \(f(e) / c(e)\) — זרימה נוכחית / קיבול.</p>
       <ul>
-        <li><strong>שימור זרימה</strong> ב-<span class="term">a</span>: נכנס 8, יוצא 8+0=8. ✓</li>
-        <li><strong>שימור זרימה</strong> ב-<span class="term">b</span>: נכנס 4+0=4, יוצא 4. ✓</li>
-        <li><strong>ערך הזרימה</strong>: יוצא מ-<span class="term">s</span>: <span class="term">8+4 = 12</span>. נכנס ל-<span class="term">t</span>: <span class="term">8+4 = 12</span>. ✓</li>
+        <li><strong>שימור זרימה</strong> ב-\(a\): נכנס 8, יוצא 8+0=8. ✓</li>
+        <li><strong>שימור זרימה</strong> ב-\(b\): נכנס 4+0=4, יוצא 4. ✓</li>
+        <li><strong>ערך הזרימה</strong>: יוצא מ-\(s\): \(8+4 = 12\). נכנס ל-\(t\): \(8+4 = 12\). ✓</li>
       </ul>
       <p><strong>זאת לא הזרימה המקסימלית!</strong> נראה בהמשך איך לשפר באמצעות הגרף השיורי.</p>
     </div>
@@ -336,12 +336,12 @@
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>הגדרה</div>
     <div class="box-body">
-      <p>בהינתן רשת <span class="term">G</span> וזרימה <span class="term">f</span>, ה<strong>גרף השיורי</strong> <span class="term">G_f</span> מתאר "כמה עוד אפשר להזרים":</p>
+      <p>בהינתן רשת \(G\) וזרימה \(f\), ה<strong>גרף השיורי</strong> <span class="term">G_f</span> מתאר "כמה עוד אפשר להזרים":</p>
       <ul>
-        <li>אם <span class="term">f(u,v) &lt; c(u,v)</span>: יש קשת קדמית <span class="term">(u,v)</span> ב-<span class="term">G_f</span> עם קיבול <em>שיורי</em> <span class="term">c(u,v) - f(u,v)</span>.</li>
-        <li>אם <span class="term">f(u,v) &gt; 0</span>: יש קשת אחורית <span class="term">(v,u)</span> ב-<span class="term">G_f</span> עם קיבול <span class="term">f(u,v)</span> — "אפשר לבטל זרימה קיימת".</li>
+        <li>אם \(f(u,v) &lt; c(u,v)\): יש קשת קדמית \((u,v)\) ב-<span class="term">G_f</span> עם קיבול <em>שיורי</em> \(c(u,v) - f(u,v)\).</li>
+        <li>אם \(f(u,v) &gt; 0\): יש קשת אחורית \((v,u)\) ב-<span class="term">G_f</span> עם קיבול \(f(u,v)\) — "אפשר לבטל זרימה קיימת".</li>
       </ul>
-      <p><strong>נקודה מהותית:</strong> הקשתות האחוריות לא מופיעות ב-<span class="term">G</span> המקורי! הן מציינות אפשרות לחזור בנו ממה שכבר הזרמנו. זה הטריק שעושה את כל ההבדל.</p>
+      <p><strong>נקודה מהותית:</strong> הקשתות האחוריות לא מופיעות ב-\(G\) המקורי! הן מציינות אפשרות לחזור בנו ממה שכבר הזרמנו. זה הטריק שעושה את כל ההבדל.</p>
     </div>
   </div>
 
@@ -411,10 +411,10 @@
       <ul>
         <li><strong>אפור דק:</strong> קשתות קדמיות עם קיבול שיורי קטן (כמעט רוויות)</li>
         <li><strong>ירוק עבה:</strong> קשתות קדמיות עם קיבול שיורי גדול — יש איפה לזרום</li>
-        <li><strong>אדום מקווקו:</strong> קשתות אחוריות חדשות שלא קיימות ב-<span class="term">G</span> המקורי — מאפשרות "ביטול" זרימה קיימת</li>
+        <li><strong>אדום מקווקו:</strong> קשתות אחוריות חדשות שלא קיימות ב-\(G\) המקורי — מאפשרות "ביטול" זרימה קיימת</li>
       </ul>
 
-      <p><strong>מסלול משפר!</strong> בגרף השיורי קיים מסלול <span class="term">s → b → a → ... → t</span>? לא במקרה זה. אבל יש מסלול <span class="term">s → a → b → t</span> דרך הקשת הירוקה <span class="term">(a,b)</span>! קיבול שיורי מינימלי: <span class="term">min(2, 15, 6) = 2</span>. נגדיל את הזרימה ב-2 יחידות, ונקבל <span class="term">|f| = 14</span>.</p>
+      <p><strong>מסלול משפר!</strong> בגרף השיורי קיים מסלול \(s \to b \to a \to ... \to t\)? לא במקרה זה. אבל יש מסלול \(s \to a \to b \to t\) דרך הקשת הירוקה \((a,b)\)! קיבול שיורי מינימלי: \(\min (2, 15, 6) = 2\). נגדיל את הזרימה ב-2 יחידות, ונקבל \(|f| = 14\).</p>
     </div>
   </div>
 
@@ -423,8 +423,8 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>הרעיון</div>
     <div class="box-body">
-      <p>נתחיל מזרימה אפסית. כל עוד יש <strong>מסלול משפר</strong> (augmenting path) מ-<span class="term">s</span> ל-<span class="term">t</span> בגרף השיורי, נגדיל את הזרימה לאורך המסלול.</p>
-      <p>הגדלה: לאורך המסלול המשפר, יש קיבול שיורי מינימלי <span class="term">b</span>. נוסיף <span class="term">b</span> לכל קשת קדמית במסלול ונחסיר <span class="term">b</span> מכל קשת אחורית.</p>
+      <p>נתחיל מזרימה אפסית. כל עוד יש <strong>מסלול משפר</strong> (augmenting path) מ-\(s\) ל-\(t\) בגרף השיורי, נגדיל את הזרימה לאורך המסלול.</p>
+      <p>הגדלה: לאורך המסלול המשפר, יש קיבול שיורי מינימלי \(b\). נוסיף \(b\) לכל קשת קדמית במסלול ונחסיר \(b\) מכל קשת אחורית.</p>
       <p>כשאין יותר מסלול משפר ← סיימנו, הזרימה מקסימלית.</p>
     </div>
   </div>
@@ -444,28 +444,28 @@
     return f
 </code></pre>
 
-  <p><strong>איך מוצאים מסלול משפר?</strong> BFS על הגרף השיורי. כל קודקוד נגיש מ-<span class="term">s</span> דרך קשתות עם קיבול שיורי <span class="term">&gt; 0</span> — אם <span class="term">t</span> נגיש, יש מסלול.</p>
+  <p><strong>איך מוצאים מסלול משפר?</strong> BFS על הגרף השיורי. כל קודקוד נגיש מ-\(s\) דרך קשתות עם קיבול שיורי \(&gt; 0\) — אם \(t\) נגיש, יש מסלול.</p>
 
   <h2>משפט max-flow min-cut</h2>
 
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>הגדרת חתך ברשת זרימה</div>
     <div class="box-body">
-      <p><strong>חתך s-t</strong>: חלוקה של <span class="term">V</span> לשתי קבוצות <span class="term">S, T</span> כך ש-<span class="term">s ∈ S</span> ו-<span class="term">t ∈ T</span>.</p>
-      <p><strong>קיבול החתך:</strong> סכום הקיבולות של הקשתות שיוצאות מ-<span class="term">S</span> ל-<span class="term">T</span>:</p>
+      <p><strong>חתך s-t</strong>: חלוקה של \(V\) לשתי קבוצות \(S, T\) כך ש-\(s \in S\) ו-\(t \in T\).</p>
+      <p><strong>קיבול החתך:</strong> סכום הקיבולות של הקשתות שיוצאות מ-\(S\) ל-\(T\):</p>
       $$c(S,T) = \sum_{u \in S, v \in T, (u,v) \in E} c(u,v)$$
-      <p><strong>חתך מינימלי:</strong> חתך <span class="term">(S,T)</span> שעבורו <span class="term">c(S,T)</span> מינימלי.</p>
+      <p><strong>חתך מינימלי:</strong> חתך \((S,T)\) שעבורו \(c(S,T)\) מינימלי.</p>
     </div>
   </div>
 
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>המשפט המרכזי</div>
     <div class="box-body">
-      <p><strong>שלוש טענות שקולות עבור זרימה <span class="term">f</span>:</strong></p>
+      <p><strong>שלוש טענות שקולות עבור זרימה \(f\):</strong></p>
       <ol>
-        <li><span class="term">f</span> זרימה מקסימלית.</li>
+        <li>\(f\) זרימה מקסימלית.</li>
         <li>אין מסלול משפר ב-<span class="term">G_f</span>.</li>
-        <li>קיים חתך <span class="term">(S, T)</span> כך ש-<span class="term">|f| = c(S, T)</span>.</li>
+        <li>קיים חתך \((S, T)\) כך ש-\(|f| = c(S, T)\).</li>
       </ol>
       <p>במילים: <strong>ערך הזרימה המקסימלית = קיבול החתך המינימלי</strong>.</p>
     </div>
@@ -474,9 +474,9 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>נכונות והוכחה (סקיצה)</div>
     <div class="box-body">
-      <p><strong>1 גורר 2:</strong> אם <span class="term">f</span> מקסימלית, לא יכולה להיות שיפור אפשרי, אז אין מסלול משפר.</p>
-      <p><strong>2 גורר 3:</strong> אם אין מסלול משפר ב-<span class="term">G_f</span>, נסמן <span class="term">S = {v : v נגיש מ-s ב-G_f}</span>. אז <span class="term">t ∉ S</span> (אחרת היה מסלול). נחשיב את <span class="term">(S, V\S)</span> חתך. כל קשת <span class="term">(u, v)</span> עם <span class="term">u ∈ S, v ∉ S</span> חייבת להיות <em>רוויה</em> (<span class="term">f(u,v) = c(u,v)</span>) אחרת היה אפשר להמשיך ל-<span class="term">v</span>. לכן <span class="term">|f| = c(S, V\S)</span>.</p>
-      <p><strong>3 גורר 1:</strong> כל זרימה חסומה ע״י כל חתך (זרם דרך החתך = ערך הזרימה). אם <span class="term">|f| = c(S,T)</span> והחתך הזה מינימלי, הזרימה מקסימלית. ∎</p>
+      <p><strong>1 גורר 2:</strong> אם \(f\) מקסימלית, לא יכולה להיות שיפור אפשרי, אז אין מסלול משפר.</p>
+      <p><strong>2 גורר 3:</strong> אם אין מסלול משפר ב-<span class="term">G_f</span>, נסמן <span class="term">S = {v : v נגיש מ-s ב-G_f}</span>. אז \(t \notin S\) (אחרת היה מסלול). נחשיב את \((S, V\setminus S)\) חתך. כל קשת \((u, v)\) עם \(u \in S, v \notin S\) חייבת להיות <em>רוויה</em> (\(f(u,v) = c(u,v)\)) אחרת היה אפשר להמשיך ל-\(v\). לכן \(|f| = c(S, V\setminus S)\).</p>
+      <p><strong>3 גורר 1:</strong> כל זרימה חסומה ע״י כל חתך (זרם דרך החתך = ערך הזרימה). אם \(|f| = c(S,T)\) והחתך הזה מינימלי, הזרימה מקסימלית. ∎</p>
     </div>
   </div>
 
@@ -489,7 +489,7 @@
       <ol>
         <li><strong>האם כל ריצה עוצרת?</strong> אם הקיבולות שלמים — כן. כל איטרציה מוסיפה לפחות 1 לזרימה, ומהקיבול חסום. אם הקיבולות רציונליים — אפשר להכפיל במכנה משותף ולחזור לשלמים. אם הקיבולות אי-רציונליים — <em>אפשר שלא יעצור!</em></li>
         <li><strong>אם הריצה עוצרת, האם היא מוצאת זרימה מקסימלית?</strong> כן — זאת בדיוק טענה "2 גורר 1" של max-flow min-cut: אם אין מסלול משפר אז הזרימה מקסימלית.</li>
-        <li><strong>כמה איטרציות יידרשו?</strong> תלוי בגודל הזרימה המקסימלית. גבול עליון: <span class="term">O(|f*|)</span>, כי כל איטרציה מוסיפה לפחות 1.</li>
+        <li><strong>כמה איטרציות יידרשו?</strong> תלוי בגודל הזרימה המקסימלית. גבול עליון: \(O(|f^*|)\), כי כל איטרציה מוסיפה לפחות 1.</li>
         <li><strong>האם יש דוגמה רעה?</strong> כן. גרף עם 4 קודקודים וקיבולות M, M, 1, M, M (כאשר M גדול): עם בחירה גרועה של מסלולים משפרים, האלגוריתם יעבור 2M איטרציות בלי צורך. זאת הסיבה ל-Edmonds-Karp.</li>
       </ol>
     </div>
@@ -498,9 +498,9 @@
   <div class="box warn">
     <div class="box-head"><span class="icon">⚠</span>תלות בקיבולות</div>
     <div class="box-body">
-      <p><strong>סיבוכיות גרועה:</strong> <span class="term">O(|E| · max-flow)</span>. במילים: בכל איטרציה מוצאים מסלול ב-<span class="term">O(|E|)</span>, ומספר האיטרציות חסום ב-max-flow.</p>
+      <p><strong>סיבוכיות גרועה:</strong> <span class="term">O(|E| · max-flow)</span>. במילים: בכל איטרציה מוצאים מסלול ב-\(O(|E|)\), ומספר האיטרציות חסום ב-max-flow.</p>
       <p>אם הקיבולות גדולות (אקספוננציאליות בגודל הקלט) — האלגוריתם פסאודו-פולינומי.</p>
-      <p><strong>פתרון: אלגוריתם Edmonds-Karp.</strong> כש-Ford-Fulkerson משתמש ב-BFS למציאת מסלול משפר (קצר ביותר במספר קשתות), הסיבוכיות הופכת <span class="term">O(|V| · |E|²)</span> — לחלוטין פולינומית.</p>
+      <p><strong>פתרון: אלגוריתם Edmonds-Karp.</strong> כש-Ford-Fulkerson משתמש ב-BFS למציאת מסלול משפר (קצר ביותר במספר קשתות), הסיבוכיות הופכת \(O(|V| \cdot |E|^{2})\) — לחלוטין פולינומית.</p>
     </div>
   </div>
 
@@ -510,15 +510,15 @@
     <div class="box-head"><span class="icon">📘</span>הרעיון</div>
     <div class="box-body">
       <p>Edmonds-Karp הוא בדיוק Ford-Fulkerson עם <strong>אבחנה אחת חיונית</strong>: בכל איטרציה בוחרים את המסלול המשפר ה<em>קצר ביותר</em> (במספר קשתות). זאת אומרת — משתמשים ב-BFS במקום DFS למציאת המסלול בגרף השיורי.</p>
-      <p><strong>השינוי הקטן הזה משנה את הסיבוכיות באופן דרמטי</strong> — מ-<span class="term">O(|E| · max-flow)</span> (פסאודו-פולינומי) ל-<span class="term">O(|V| · |E|²)</span> (פולינומי לחלוטין).</p>
+      <p><strong>השינוי הקטן הזה משנה את הסיבוכיות באופן דרמטי</strong> — מ-<span class="term">O(|E| · max-flow)</span> (פסאודו-פולינומי) ל-\(O(|V| \cdot |E|^{2})\) (פולינומי לחלוטין).</p>
     </div>
   </div>
 
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>טענת הסיבוכיות</div>
     <div class="box-body">
-      <p><strong>טענה:</strong> בריצת Edmonds-Karp, מספר האיטרציות חסום ע״י <span class="term">O(|V| · |E|)</span>.</p>
-      <p><strong>למה <span class="term">O(|V|·|E|²)</span> סה״כ?</strong> כל איטרציה: BFS ב-<span class="term">O(|V| + |E|) = O(|E|)</span>. מספר איטרציות: <span class="term">O(|V|·|E|)</span>. סה״כ: <span class="term">O(|V|·|E|²)</span>.</p>
+      <p><strong>טענה:</strong> בריצת Edmonds-Karp, מספר האיטרציות חסום ע״י \(O(|V| \cdot |E|)\).</p>
+      <p><strong>למה \(O(|V|\cdot |E|^{2})\) סה״כ?</strong> כל איטרציה: BFS ב-\(O(|V| + |E|) = O(|E|)\). מספר איטרציות: \(O(|V|\cdot |E|)\). סה״כ: \(O(|V|\cdot |E|^{2})\).</p>
     </div>
   </div>
 
@@ -527,10 +527,10 @@
     <div class="box-body">
       <p>שני שלבי הטיעון:</p>
       <ol>
-        <li><strong>מרחקים גדלים מונוטונית:</strong> אם נסמן <span class="term">δ_f(s, v)</span> = המרחק בגרף השיורי <span class="term">G_f</span> מ-<span class="term">s</span> ל-<span class="term">v</span> (מספר קשתות), אז <span class="term">δ_f(s, v)</span> לא יורד במהלך הריצה (יכול רק לעלות או להישאר).</li>
-        <li><strong>קשת קריטית נסתמת ≤ |V|/2 פעמים:</strong> קשת <span class="term">(u, v)</span> נקראת "קריטית" באיטרציה אם היא הקשת בעלת הקיבול השיורי המינימלי במסלול המשפר. בכל פעם שקשת הופכת קריטית, <span class="term">δ_f(s, u)</span> גדל ב-2 לפחות עד שהיא הופכת קריטית שוב.</li>
+        <li><strong>מרחקים גדלים מונוטונית:</strong> אם נסמן \(\delta \_f(s, v)\) = המרחק בגרף השיורי <span class="term">G_f</span> מ-\(s\) ל-\(v\) (מספר קשתות), אז \(\delta \_f(s, v)\) לא יורד במהלך הריצה (יכול רק לעלות או להישאר).</li>
+        <li><strong>קשת קריטית נסתמת ≤ |V|/2 פעמים:</strong> קשת \((u, v)\) נקראת "קריטית" באיטרציה אם היא הקשת בעלת הקיבול השיורי המינימלי במסלול המשפר. בכל פעם שקשת הופכת קריטית, \(\delta \_f(s, u)\) גדל ב-2 לפחות עד שהיא הופכת קריטית שוב.</li>
       </ol>
-      <p>מהאמור: כל קשת קריטית לכל היותר <span class="term">|V|/2</span> פעמים. יש <span class="term">|E|</span> קשתות. סה״כ <span class="term">O(|V|·|E|)</span> איטרציות. ∎</p>
+      <p>מהאמור: כל קשת קריטית לכל היותר \(|V|/2\) פעמים. יש \(|E|\) קשתות. סה״כ \(O(|V|\cdot |E|)\) איטרציות. ∎</p>
     </div>
   </div>
 
@@ -543,11 +543,11 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">flow · using the theorem</span>
-          <p>נתונה רשת זרימה <span class="term">G</span> עם 4 קודקודים: <span class="term">s, a, b, t</span>. קיבולות:</p>
+          <p>נתונה רשת זרימה \(G\) עם 4 קודקודים: \(s, a, b, t\). קיבולות:</p>
           <ul>
-            <li><span class="term">c(s,a) = 10, c(s,b) = 5</span></li>
-            <li><span class="term">c(a,b) = 15, c(a,t) = 10</span></li>
-            <li><span class="term">c(b,t) = 10</span></li>
+            <li>\(c(s,a) = 10, c(s,b) = 5\)</li>
+            <li>\(c(a,b) = 15, c(a,t) = 10\)</li>
+            <li>\(c(b,t) = 10\)</li>
           </ul>
           <p>מצא את הזרימה המקסימלית והוכח שהיא מקסימלית.</p>
         </div>
@@ -556,24 +556,24 @@
 
           <div class="step">
             <div class="step-label">שלב 1 · הרצת Ford-Fulkerson</div>
-            <p><strong>איטרציה 1:</strong> מסלול משפר <span class="term">s → a → t</span> בקיבול שיורי <span class="term">min(10, 10) = 10</span>. עדכון: <span class="term">f(s,a)=10, f(a,t)=10</span>. ערך: 10.</p>
-            <p><strong>איטרציה 2:</strong> מסלול משפר <span class="term">s → b → t</span> בקיבול שיורי <span class="term">min(5, 10) = 5</span>. עדכון: <span class="term">f(s,b)=5, f(b,t)=5</span>. ערך: 15.</p>
-            <p><strong>איטרציה 3:</strong> ב-<span class="term">G_f</span> אין יותר מסלול מ-<span class="term">s</span> ל-<span class="term">t</span> (הקשתות מ-<span class="term">s</span> רוויות, אין דרך לעקוף). האלגוריתם עוצר.</p>
+            <p><strong>איטרציה 1:</strong> מסלול משפר \(s \to a \to t\) בקיבול שיורי \(\min (10, 10) = 10\). עדכון: \(f(s,a)=10, f(a,t)=10\). ערך: 10.</p>
+            <p><strong>איטרציה 2:</strong> מסלול משפר \(s \to b \to t\) בקיבול שיורי \(\min (5, 10) = 5\). עדכון: \(f(s,b)=5, f(b,t)=5\). ערך: 15.</p>
+            <p><strong>איטרציה 3:</strong> ב-<span class="term">G_f</span> אין יותר מסלול מ-\(s\) ל-\(t\) (הקשתות מ-\(s\) רוויות, אין דרך לעקוף). האלגוריתם עוצר.</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 2 · זיהוי החתך המינימלי</div>
-            <p>נגדיר <span class="term">S = {v : v נגיש מ-s ב-G_f}</span>. כיוון שכל הקשתות מ-<span class="term">s</span> רוויות (<span class="term">f=c</span>), אין קשת קדמית מ-<span class="term">s</span> ב-<span class="term">G_f</span>. אז <span class="term">S = {s}</span>.</p>
-            <p><strong>החתך:</strong> <span class="term">(S, V\S) = ({s}, {a, b, t})</span>. קיבולו: <span class="term">c(s,a) + c(s,b) = 10 + 5 = 15</span>.</p>
+            <p>נגדיר <span class="term">S = {v : v נגיש מ-s ב-G_f}</span>. כיוון שכל הקשתות מ-\(s\) רוויות (\(f=c\)), אין קשת קדמית מ-\(s\) ב-<span class="term">G_f</span>. אז \(S = \{s\}\).</p>
+            <p><strong>החתך:</strong> \((S, V\setminus S) = (\{s\}, \{a, b, t\})\). קיבולו: \(c(s,a) + c(s,b) = 10 + 5 = 15\).</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 3 · הוכחה</div>
-            <p><span class="term">|f| = 15 = c(S, T)</span>. מטענה "3 גורר 1" של max-flow min-cut: <span class="term">f</span> זרימה מקסימלית. ∎</p>
+            <p>\(|f| = 15 = c(S, T)\). מטענה "3 גורר 1" של max-flow min-cut: \(f\) זרימה מקסימלית. ∎</p>
           </div>
 
           <div class="final-answer">
-            זרימה מקסימלית: 15. החתך המינימלי: <span class="term">({s}, {a, b, t})</span> בקיבול 15. שני הערכים שווים — אישור למשפט.
+            זרימה מקסימלית: 15. החתך המינימלי: \((\{s\}, \{a, b, t\})\) בקיבול 15. שני הערכים שווים — אישור למשפט.
           </div>
         </div>
       </div>
@@ -586,7 +586,7 @@
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>דוגמה ויזואלית — שיבוץ סטודנטים לחדרים</div>
     <div class="box-body">
-      <p>3 סטודנטים <span class="term">A, B, C</span> ו-3 חדרים <span class="term">1, 2, 3</span>. כל סטודנט מסכים לרק חלק מהחדרים. נחפש שיבוץ מקסימלי.</p>
+      <p>3 סטודנטים \(A, B, C\) ו-3 חדרים \(1, 2, 3\). כל סטודנט מסכים לרק חלק מהחדרים. נחפש שיבוץ מקסימלי.</p>
 
       <div style="text-align:center; margin: 12px 0;">
         <svg viewBox="0 0 540 240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
@@ -645,22 +645,22 @@
         </svg>
       </div>
 
-      <p><strong>תוצאה:</strong> זרימה מקסימלית = 3 = התאמה מושלמת. הסטודנטים שובצו ל-A→1, B→2, C→3. כל הקיבולות מ-<span class="term">s</span> ול-<span class="term">t</span> רוויות, כך שאי-אפשר לשפר.</p>
+      <p><strong>תוצאה:</strong> זרימה מקסימלית = 3 = התאמה מושלמת. הסטודנטים שובצו ל-A→1, B→2, C→3. כל הקיבולות מ-\(s\) ול-\(t\) רוויות, כך שאי-אפשר לשפר.</p>
     </div>
   </div>
 
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>מ-מתאמ ל-זרימה</div>
     <div class="box-body">
-      <p>נתון גרף דו-צדדי <span class="term">G = (L ∪ R, E)</span>. <strong>התאמה</strong> (matching): תת-קבוצה של קשתות שאין שתיים שחולקות קודקוד.</p>
-      <p><strong>אלגוריתם:</strong> בנה רשת זרימה <span class="term">G'</span>:</p>
+      <p>נתון גרף דו-צדדי \(G = (L \cup R, E)\). <strong>התאמה</strong> (matching): תת-קבוצה של קשתות שאין שתיים שחולקות קודקוד.</p>
+      <p><strong>אלגוריתם:</strong> בנה רשת זרימה \(G'\):</p>
       <ul>
-        <li>הוסף מקור <span class="term">s</span> וקשתות <span class="term">s → ℓ</span> בקיבול 1 לכל <span class="term">ℓ ∈ L</span>.</li>
-        <li>שמור על הקשתות בין <span class="term">L</span> ו-<span class="term">R</span>, כיוון לפי <span class="term">L → R</span> בקיבול 1.</li>
-        <li>הוסף בור <span class="term">t</span> וקשתות <span class="term">r → t</span> בקיבול 1 לכל <span class="term">r ∈ R</span>.</li>
+        <li>הוסף מקור \(s\) וקשתות \(s \to \ell\) בקיבול 1 לכל \(\ell \in L\).</li>
+        <li>שמור על הקשתות בין \(L\) ו-\(R\), כיוון לפי \(L \to R\) בקיבול 1.</li>
+        <li>הוסף בור \(t\) וקשתות \(r \to t\) בקיבול 1 לכל \(r \in R\).</li>
       </ul>
-      <p>הרץ Ford-Fulkerson על <span class="term">G'</span>. הזרימה המקסימלית = גודל ההתאמה המקסימלית.</p>
-      <p>סיבוכיות: <span class="term">O(V · E)</span> כי הזרימה המקסימלית חסומה על-ידי <span class="term">|L|</span>.</p>
+      <p>הרץ Ford-Fulkerson על \(G'\). הזרימה המקסימלית = גודל ההתאמה המקסימלית.</p>
+      <p>סיבוכיות: \(O(V \cdot E)\) כי הזרימה המקסימלית חסומה על-ידי \(|L|\).</p>
     </div>
   </div>
 
@@ -670,10 +670,10 @@
     <div class="box-head"><span class="icon">📌</span>סיכום זרימה</div>
     <div class="box-body">
       <ul>
-        <li><strong>בעיה:</strong> זרימה <span class="term">f</span> חוקית (קיבול + שימור) שמקסמת <span class="term">|f|</span>.</li>
+        <li><strong>בעיה:</strong> זרימה \(f\) חוקית (קיבול + שימור) שמקסמת \(|f|\).</li>
         <li><strong>גרף שיורי <span class="term">G_f</span>:</strong> מתאר "כמה עוד אפשר להזרים" + "מה אפשר לבטל".</li>
         <li><strong>Ford-Fulkerson:</strong> שיפור איטרטיבי דרך מסלולים משפרים. <span class="term">O(|E|·max-flow)</span> פסאודו-פולינומי.</li>
-        <li><strong>Edmonds-Karp:</strong> Ford-Fulkerson עם BFS. <span class="term">O(|V|·|E|²)</span> פולינומי.</li>
+        <li><strong>Edmonds-Karp:</strong> Ford-Fulkerson עם BFS. \(O(|V|\cdot |E|^{2})\) פולינומי.</li>
         <li><strong>max-flow min-cut:</strong> זרימה מקסימלית = קיבול חתך מינימלי. שלוש טענות שקולות.</li>
         <li><strong>שימוש:</strong> התאמה מקסימלית בגרף דו-צדדי. כל בעיה של "הזרמה" מסוג כלשהו ← נמדל כרשת.</li>
       </ul>

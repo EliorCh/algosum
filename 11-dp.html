@@ -256,21 +256,21 @@
     </div>
   </div>
 
-  <h2>יישום 1 — מקדמים בינומיים <span class="term">C(n,k)</span></h2>
+  <h2>יישום 1 — מקדמים בינומיים \(C(n,k)\)</h2>
 
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>הבעיה</div>
     <div class="box-body">
-      <p><strong>הגדרה:</strong> <span class="term">C(n, k)</span> = מספר הדרכים לבחור <span class="term">k</span> פריטים מתוך <span class="term">n</span>.</p>
+      <p><strong>הגדרה:</strong> \(C(n, k)\) = מספר הדרכים לבחור \(k\) פריטים מתוך \(n\).</p>
       <p><strong>נוסחה רקורסיבית:</strong> כל פריט בחירה — או נכלל או לא:</p>
       $$C(n, k) = C(n-1, k-1) + C(n-1, k)$$
-      <p><strong>תנאי קצה:</strong> <span class="term">C(n, 0) = C(n, n) = 1</span>.</p>
+      <p><strong>תנאי קצה:</strong> \(C(n, 0) = C(n, n) = 1\).</p>
 
       <p><strong>אלגוריתם רקורסיבי נאיבי:</strong></p>
       <pre style="margin-top:6px;"><code class="language-plaintext">C(n, k):
     if k = 0 or k = n: return 1
     return C(n-1, k-1) + C(n-1, k)</code></pre>
-      <p>סיבוכיות: <span class="term">O(2ⁿ)</span> — עץ רקורסיה גדל אקספוננציאלית.</p>
+      <p>סיבוכיות: \(O(2^{n})\) — עץ רקורסיה גדל אקספוננציאלית.</p>
 
       <p><strong>אלגוריתם DP:</strong></p>
       <pre style="margin-top:6px;"><code class="language-plaintext">C-DP(n, k):
@@ -281,7 +281,7 @@
         for j = 1 to min(i-1, k):
             C[i, j] = C[i-1, j-1] + C[i-1, j]
     return C[n, k]</code></pre>
-      <p>סיבוכיות: <span class="term">O(n · k)</span> בזמן ובזיכרון. ניתן לשפר לזיכרון <span class="term">O(k)</span> ע״י שמירת רק שורה קודמת.</p>
+      <p>סיבוכיות: \(O(n \cdot k)\) בזמן ובזיכרון. ניתן לשפר לזיכרון \(O(k)\) ע״י שמירת רק שורה קודמת.</p>
     </div>
   </div>
 
@@ -290,7 +290,7 @@
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>הבעיה</div>
     <div class="box-body">
-      <p><strong>קלט:</strong> שתי מחרוזות <span class="term">X = x₁x₂...xₘ</span> ו-<span class="term">Y = y₁y₂...yₙ</span>.</p>
+      <p><strong>קלט:</strong> שתי מחרוזות \(X = x_{1}x_{2}...x_{m}\) ו-\(Y = y_{1}y_{2}...y_{n}\).</p>
       <p><strong>פלט:</strong> הסדרה הארוכה ביותר שמופיעה כתת-סדרה (לא בהכרח רציפה) ב<em>שתי</em> המחרוזות.</p>
       <p><strong>דוגמה:</strong> <span class="term">X = "ABCBDAB"</span>, <span class="term">Y = "BDCAB"</span>. LCS אפשרי: <span class="term">"BCAB"</span> או <span class="term">"BDAB"</span> — שניהם באורך 4.</p>
     </div>
@@ -299,13 +299,13 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>נוסחת הרקורסיה</div>
     <div class="box-body">
-      <p>נסמן <span class="term">L(i, j)</span> = אורך LCS של <span class="term">x₁...xᵢ</span> ו-<span class="term">y₁...yⱼ</span>.</p>
-      <p>שתי אפשרויות בהינתן הזוג <span class="term">(xᵢ, yⱼ)</span>:</p>
+      <p>נסמן \(L(i, j)\) = אורך LCS של \(x_{1}...x_{i}\) ו-\(y_{1}...y_{j}\).</p>
+      <p>שתי אפשרויות בהינתן הזוג \((x_{i}, y_{j})\):</p>
       <ul>
-        <li><strong>אם <span class="term">xᵢ = yⱼ</span>:</strong> שני התווים שווים, נצרף אותם ל-LCS. <span class="term">L(i, j) = L(i-1, j-1) + 1</span>.</li>
-        <li><strong>אחרת:</strong> ה-LCS לא יכול לכלול גם <span class="term">xᵢ</span> וגם <span class="term">yⱼ</span> בו-זמנית. <span class="term">L(i, j) = max(L(i-1, j), L(i, j-1))</span>.</li>
+        <li><strong>אם \(x_{i} = y_{j}\):</strong> שני התווים שווים, נצרף אותם ל-LCS. \(L(i, j) = L(i-1, j-1) + 1\).</li>
+        <li><strong>אחרת:</strong> ה-LCS לא יכול לכלול גם \(x_{i}\) וגם \(y_{j}\) בו-זמנית. \(L(i, j) = \max (L(i-1, j), L(i, j-1))\).</li>
       </ul>
-      <p><strong>תנאי קצה:</strong> <span class="term">L(0, j) = L(i, 0) = 0</span> לכל <span class="term">i, j</span>.</p>
+      <p><strong>תנאי קצה:</strong> \(L(0, j) = L(i, 0) = 0\) לכל \(i, j\).</p>
     </div>
   </div>
 
@@ -328,32 +328,32 @@
 יעילות: O(m · n) בזמן ובזיכרון
 </code></pre>
 
-  <p><strong>שחזור ה-LCS עצמו:</strong> טיול אחורה מ-<span class="term">L[m, n]</span>: אם <span class="term">X[i] = Y[j]</span>, הוסף את התו לפתרון וזוז ל-<span class="term">(i-1, j-1)</span>; אחרת זוז לאחד מ-<span class="term">(i-1, j)</span> או <span class="term">(i, j-1)</span> לפי הגדול.</p>
+  <p><strong>שחזור ה-LCS עצמו:</strong> טיול אחורה מ-<span class="term">L[m, n]</span>: אם <span class="term">X[i] = Y[j]</span>, הוסף את התו לפתרון וזוז ל-\((i-1, j-1)\); אחרת זוז לאחד מ-\((i-1, j)\) או \((i, j-1)\) לפי הגדול.</p>
 
   <h2>יישום 3 — בעיית התרמיל (Knapsack, 0/1)</h2>
 
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>הבעיה</div>
     <div class="box-body">
-      <p><strong>קלט:</strong> <span class="term">n</span> פריטים. לכל פריט <span class="term">i</span> נפח <span class="term">vᵢ</span> וערך <span class="term">aᵢ</span>. תרמיל בעל קיבולת <span class="term">W</span>.</p>
-      <p><strong>פלט:</strong> תת-קבוצה של פריטים בעלי נפח כולל <span class="term">≤ W</span> וערך כולל מקסימלי.</p>
+      <p><strong>קלט:</strong> \(n\) פריטים. לכל פריט \(i\) נפח \(v_{i}\) וערך \(a_{i}\). תרמיל בעל קיבולת \(W\).</p>
+      <p><strong>פלט:</strong> תת-קבוצה של פריטים בעלי נפח כולל \(\le W\) וערך כולל מקסימלי.</p>
 
-      <p><strong>שים לב:</strong> זו בעיה NP-קשה במקרה הכללי. ה-DP הזה הוא <em>פסאודו-פולינומי</em> — פולינומי בנפח <span class="term">W</span>, אבל W יכול להיות אקספוננציאלי בגודל הקלט.</p>
+      <p><strong>שים לב:</strong> זו בעיה NP-קשה במקרה הכללי. ה-DP הזה הוא <em>פסאודו-פולינומי</em> — פולינומי בנפח \(W\), אבל W יכול להיות אקספוננציאלי בגודל הקלט.</p>
     </div>
   </div>
 
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>נוסחת הרקורסיה</div>
     <div class="box-body">
-      <p>נסמן <span class="term">OPT(i, w)</span> = ערך מקסימלי שאפשר להשיג עם <span class="term">i</span> פריטים ראשונים ונפח לכל היותר <span class="term">w</span>.</p>
-      <p>שתי אפשרויות עבור פריט <span class="term">i</span>:</p>
+      <p>נסמן <span class="term">OPT(i, w)</span> = ערך מקסימלי שאפשר להשיג עם \(i\) פריטים ראשונים ונפח לכל היותר \(w\).</p>
+      <p>שתי אפשרויות עבור פריט \(i\):</p>
       <ul>
-        <li><strong>לא לוקחים</strong> את <span class="term">i</span>: <span class="term">OPT(i, w) = OPT(i-1, w)</span></li>
-        <li><strong>לוקחים</strong> את <span class="term">i</span> (אם <span class="term">vᵢ ≤ w</span>): <span class="term">OPT(i, w) = aᵢ + OPT(i-1, w - vᵢ)</span></li>
+        <li><strong>לא לוקחים</strong> את \(i\): <span class="term">OPT(i, w) = OPT(i-1, w)</span></li>
+        <li><strong>לוקחים</strong> את \(i\) (אם \(v_{i} \le w\)): <span class="term">OPT(i, w) = aᵢ + OPT(i-1, w - vᵢ)</span></li>
       </ul>
       <p>הנוסחה:</p>
       $$OPT(i, w) = \begin{cases} OPT(i-1, w) & v_i > w \\ \max\{OPT(i-1, w), a_i + OPT(i-1, w - v_i)\} & v_i \leq w \end{cases}$$
-      <p><strong>תנאי קצה:</strong> <span class="term">OPT(0, w) = 0</span> לכל <span class="term">w</span>.</p>
+      <p><strong>תנאי קצה:</strong> <span class="term">OPT(0, w) = 0</span> לכל \(w\).</p>
     </div>
   </div>
 
@@ -408,13 +408,13 @@
 
       <p><strong>שחזור הפריטים:</strong></p>
       <ul>
-        <li>i=4, w=10: <span class="term">OPT[4,10]=13 ≠ OPT[3,10]=12</span> ← לקחנו את 4. <span class="term">w = 10 − 5 = 5</span>.</li>
+        <li>i=4, w=10: <span class="term">OPT[4,10]=13 ≠ OPT[3,10]=12</span> ← לקחנו את 4. \(w = 10 - 5 = 5\).</li>
         <li>i=3, w=5: <span class="term">OPT[3,5]=7 = OPT[2,5]=7</span> → <em>לא</em> לקחנו את 3.</li>
-        <li>i=2, w=5: <span class="term">OPT[2,5]=7 ≠ OPT[1,5]=3</span> ← לקחנו את 2. <span class="term">w = 5 − 3 = 2</span>.</li>
-        <li>i=1, w=2: <span class="term">OPT[1,2]=3 ≠ OPT[0,2]=0</span> ← לקחנו את 1. <span class="term">w = 2 − 2 = 0</span>.</li>
+        <li>i=2, w=5: <span class="term">OPT[2,5]=7 ≠ OPT[1,5]=3</span> ← לקחנו את 2. \(w = 5 - 3 = 2\).</li>
+        <li>i=1, w=2: <span class="term">OPT[1,2]=3 ≠ OPT[0,2]=0</span> ← לקחנו את 1. \(w = 2 - 2 = 0\).</li>
       </ul>
 
-      <p><strong>פריטים נבחרים:</strong> <span class="term">{1, 2, 4}</span>. סכום נפחים: <span class="term">2 + 3 + 5 = 10 ≤ W ✓</span>. סכום ערכים: <span class="term">3 + 4 + 6 = 13 ✓</span>.</p>
+      <p><strong>פריטים נבחרים:</strong> \(\{1, 2, 4\}\). סכום נפחים: \(2 + 3 + 5 = 10 \le W ✓\). סכום ערכים: \(3 + 4 + 6 = 13 ✓\).</p>
     </div>
   </div>
 
@@ -441,19 +441,19 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">DP · weighted interval scheduling</span>
-          <p>נתונים <span class="term">n</span> משימות. לכל משימה <span class="term">i</span>: זמן התחלה <span class="term">sᵢ</span>, זמן סיום <span class="term">fᵢ</span>, ורווח <span class="term">vᵢ &gt; 0</span>. שתי משימות נחשבות מתנגשות אם זמני הביצוע שלהן חופפים. מצא תת-קבוצה של משימות שאינן מתנגשות ובעלת רווח כולל מקסימלי.</p>
+          <p>נתונים \(n\) משימות. לכל משימה \(i\): זמן התחלה \(s_{i}\), זמן סיום \(f_{i}\), ורווח \(v_{i} &gt; 0\). שתי משימות נחשבות מתנגשות אם זמני הביצוע שלהן חופפים. מצא תת-קבוצה של משימות שאינן מתנגשות ובעלת רווח כולל מקסימלי.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">שלב 1 · הכנה</div>
-            <p>נמיין את המשימות לפי <span class="term">fᵢ</span> בסדר עולה. נגדיר <span class="term">p(i)</span> = המשימה הגדולה ביותר <span class="term">j &lt; i</span> כך ש-<span class="term">fⱼ ≤ sᵢ</span> (האחרונה שלא מתנגשת עם <span class="term">i</span>).</p>
+            <p>נמיין את המשימות לפי \(f_{i}\) בסדר עולה. נגדיר \(p(i)\) = המשימה הגדולה ביותר \(j &lt; i\) כך ש-\(f_{j} \le s_{i}\) (האחרונה שלא מתנגשת עם \(i\)).</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 2 · רקורסיה</div>
-            <p>נגדיר <span class="term">OPT(i)</span> = הרווח המקסימלי מ-<span class="term">i</span> המשימות הראשונות. אפשרויות עבור משימה <span class="term">i</span>:</p>
+            <p>נגדיר <span class="term">OPT(i)</span> = הרווח המקסימלי מ-\(i\) המשימות הראשונות. אפשרויות עבור משימה \(i\):</p>
             <ul>
               <li><strong>לא לוקחים:</strong> <span class="term">OPT(i) = OPT(i-1)</span></li>
               <li><strong>לוקחים:</strong> <span class="term">OPT(i) = vᵢ + OPT(p(i))</span></li>
@@ -464,11 +464,11 @@
 
           <div class="step">
             <div class="step-label">שלב 3 · יעילות</div>
-            <p>מיון: <span class="term">O(n log n)</span>. חישוב <span class="term">p(i)</span>: <span class="term">O(n log n)</span> בעזרת חיפוש בינארי. מילוי טבלה: <span class="term">O(n)</span>. סה״כ: <span class="term">O(n log n)</span>.</p>
+            <p>מיון: \(O(n \log n)\). חישוב \(p(i)\): \(O(n \log n)\) בעזרת חיפוש בינארי. מילוי טבלה: \(O(n)\). סה״כ: \(O(n \log n)\).</p>
           </div>
 
           <div class="final-answer">
-            DP על <em>סדר זמני סיום</em> הופך בעיה NP-קשה לכאורה (תזמון) לאלגוריתם <span class="term">O(n log n)</span>. הטריק: ממיינים לפי <span class="term">f</span>, ובכל שלב מחליטים "ליטול או לא" — בדומה ל-knapsack.
+            DP על <em>סדר זמני סיום</em> הופך בעיה NP-קשה לכאורה (תזמון) לאלגוריתם \(O(n \log n)\). הטריק: ממיינים לפי \(f\), ובכל שלב מחליטים "ליטול או לא" — בדומה ל-knapsack.
           </div>
         </div>
       </div>
@@ -503,9 +503,9 @@
       <ul>
         <li><strong>חמשת השלבים:</strong> הגדר תת-בעיה, רקורסיה, base, מילוי, שחזור.</li>
         <li><strong>סימנים:</strong> תת-בעיות חופפות + מבנה אופטימלי.</li>
-        <li><strong>דוגמאות בקורס:</strong> מקדמים בינומיים <span class="term">O(nk)</span>, knapsack <span class="term">O(nW)</span>, interval scheduling <span class="term">O(n log n)</span>.</li>
-        <li><strong>פסאודו-פולינומי:</strong> knapsack תלוי ב-<span class="term">W</span>, שגודלו בייצוג יכול להיות לוגריתמי.</li>
-        <li><strong>חיסכון בזיכרון:</strong> לעיתים אפשר לעבור מ-<span class="term">O(n²)</span> ל-<span class="term">O(n)</span> בזיכרון על-ידי שמירה של שורה קודמת בלבד.</li>
+        <li><strong>דוגמאות בקורס:</strong> מקדמים בינומיים \(O(nk)\), knapsack \(O(nW)\), interval scheduling \(O(n \log n)\).</li>
+        <li><strong>פסאודו-פולינומי:</strong> knapsack תלוי ב-\(W\), שגודלו בייצוג יכול להיות לוגריתמי.</li>
+        <li><strong>חיסכון בזיכרון:</strong> לעיתים אפשר לעבור מ-\(O(n^{2})\) ל-\(O(n)\) בזיכרון על-ידי שמירה של שורה קודמת בלבד.</li>
       </ul>
     </div>
   </div>

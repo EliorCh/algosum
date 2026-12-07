@@ -223,7 +223,7 @@
   </div>
 
   <p class="lead">
-    זה הפרק הבסיסי של 3 פרקי המק״בים בקורס. כל מה שעושים פה הוא להוסיף <strong>משקלים</strong> לקשתות בגרף ולהגדיר בעיה חדשה: מצא מסלול מ-<span class="term">s</span> ל-<span class="term">v</span> שמשקלו הכולל הוא מינימלי.
+    זה הפרק הבסיסי של 3 פרקי המק״בים בקורס. כל מה שעושים פה הוא להוסיף <strong>משקלים</strong> לקשתות בגרף ולהגדיר בעיה חדשה: מצא מסלול מ-\(s\) ל-\(v\) שמשקלו הכולל הוא מינימלי.
     הכלי המרכזי הוא פעולת <strong>Relax</strong>, ו-4 הבחנות פשוטות עליה — כל אלגוריתם בקורס שמטפל בבעיה הזו מקיים את ההבחנות האלה.
     ה<em>שיא</em> של הפרק: אלגוריתם <strong>Bellman-Ford</strong>, שעובד <em>תמיד</em>: עם משקלים שליליים, עם מעגלים שליליים, על כל גרף.
   </p>
@@ -237,9 +237,9 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>בעיית המוצא היחיד (SSSP)</div>
     <div class="box-body">
-      <p><strong>קלט:</strong> גרף מכוון ממושקל <span class="term">G = (V, E, w)</span>, כאשר <span class="term">w: E → ℝ</span> פונקציית משקל. קודקוד מוצא <span class="term">s ∈ V</span>.</p>
-      <p><strong>פלט:</strong> לכל <span class="term">v ∈ V</span>, מצא את <span class="term">δ(s, v)</span> — משקל המסלול הקל ביותר מ-<span class="term">s</span> ל-<span class="term">v</span>. אם אין מסלול: <span class="term">δ(s,v) = ∞</span>.</p>
-      <p><strong>אבל היזהר ממעגלים שליליים!</strong> אם קיים מעגל שלילי שנגיש מ-<span class="term">s</span>, <span class="term">δ(s,v)</span> לא מוגדר היטב (אפשר להמשיך לרדת ב-∞).</p>
+      <p><strong>קלט:</strong> גרף מכוון ממושקל \(G = (V, E, w)\), כאשר \(w: E \to \mathbb{R}\) פונקציית משקל. קודקוד מוצא \(s \in V\).</p>
+      <p><strong>פלט:</strong> לכל \(v \in V\), מצא את \(\delta (s, v)\) — משקל המסלול הקל ביותר מ-\(s\) ל-\(v\). אם אין מסלול: \(\delta (s,v) = \infty\).</p>
+      <p><strong>אבל היזהר ממעגלים שליליים!</strong> אם קיים מעגל שלילי שנגיש מ-\(s\), \(\delta (s,v)\) לא מוגדר היטב (אפשר להמשיך לרדת ב-∞).</p>
     </div>
   </div>
 
@@ -249,12 +249,12 @@
     <div class="box-head"><span class="icon">📐</span>הפעולה</div>
     <div class="box-body">
       <p>נשמור לכל קודקוד שני שדות: <span class="term">d[v]</span> (אומדן המרחק הנוכחי) ו-<span class="term">p[v]</span> (אבא במסלול).</p>
-      <p><strong>פעולת <span class="term">Relax(u, v)</span></strong> בודקת אם המסלול דרך <span class="term">u</span> משפר את <span class="term">v</span>:</p>
+      <p><strong>פעולת <span class="term">Relax(u, v)</span></strong> בודקת אם המסלול דרך \(u\) משפר את \(v\):</p>
       <pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">Relax(u, v):
     if d[v] > d[u] + w(u,v):
         d[v] = d[u] + w(u,v)
         p[v] = u</code></pre>
-      <p>זאת הפעולה היחידה שמעדכנת את ה-<span class="term">d</span>-ים. כל האלגוריתמים בפרקים 8 ו-9 הם בעצם <em>סדרי קריאות שונים ל-Relax</em>.</p>
+      <p>זאת הפעולה היחידה שמעדכנת את ה-\(d\)-ים. כל האלגוריתמים בפרקים 8 ו-9 הם בעצם <em>סדרי קריאות שונים ל-Relax</em>.</p>
     </div>
   </div>
 
@@ -274,7 +274,7 @@
       <p>שיטת Ford היא <strong>מסגרת כללית</strong> ולא אלגוריתם ספציפי. הצורה:</p>
       <ol>
         <li>בצע אתחול.</li>
-        <li>כל עוד יש קשת <span class="term">(u,v) ∈ E</span> שבה Relax יבצע שיפור: בצע <span class="term">Relax(u, v)</span>.</li>
+        <li>כל עוד יש קשת \((u,v) \in E\) שבה Relax יבצע שיפור: בצע <span class="term">Relax(u, v)</span>.</li>
       </ol>
       <p>השאלה היא רק <em>באיזה סדר</em> בוחרים קשתות. אלגוריתמים שונים = סדרים שונים. <strong>Bellman-Ford</strong> בוחר בסדר פשטני: עוברים על כל הקשתות, חוזרים. <strong>Dijkstra</strong> בוחר בסדר חכם לפי תור קדימויות.</p>
     </div>
@@ -287,7 +287,7 @@
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>הבחנה א׳ — מונוטוניות</div>
     <div class="box-body">
-      <p>לכל קודקוד <span class="term">v</span>, ערכי <span class="term">d[v]</span> <strong>יורדים מונוטונית</strong> במהלך הפעלת השיטה.</p>
+      <p>לכל קודקוד \(v\), ערכי <span class="term">d[v]</span> <strong>יורדים מונוטונית</strong> במהלך הפעלת השיטה.</p>
       <p><strong>למה?</strong> כי Relax רק יכול להוריד את <span class="term">d[v]</span>, אף פעם לא להעלות אותו.</p>
     </div>
   </div>
@@ -295,8 +295,8 @@
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>הבחנה ב׳ — d[v] תמיד תקין</div>
     <div class="box-body">
-      <p>בכל שלב שבו <span class="term">d[v] ≠ ∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של איזשהו מסלול מ-<span class="term">s</span> ל-<span class="term">v</span> (לא בהכרח קצר ביותר), העובר דרך הקשת <span class="term">(p[v], v)</span>.</p>
-      <p><strong>למה זה חשוב?</strong> כשהאלגוריתם עוצר, אם נשרשר את ההורים <span class="term">p[v] → p[p[v]] → ...</span> נקבל מסלול תקף מ-<span class="term">s</span> ל-<span class="term">v</span>.</p>
+      <p>בכל שלב שבו <span class="term">d[v] ≠ ∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של איזשהו מסלול מ-\(s\) ל-\(v\) (לא בהכרח קצר ביותר), העובר דרך הקשת <span class="term">(p[v], v)</span>.</p>
+      <p><strong>למה זה חשוב?</strong> כשהאלגוריתם עוצר, אם נשרשר את ההורים <span class="term">p[v] → p[p[v]] → ...</span> נקבל מסלול תקף מ-\(s\) ל-\(v\).</p>
     </div>
   </div>
 
@@ -312,7 +312,7 @@
     <div class="box-head"><span class="icon">📐</span>הבחנה ד׳ — אם d[v]=δ(s,v) פעם, זה לעולם</div>
     <div class="box-body">
       <p>אם בנקודת זמן <span class="term">d[v] = δ(s, v)</span> (הגענו לערך האופטימלי), אז <span class="term">d[v]</span> <strong>לא ישתנה</strong> בהמשך.</p>
-      <p><strong>סיבה:</strong> מהבחנה א, רק יורדים מונוטונית; מהבחנה ג, לא יורדים מתחת ל-<span class="term">δ</span>. סה״כ, נשארים על <span class="term">δ</span>.</p>
+      <p><strong>סיבה:</strong> מהבחנה א, רק יורדים מונוטונית; מהבחנה ג, לא יורדים מתחת ל-\(\delta\). סה״כ, נשארים על \(\delta\).</p>
     </div>
   </div>
 
@@ -322,8 +322,8 @@
     <div class="box-head"><span class="icon">⚠</span>למה צריך סדר מסודר? — דוגמה למספר מעריכי של שיפורים</div>
     <div class="box-body">
       <p>שיטת Ford ה<em>גנרית</em> (בלי סדר ספציפי) יכולה לעשות <strong>מספר מעריכי של שיפורים</strong> לפני שמתכנסת. דוגמה קלאסית:</p>
-      <p>בגרף בעל <span class="term">n+1</span> קודקודים <span class="term">s=0, 1, 2, ..., n</span> עם קשתות בעלות משקלים <span class="term">2^(n-1), 2^(n-2), ..., 2^1, 2^0</span>, וקשתות 0 בכיוונים מסוימים — אם סדר השיפור הוא "רע", האלגוריתם עושה <span class="term">2^n</span> שיפורים. כל פעם משפר משקל בגודל הולך וקטן ופותח עוד דרך לחזור על שיפורים.</p>
-      <p><strong>המסקנה:</strong> שיטת Ford גנרית — אקספוננציאלית. צריך <em>אסטרטגיה</em> לבחירת סדר. Bellman-Ford בוחר אסטרטגיה פשטנית (כל הקשתות, חזור) — וזה מספיק כדי לקבל <span class="term">Θ(nm)</span>.</p>
+      <p>בגרף בעל \(n+1\) קודקודים \(s=0, 1, 2, ..., n\) עם קשתות בעלות משקלים \(2\hat{}(n-1), 2\hat{}(n-2), ..., 2\hat{}1, 2\hat{}0\), וקשתות 0 בכיוונים מסוימים — אם סדר השיפור הוא "רע", האלגוריתם עושה \(2\hat{}n\) שיפורים. כל פעם משפר משקל בגודל הולך וקטן ופותח עוד דרך לחזור על שיפורים.</p>
+      <p><strong>המסקנה:</strong> שיטת Ford גנרית — אקספוננציאלית. צריך <em>אסטרטגיה</em> לבחירת סדר. Bellman-Ford בוחר אסטרטגיה פשטנית (כל הקשתות, חזור) — וזה מספיק כדי לקבל \(\Theta (nm)\).</p>
     </div>
   </div>
 
@@ -351,22 +351,22 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>טענה מרכזית</div>
     <div class="box-body">
-      <p>אם אין מעגלים שליליים נגישים מ-<span class="term">s</span>, אז אחרי <span class="term">|V| − 1</span> איטרציות, <span class="term">d[v] = δ(s, v)</span> לכל <span class="term">v</span>.</p>
-      <p><strong>אינטואיציה:</strong> במסלול קל ביותר ללא מעגלים יש לכל היותר <span class="term">|V| − 1</span> קשתות. באיטרציה <span class="term">i</span>, ערכי <span class="term">d</span> "מסכמים" מסלולים באורך <span class="term">≤ i</span> קשתות. אחרי <span class="term">|V| − 1</span> איטרציות — כל המסלולים הקצרים ביותר מסוכמים.</p>
+      <p>אם אין מעגלים שליליים נגישים מ-\(s\), אז אחרי \(|V| - 1\) איטרציות, <span class="term">d[v] = δ(s, v)</span> לכל \(v\).</p>
+      <p><strong>אינטואיציה:</strong> במסלול קל ביותר ללא מעגלים יש לכל היותר \(|V| - 1\) קשתות. באיטרציה \(i\), ערכי \(d\) "מסכמים" מסלולים באורך \(\le i\) קשתות. אחרי \(|V| - 1\) איטרציות — כל המסלולים הקצרים ביותר מסוכמים.</p>
     </div>
   </div>
 
   <h3>למה יש לפעמים שיפור באמצע ולפעמים לא?</h3>
 
-  <p>סדר הקשתות באיטרציה חשוב. אם קשת <span class="term">(u,v)</span> מופיעה <em>אחרי</em> שכבר עדכנו את <span class="term">d[u]</span> באותה איטרציה, ה-Relax על <span class="term">(u,v)</span> משתמש בערך החדש של <span class="term">d[u]</span> ויכול לשפר את <span class="term">d[v]</span>. אם הסדר לא נוח, האיטרציה הזאת לא תיתן כלום ונחכה לאיטרציה הבאה. <strong>זה בדיוק התרגול בפרק 9.</strong></p>
+  <p>סדר הקשתות באיטרציה חשוב. אם קשת \((u,v)\) מופיעה <em>אחרי</em> שכבר עדכנו את <span class="term">d[u]</span> באותה איטרציה, ה-Relax על \((u,v)\) משתמש בערך החדש של <span class="term">d[u]</span> ויכול לשפר את <span class="term">d[v]</span>. אם הסדר לא נוח, האיטרציה הזאת לא תיתן כלום ונחכה לאיטרציה הבאה. <strong>זה בדיוק התרגול בפרק 9.</strong></p>
 
   <h3>מעגלים שליליים</h3>
 
   <div class="box warn">
     <div class="box-head"><span class="icon">⚠</span>בדיקת המעגל השלילי בסוף האלגוריתם</div>
     <div class="box-body">
-      <p>אחרי <span class="term">|V|−1</span> איטרציות, אם אין מעגלים שליליים, האלגוריתם <em>התכנס</em>. אז קשתות נוספות לא יביאו שיפור. אם יש שיפור באיטרציה <span class="term">|V|</span>-ית — זה הסימן למעגל שלילי.</p>
-      <p>סמן: יציאה ב-<span class="term">"יש מעגל שלילי"</span> — אז <span class="term">δ</span> לא מוגדר היטב.</p>
+      <p>אחרי \(|V|-1\) איטרציות, אם אין מעגלים שליליים, האלגוריתם <em>התכנס</em>. אז קשתות נוספות לא יביאו שיפור. אם יש שיפור באיטרציה \(|V|\)-ית — זה הסימן למעגל שלילי.</p>
+      <p>סמן: יציאה ב-<span class="term">"יש מעגל שלילי"</span> — אז \(\delta\) לא מוגדר היטב.</p>
     </div>
   </div>
 
@@ -419,9 +419,9 @@
         </svg>
       </div>
 
-      <p><strong>קודקודים:</strong> <span class="term">s, a, b, c</span>. מוצא: <span class="term">s</span>.</p>
-      <p><strong>קשתות:</strong> <span class="term">(s,a)=4, (s,b)=5, (a,b)=-3, (a,c)=8, (b,c)=4</span></p>
-      <p><strong>סדר עיבוד הקשתות באיטרציה</strong> (שרירותי): <span class="term">(s,a), (s,b), (a,b), (a,c), (b,c)</span></p>
+      <p><strong>קודקודים:</strong> \(s, a, b, c\). מוצא: \(s\).</p>
+      <p><strong>קשתות:</strong> \((s,a)=4, (s,b)=5, (a,b)=-3, (a,c)=8, (b,c)=4\)</p>
+      <p><strong>סדר עיבוד הקשתות באיטרציה</strong> (שרירותי): \((s,a), (s,b), (a,b), (a,c), (b,c)\)</p>
     </div>
   </div>
 
@@ -438,8 +438,8 @@
 
       <p style="margin-top:8px;"><strong>הערות חשובות:</strong></p>
       <ul>
-        <li><strong>איטרציה I לבדה הספיקה:</strong> סדר הקשתות "טוב" — <span class="term">(a,b)</span> בא אחרי <span class="term">(s,a)</span>, ו-<span class="term">(b,c)</span> בא אחרי <span class="term">(a,b)</span>. כל שיפור משוסר באותה איטרציה.</li>
-        <li><strong>נדרשו עד <span class="term">n−1 = 3</span> איטרציות לכל היותר.</strong> פה התכנסנו אחרי 1, אבל זה לא מובטח תמיד.</li>
+        <li><strong>איטרציה I לבדה הספיקה:</strong> סדר הקשתות "טוב" — \((a,b)\) בא אחרי \((s,a)\), ו-\((b,c)\) בא אחרי \((a,b)\). כל שיפור משוסר באותה איטרציה.</li>
+        <li><strong>נדרשו עד \(n-1 = 3\) איטרציות לכל היותר.</strong> פה התכנסנו אחרי 1, אבל זה לא מובטח תמיד.</li>
         <li><strong>נכון לציין:</strong> ערך <span class="term">d[c]</span> ב-init היה ∞, ואז עודכן ל-12 (דרך a), ואז ל-5 (דרך b) — באותה איטרציה. שני שיפורים על אותו קודקוד באותה איטרציה.</li>
       </ul>
 
@@ -457,18 +457,18 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">proof · induction on Relax operations</span>
-          <p>הוכח את הבחנה ב׳ של שיטת Ford: בכל שלב שבו <span class="term">d[v] ≠ ∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של מסלול מ-<span class="term">s</span> ל-<span class="term">v</span>, העובר דרך הקשת <span class="term">(p[v], v)</span>.</p>
+          <p>הוכח את הבחנה ב׳ של שיטת Ford: בכל שלב שבו <span class="term">d[v] ≠ ∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של מסלול מ-\(s\) ל-\(v\), העובר דרך הקשת <span class="term">(p[v], v)</span>.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">אינדוקציה על מספר ה-Relax-ים</div>
-            <p><strong>בסיס</strong> (0 Relax-ים): רק <span class="term">d[s] = 0</span> שונה מ-<span class="term">∞</span>. המסלול: רק <span class="term">s</span> עצמו, אורך 0. ✓</p>
+            <p><strong>בסיס</strong> (0 Relax-ים): רק <span class="term">d[s] = 0</span> שונה מ-\(\infty\). המסלול: רק \(s\) עצמו, אורך 0. ✓</p>
 
-            <p><strong>צעד:</strong> נניח שאחרי <span class="term">k</span> Relax-ים, הטענה נכונה לכל קודקוד עם <span class="term">d ≠ ∞</span>.</p>
-            <p>בצעד <span class="term">k+1</span> מבצעים <span class="term">Relax(u, v)</span>. אם לא מתבצע עדכון — אין שינוי, הטענה נשמרת. אם מתבצע עדכון: <span class="term">d[v]</span> מתעדכן ל-<span class="term">d[u] + w(u,v)</span>, ו-<span class="term">p[v] = u</span>.</p>
-            <p>מהנחת האינדוקציה, <span class="term">d[u]</span> שווה למשקל מסלול <span class="term">P_u</span> מ-<span class="term">s</span> ל-<span class="term">u</span>. נגדיר <span class="term">P_v = P_u ⊕ (u,v)</span>. <span class="term">P_v</span> מסלול מ-<span class="term">s</span> ל-<span class="term">v</span> במשקל <span class="term">d[u] + w(u,v) = d[v]</span>, העובר דרך הקשת <span class="term">(u,v) = (p[v], v)</span>. ✓</p>
+            <p><strong>צעד:</strong> נניח שאחרי \(k\) Relax-ים, הטענה נכונה לכל קודקוד עם \(d \neq \infty\).</p>
+            <p>בצעד \(k+1\) מבצעים <span class="term">Relax(u, v)</span>. אם לא מתבצע עדכון — אין שינוי, הטענה נשמרת. אם מתבצע עדכון: <span class="term">d[v]</span> מתעדכן ל-<span class="term">d[u] + w(u,v)</span>, ו-<span class="term">p[v] = u</span>.</p>
+            <p>מהנחת האינדוקציה, <span class="term">d[u]</span> שווה למשקל מסלול <span class="term">P_u</span> מ-\(s\) ל-\(u\). נגדיר <span class="term">P_v = P_u ⊕ (u,v)</span>. <span class="term">P_v</span> מסלול מ-\(s\) ל-\(v\) במשקל <span class="term">d[u] + w(u,v) = d[v]</span>, העובר דרך הקשת <span class="term">(u,v) = (p[v], v)</span>. ✓</p>
           </div>
 
           <div class="final-answer">
@@ -487,10 +487,10 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">Bellman-Ford · negative cycle construction</span>
-          <p>אחרי <span class="term">n−1</span> איטרציות BF, מבצעים מעבר נוסף. אם נמצאה קשת משפרת <span class="term">(u, v)</span> — עוצרים, ועוקבים אחר מצביעי אב מ-<span class="term">v</span> (שאביו הוא <span class="term">u</span>) עד שסוגרים מעגל. הוכח את הנכונות ב-4 שלבים:</p>
+          <p>אחרי \(n-1\) איטרציות BF, מבצעים מעבר נוסף. אם נמצאה קשת משפרת \((u, v)\) — עוצרים, ועוקבים אחר מצביעי אב מ-\(v\) (שאביו הוא \(u\)) עד שסוגרים מעגל. הוכח את הנכונות ב-4 שלבים:</p>
           <p><strong>(א)</strong> בכל רגע, אם <span class="term">p[v]=u</span> אז <span class="term">d[v] ≥ d[u] + w(u,v)</span>. (למה לא בהכרח שוויון?)</p>
           <p><strong>(ב)</strong> מעגל במצביעי אב הוא בהכרח מעגל שלילי.</p>
-          <p><strong>(ג)</strong> אם קשת שופרה באיטרציה ה-<span class="term">n</span>, אז המעקב מ-<span class="term">v</span> אחורה דרך <span class="term">p</span> לא יסתיים ב-NULL.</p>
+          <p><strong>(ג)</strong> אם קשת שופרה באיטרציה ה-\(n\), אז המעקב מ-\(v\) אחורה דרך \(p\) לא יסתיים ב-NULL.</p>
           <p><strong>(ד)</strong> מ-(ב) ו-(ג) נובעת הנכונות.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
@@ -498,7 +498,7 @@
 
           <div class="step">
             <div class="step-label">סעיף א · d[v] ≥ d[u] + w(u,v)</div>
-            <p>נסמן ב-<span class="term">d'</span> את ערכי המערך מיד אחרי העדכון האחרון של <span class="term">d[v]</span>. אז <span class="term">d'[v] = d'[u] + w(u,v)</span>.</p>
+            <p>נסמן ב-\(d'\) את ערכי המערך מיד אחרי העדכון האחרון של <span class="term">d[v]</span>. אז \(d'[v] = d'[u] + w(u,v)\).</p>
             <p><strong>שתי אפשרויות:</strong></p>
             <ol>
               <li><strong>אחרי העדכון <span class="term">d[u]</span> לא השתנה:</strong> <span class="term">d[v] = d[u] + w(u,v)</span> (שוויון).</li>
@@ -509,39 +509,39 @@
 
           <div class="step">
             <div class="step-label">סעיף ב · מעגל ב-p גורר מעגל שלילי</div>
-            <p>יהי <span class="term">C = (v₀, v₁, ..., vₖ = v₀)</span> מעגל ב-p (<span class="term">p[vᵢ] = vᵢ₋₁</span>). בה״כ נניח ש-<span class="term">vₖ</span> הוא הקודקוד שהתעדכן אחרון.</p>
+            <p>יהי \(C = (v_{0}, v_{1}, ..., v_{k} = v_{0})\) מעגל ב-p (<span class="term">p[vᵢ] = vᵢ₋₁</span>). בה״כ נניח ש-\(v_{k}\) הוא הקודקוד שהתעדכן אחרון.</p>
             <p>מסעיף א:</p>
             <ul>
-              <li>לכל <span class="term">1 ≤ i ≤ k−1</span>: <span class="term">d[vᵢ₊₁] ≥ d[vᵢ] + w(vᵢ, vᵢ₊₁)</span></li>
-              <li>לקשת <span class="term">(v₀, v₁)</span>: מאז העדכון של <span class="term">d[v₁]</span>, <span class="term">d[v₀]=d[vₖ]</span> השתנה. אז <em>אי-שוויון חמור</em>: <span class="term">d[v₁] &gt; d[v₀] + w(v₀, v₁)</span>.</li>
+              <li>לכל \(1 \le i \le k-1\): <span class="term">d[vᵢ₊₁] ≥ d[vᵢ] + w(vᵢ, vᵢ₊₁)</span></li>
+              <li>לקשת \((v_{0}, v_{1})\): מאז העדכון של <span class="term">d[v₁]</span>, <span class="term">d[v₀]=d[vₖ]</span> השתנה. אז <em>אי-שוויון חמור</em>: <span class="term">d[v₁] &gt; d[v₀] + w(v₀, v₁)</span>.</li>
             </ul>
 
             <p>נעביר אגפים ונסכם:</p>
             $$w(C) = \sum_{i=0}^{k-1} w(v_i, v_{i+1}) < \sum_{i=0}^{k-1} (d[v_{i+1}] - d[v_i]) = d[v_k] - d[v_0] = 0$$
-            <p>(הסכום הטלסקופי מתאפס כי <span class="term">v_k = v_0</span>.) כלומר <span class="term">w(C) &lt; 0</span>. ∎</p>
+            <p>(הסכום הטלסקופי מתאפס כי <span class="term">v_k = v_0</span>.) כלומר \(w(C) &lt; 0\). ∎</p>
           </div>
 
           <div class="step">
             <div class="step-label">סעיף ג · המעקב לא יסתיים ב-NULL</div>
-            <p>תהי <span class="term">(u,v)</span> ששופרה באיטרציה <span class="term">n</span>. בשלילה: המסלול אחורה <span class="term">v ← u ← p[u] ← ...</span> מסתיים, כל הקודקודים שונים. יהיו <span class="term">(s = v₀, v₁, ..., vₖ = v)</span>.</p>
-            <p>נסמן <span class="term">t(vᵢ)</span> = איטרציית העדכון האחרון של <span class="term">p[vᵢ]</span>. נטען:</p>
+            <p>תהי \((u,v)\) ששופרה באיטרציה \(n\). בשלילה: המסלול אחורה <span class="term">v ← u ← p[u] ← ...</span> מסתיים, כל הקודקודים שונים. יהיו \((s = v_{0}, v_{1}, ..., v_{k} = v)\).</p>
+            <p>נסמן \(t(v_{i})\) = איטרציית העדכון האחרון של <span class="term">p[vᵢ]</span>. נטען:</p>
             <ul>
-              <li><span class="term">t(vₖ) = n</span></li>
-              <li><span class="term">t(vᵢ₋₁) ≥ t(vᵢ) − 1</span></li>
+              <li>\(t(v_{k}) = n\)</li>
+              <li>\(t(v_{i-1}) \ge t(v_{i}) - 1\)</li>
             </ul>
-            <p>(כי בכל איטרציה עוברים על <em>כל</em> הקשתות, אז אם <span class="term">p[vᵢ]</span> התעדכן באיטרציה <span class="term">t</span>, אז <span class="term">d[vᵢ₋₁]</span> ירד בה או באיטרציה הקודמת.)</p>
+            <p>(כי בכל איטרציה עוברים על <em>כל</em> הקשתות, אז אם <span class="term">p[vᵢ]</span> התעדכן באיטרציה \(t\), אז <span class="term">d[vᵢ₋₁]</span> ירד בה או באיטרציה הקודמת.)</p>
 
-            <p>בקיצור: <span class="term">t(s) = t(v₀) ≥ n − k</span>. אבל <span class="term">d[s] = 0</span> רק התעדכן באתחול, אז <span class="term">t(s) = 0</span>., כלומר <span class="term">k ≥ n</span>.</p>
-            <p>אורך המסלול הפשוט הוא <span class="term">k</span>, יש בו <span class="term">k+1 &gt; n</span> קודקודים שונים — סתירה. ∎</p>
+            <p>בקיצור: \(t(s) = t(v_{0}) \ge n - k\). אבל <span class="term">d[s] = 0</span> רק התעדכן באתחול, אז \(t(s) = 0\)., כלומר \(k \ge n\).</p>
+            <p>אורך המסלול הפשוט הוא \(k\), יש בו \(k+1 &gt; n\) קודקודים שונים — סתירה. ∎</p>
           </div>
 
           <div class="step">
             <div class="step-label">סעיף ד · סיכום</div>
-            <p>מסעיף ג: עקיבה מ-<span class="term">v</span> אחורה דרך <span class="term">p</span> תיתן מעגל. מסעיף ב: כל מעגל ב-<span class="term">p</span> הוא שלילי. סה״כ: השיטה מאתרת בהכרח מעגל שלילי. ∎</p>
+            <p>מסעיף ג: עקיבה מ-\(v\) אחורה דרך \(p\) תיתן מעגל. מסעיף ב: כל מעגל ב-\(p\) הוא שלילי. סה״כ: השיטה מאתרת בהכרח מעגל שלילי. ∎</p>
           </div>
 
           <div class="final-answer">
-            <strong>אלגוריתם מציאת המעגל:</strong> אחרי <span class="term">n−1</span> איטרציות, בצע איטרציה <span class="term">n</span>. אם נמצא <span class="term">(u,v)</span> משפרת — עקוב מ-<span class="term">v</span> אחורה: <span class="term">v → u → p[u] → p[p[u]] → ...</span> עד שמגיעים לקודקוד שכבר ראינו. החלק החוזר הוא המעגל השלילי.
+            <strong>אלגוריתם מציאת המעגל:</strong> אחרי \(n-1\) איטרציות, בצע איטרציה \(n\). אם נמצא \((u,v)\) משפרת — עקוב מ-\(v\) אחורה: <span class="term">v → u → p[u] → p[p[u]] → ...</span> עד שמגיעים לקודקוד שכבר ראינו. החלק החוזר הוא המעגל השלילי.
           </div>
         </div>
       </div>
@@ -555,10 +555,10 @@
     <div class="box-head"><span class="icon">📌</span>סיכום</div>
     <div class="box-body">
       <ul>
-        <li><strong>בעיית SSSP:</strong> מצא <span class="term">δ(s,v)</span> לכל <span class="term">v</span>. נשבר אם יש מעגל שלילי נגיש.</li>
-        <li><strong>Relax(u,v):</strong> אם <span class="term">d[v] &gt; d[u] + w(u,v)</span>, עדכן. הפעולה היחידה שמשנה <span class="term">d</span>.</li>
-        <li><strong>4 הבחנות:</strong> (א) מונוטוניות יורדת, (ב) <span class="term">d[v]</span> תמיד תקין, (ג) <span class="term">d[v] ≥ δ(s,v)</span>, (ד) פעם <span class="term">d=δ</span> תמיד.</li>
-        <li><strong>Bellman-Ford:</strong> <span class="term">|V|−1</span> איטרציות, בכל איטרציה Relax על כל הקשתות. <span class="term">Θ(nm)</span>. עובד תמיד.</li>
+        <li><strong>בעיית SSSP:</strong> מצא \(\delta (s,v)\) לכל \(v\). נשבר אם יש מעגל שלילי נגיש.</li>
+        <li><strong>Relax(u,v):</strong> אם <span class="term">d[v] &gt; d[u] + w(u,v)</span>, עדכן. הפעולה היחידה שמשנה \(d\).</li>
+        <li><strong>4 הבחנות:</strong> (א) מונוטוניות יורדת, (ב) <span class="term">d[v]</span> תמיד תקין, (ג) <span class="term">d[v] ≥ δ(s,v)</span>, (ד) פעם \(d=\delta\) תמיד.</li>
+        <li><strong>Bellman-Ford:</strong> \(|V|-1\) איטרציות, בכל איטרציה Relax על כל הקשתות. \(\Theta (nm)\). עובד תמיד.</li>
         <li><strong>זיהוי מעגל שלילי:</strong> איטרציה נוספת בודקת אם יש שיפור — אם כן, יש מעגל שלילי.</li>
       </ul>
     </div>

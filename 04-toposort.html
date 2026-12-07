@@ -237,8 +237,8 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>הגדרה — מיון טופולוגי</div>
     <div class="box-body">
-      <p>נתון גרף מכוון <span class="term">G=(V,E)</span>. <strong>מיון טופולוגי</strong> של <span class="term">G</span> הוא סידור של כל הקודקודים בשורה — כל קודקוד מופיע פעם אחת — כך שלכל קשת <span class="term">(u,v)∈E</span>:</p>
-      <p><span class="term">u</span> מופיע <strong>לפני</strong> <span class="term">v</span> בסידור.</p>
+      <p>נתון גרף מכוון \(G=(V,E)\). <strong>מיון טופולוגי</strong> של \(G\) הוא סידור של כל הקודקודים בשורה — כל קודקוד מופיע פעם אחת — כך שלכל קשת \((u,v)\in E\):</p>
+      <p>\(u\) מופיע <strong>לפני</strong> \(v\) בסידור.</p>
       <p><strong>שקול לאמירה גיאומטרית:</strong> אם מציירים את הקודקודים בשורה (משמאל לימין) לפי הסידור, <em>כל הקשתות מצביעות ימינה</em>. אף קשת לא חוזרת אחורה.</p>
     </div>
   </div>
@@ -257,7 +257,7 @@
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>משפט — מיון טופולוגי ↔ DAG</div>
     <div class="box-body">
-      <p>יהי <span class="term">G</span> גרף מכוון. <strong>קיים מיון טופולוגי לקודקודי G אם״ם G חסר מעגלים</strong> (כלומר G הוא DAG).</p>
+      <p>יהי \(G\) גרף מכוון. <strong>קיים מיון טופולוגי לקודקודי G אם״ם G חסר מעגלים</strong> (כלומר G הוא DAG).</p>
     </div>
   </div>
 
@@ -266,8 +266,8 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>הוכחה ישירה</div>
     <div class="box-body">
-      <p>נניח שב-<span class="term">G</span> קיים מעגל <span class="term">v₁ → v₂ → ... → vₖ → v₁</span>.</p>
-      <p>בהינתן סידור כלשהו של הקודקודים, נסתכל על הקודקודים שבמעגל. אחד מהם <span class="term">vᵢ</span> חייב להיות <em>הראשון</em> ביניהם בסידור.</p>
+      <p>נניח שב-\(G\) קיים מעגל \(v_{1} \to v_{2} \to ... \to v_{k} \to v_{1}\).</p>
+      <p>בהינתן סידור כלשהו של הקודקודים, נסתכל על הקודקודים שבמעגל. אחד מהם \(v_{i}\) חייב להיות <em>הראשון</em> ביניהם בסידור.</p>
       <p>אבל אז הקשת הנכנסת אליו (מתוך המעגל) מגיעה מקודקוד שמופיע <em>אחריו</em> בסידור — סתירה לתנאי המיון הטופולוגי.</p>
       <p style="margin-top:8px;"><strong>במילים אחרות:</strong> בתוך מעגל, אף קודקוד לא יכול להיות "הראשון" כי תמיד יש אילוץ שמכריח אותו להגיע אחרי מישהו אחר במעגל.</p>
     </div>
@@ -319,9 +319,9 @@
     <div class="box-head"><span class="icon">📐</span>ניתוח</div>
     <div class="box-body">
       <ul>
-        <li><strong>אתחול <span class="term">indeg</span>:</strong> מעבר על כל הקשתות — <span class="term">Θ(m)</span>.</li>
-        <li><strong>בניית התור הראשוני:</strong> מעבר על כל הקודקודים — <span class="term">Θ(n)</span>.</li>
-        <li><strong>הלולאה הראשית:</strong> כל קודקוד נכנס לתור פעם אחת ויוצא פעם אחת (<span class="term">Θ(n)</span> סך הכל). כל קשת מטופלת פעם אחת — כשמורידים את ה-<span class="term">indeg</span> של הצד השני (<span class="term">Θ(m)</span> סך הכל).</li>
+        <li><strong>אתחול <span class="term">indeg</span>:</strong> מעבר על כל הקשתות — \(\Theta (m)\).</li>
+        <li><strong>בניית התור הראשוני:</strong> מעבר על כל הקודקודים — \(\Theta (n)\).</li>
+        <li><strong>הלולאה הראשית:</strong> כל קודקוד נכנס לתור פעם אחת ויוצא פעם אחת (\(\Theta (n)\) סך הכל). כל קשת מטופלת פעם אחת — כשמורידים את ה-<span class="term">indeg</span> של הצד השני (\(\Theta (m)\) סך הכל).</li>
       </ul>
       <p><strong>סה״כ:</strong></p>
       $$T(n, m) = \Theta(n + m)$$
@@ -333,8 +333,8 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>שתי טענות שצריך להוכיח</div>
     <div class="box-body">
-      <p><strong>טענה 1:</strong> אם <span class="term">G</span> הוא DAG, האלגוריתם מחזיר רשימה <span class="term">L</span> שהיא מיון טופולוגי.</p>
-      <p><strong>טענה 2:</strong> אם ב-<span class="term">G</span> יש מעגל, האלגוריתם מזהה זאת (מחזיר את הודעת השגיאה).</p>
+      <p><strong>טענה 1:</strong> אם \(G\) הוא DAG, האלגוריתם מחזיר רשימה \(L\) שהיא מיון טופולוגי.</p>
+      <p><strong>טענה 2:</strong> אם ב-\(G\) יש מעגל, האלגוריתם מזהה זאת (מחזיר את הודעת השגיאה).</p>
     </div>
   </div>
 
@@ -343,9 +343,9 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>טענה: L הוא מיון טופולוגי</div>
     <div class="box-body">
-      <p>אינווריאנט: כשקודקוד <span class="term">u</span> מתווסף ל-<span class="term">L</span>, <strong>כל הקודקודים שהיו לפניו עם קשת אליו כבר נמצאים ב-L לפניו</strong>.</p>
-      <p><strong>הוכחה:</strong> קודקוד <span class="term">u</span> מתווסף ל-<span class="term">L</span> רק כאשר <span class="term">indeg[u]=0</span> בזמן ההוצאה מהתור. <span class="term">indeg[u]</span> ירד ל-0 רק אחרי שכל הקשתות הנכנסות אליו "טופלו" — כלומר כל הקודקודים <span class="term">w</span> שיש להם קשת <span class="term">(w,u)</span> כבר יצאו מהתור והתווספו ל-<span class="term">L</span> קודם. ∎</p>
-      <p>כיוון שזה נכון לכל <span class="term">u</span>, הסדר ב-<span class="term">L</span> מכבד את כל הקשתות, ולכן <span class="term">L</span> הוא מיון טופולוגי.</p>
+      <p>אינווריאנט: כשקודקוד \(u\) מתווסף ל-\(L\), <strong>כל הקודקודים שהיו לפניו עם קשת אליו כבר נמצאים ב-L לפניו</strong>.</p>
+      <p><strong>הוכחה:</strong> קודקוד \(u\) מתווסף ל-\(L\) רק כאשר <span class="term">indeg[u]=0</span> בזמן ההוצאה מהתור. <span class="term">indeg[u]</span> ירד ל-0 רק אחרי שכל הקשתות הנכנסות אליו "טופלו" — כלומר כל הקודקודים \(w\) שיש להם קשת \((w,u)\) כבר יצאו מהתור והתווספו ל-\(L\) קודם. ∎</p>
+      <p>כיוון שזה נכון לכל \(u\), הסדר ב-\(L\) מכבד את כל הקשתות, ולכן \(L\) הוא מיון טופולוגי.</p>
     </div>
   </div>
 
@@ -354,9 +354,9 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>טענה: אם יש מעגל אז L לא יכלול את כל הקודקודים</div>
     <div class="box-body">
-      <p>נניח שיש מעגל <span class="term">v₁ → v₂ → ... → vₖ → v₁</span>. נטען שאף אחד מ-<span class="term">vᵢ</span> לא יתווסף ל-<span class="term">L</span>.</p>
-      <p><strong>בשלילה:</strong> נניח ש-<span class="term">vᵢ</span> מתווסף ל-<span class="term">L</span> ראשון מקודקודי המעגל. בשעת ההוספה <span class="term">indeg[vᵢ]=0</span>, מה שאומר שהקודקוד הקודם לו במעגל (<span class="term">vᵢ₋₁</span>) כבר טופל ויצא מהתור — אבל אז <span class="term">vᵢ₋₁</span> נכנס ל-<span class="term">L</span> לפני <span class="term">vᵢ</span>, בסתירה להנחה ש-<span class="term">vᵢ</span> ראשון.</p>
-      <p>לכן כל קודקודי המעגל לא יתווספו אף פעם ל-<span class="term">L</span>, ונקבל <span class="term">|L| &lt; |V|</span> — האלגוריתם יזהה את הבעיה ויחזיר שאין מיון. ∎</p>
+      <p>נניח שיש מעגל \(v_{1} \to v_{2} \to ... \to v_{k} \to v_{1}\). נטען שאף אחד מ-\(v_{i}\) לא יתווסף ל-\(L\).</p>
+      <p><strong>בשלילה:</strong> נניח ש-\(v_{i}\) מתווסף ל-\(L\) ראשון מקודקודי המעגל. בשעת ההוספה <span class="term">indeg[vᵢ]=0</span>, מה שאומר שהקודקוד הקודם לו במעגל (\(v_{i-1}\)) כבר טופל ויצא מהתור — אבל אז \(v_{i-1}\) נכנס ל-\(L\) לפני \(v_{i}\), בסתירה להנחה ש-\(v_{i}\) ראשון.</p>
+      <p>לכן כל קודקודי המעגל לא יתווספו אף פעם ל-\(L\), ונקבל \(|L| &lt; |V|\) — האלגוריתם יזהה את הבעיה ויחזיר שאין מיון. ∎</p>
     </div>
   </div>
 
@@ -366,8 +366,8 @@
     <div class="box-head"><span class="icon">📌</span>איפה נשתמש במיון טופולוגי בהמשך</div>
     <div class="box-body">
       <ol>
-        <li><strong>זיהוי מעגל בגרף מכוון:</strong> אם האלגוריתם מחזיר "אין מיון" — יש מעגל. זה אלגוריתם <span class="term">Θ(n+m)</span> לבעיית גילוי המעגלים.</li>
-        <li><strong>DAG-Shortest-Paths (פרק 9):</strong> מסלולים קלים ביותר ב-DAG פותרים ב-<span class="term">Θ(n+m)</span> על-ידי עיבוד הקודקודים בסדר טופולוגי, ועל כל קודקוד מבצעים Relax על קשתותיו היוצאות. זה האלגוריתם המהיר ביותר ל-DAG, אפילו עם משקלים שליליים.</li>
+        <li><strong>זיהוי מעגל בגרף מכוון:</strong> אם האלגוריתם מחזיר "אין מיון" — יש מעגל. זה אלגוריתם \(\Theta (n+m)\) לבעיית גילוי המעגלים.</li>
+        <li><strong>DAG-Shortest-Paths (פרק 9):</strong> מסלולים קלים ביותר ב-DAG פותרים ב-\(\Theta (n+m)\) על-ידי עיבוד הקודקודים בסדר טופולוגי, ועל כל קודקוד מבצעים Relax על קשתותיו היוצאות. זה האלגוריתם המהיר ביותר ל-DAG, אפילו עם משקלים שליליים.</li>
       </ol>
     </div>
   </div>
@@ -395,7 +395,7 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">algorithm modification · 3 approaches</span>
-          <p><strong>הגדרה:</strong> מיון טופולוגי <em>הפוך</em> של גרף מכוון <span class="term">G</span> — סידור של הקודקודים המקיים: אם בגרף יש קשת <span class="term">(u,v)</span>, אז <strong>v מופיע לפני u</strong> בסידור.</p>
+          <p><strong>הגדרה:</strong> מיון טופולוגי <em>הפוך</em> של גרף מכוון \(G\) — סידור של הקודקודים המקיים: אם בגרף יש קשת \((u,v)\), אז <strong>v מופיע לפני u</strong> בסידור.</p>
           <p>הסבר בקצרה איך למצוא מיון טופולוגי הפוך ב<strong>שלוש גישות שונות</strong>:</p>
           <ol>
             <li>שינוי באלגוריתם המיון הטופולוגי המקורי.</li>
@@ -410,9 +410,9 @@
           <div class="step">
             <div class="step-label">גישה 1 · שינוי באלגוריתם</div>
             <p><strong>הרעיון:</strong> במקום להתחיל ממקורות (<span class="term">indeg=0</span>), נתחיל מ<strong>בורות</strong> (<span class="term">outdeg=0</span>, קודקודים בלי קשתות יוצאות).</p>
-            <p><strong>שינוי:</strong> נחשב <span class="term">outdeg[v]</span> במקום <span class="term">indeg[v]</span>. נשים בתור את כל ה-<span class="term">v</span> עם <span class="term">outdeg=0</span>. בלולאה הראשית, כשמוציאים <span class="term">u</span>, עוברים על קודקודי <strong>הכניסה</strong> <span class="term">w</span> כך ש-<span class="term">(w,u)∈E</span>, ומורידים <span class="term">outdeg[w]</span> ב-1.</p>
+            <p><strong>שינוי:</strong> נחשב <span class="term">outdeg[v]</span> במקום <span class="term">indeg[v]</span>. נשים בתור את כל ה-\(v\) עם <span class="term">outdeg=0</span>. בלולאה הראשית, כשמוציאים \(u\), עוברים על קודקודי <strong>הכניסה</strong> \(w\) כך ש-\((w,u)\in E\), ומורידים <span class="term">outdeg[w]</span> ב-1.</p>
             <p><strong>הצדקה:</strong> בור הוא קודקוד שלא יוצאת ממנו אף קשת. ב-DAG תמיד יש בור (אחרת היינו יוצרים מעגל), והוא יכול להופיע ראשון במיון ההפוך.</p>
-            <p><strong>סיבוכיות:</strong> <span class="term">Θ(n+m)</span> — זהה למקורי.</p>
+            <p><strong>סיבוכיות:</strong> \(\Theta (n+m)\) — זהה למקורי.</p>
           </div>
 
           <div class="step">
@@ -420,29 +420,29 @@
             <p><strong>הרעיון:</strong> מיון טופולוגי הפוך הוא בדיוק <em>היפוך הסדר</em> של מיון טופולוגי רגיל.</p>
             <p><strong>אלגוריתם:</strong></p>
             <ol>
-              <li>הרץ <span class="term">TopologicalSort(G)</span> וקבל את רשימת הקודקודים <span class="term">L</span>.</li>
-              <li>הפוך את <span class="term">L</span>.</li>
+              <li>הרץ <span class="term">TopologicalSort(G)</span> וקבל את רשימת הקודקודים \(L\).</li>
+              <li>הפוך את \(L\).</li>
               <li>החזר את הרשימה ההפוכה.</li>
             </ol>
-            <p><strong>הצדקה:</strong> ב-<span class="term">L</span>, לכל קשת <span class="term">(u,v)</span>, <span class="term">u</span> לפני <span class="term">v</span>. בהיפוך, <span class="term">v</span> לפני <span class="term">u</span> — בדיוק תנאי המיון ההפוך. ✓</p>
-            <p><strong>סיבוכיות:</strong> <span class="term">Θ(n+m)</span> למיון + <span class="term">Θ(n)</span> להיפוך = <span class="term">Θ(n+m)</span>.</p>
+            <p><strong>הצדקה:</strong> ב-\(L\), לכל קשת \((u,v)\), \(u\) לפני \(v\). בהיפוך, \(v\) לפני \(u\) — בדיוק תנאי המיון ההפוך. ✓</p>
+            <p><strong>סיבוכיות:</strong> \(\Theta (n+m)\) למיון + \(\Theta (n)\) להיפוך = \(\Theta (n+m)\).</p>
           </div>
 
           <div class="step">
             <div class="step-label">גישה 3 · עיבוד הקלט</div>
-            <p><strong>הרעיון:</strong> נבנה את <strong>הגרף ההפוך</strong> <span class="term">G^T</span> שבו כל קשת <span class="term">(u,v)</span> הופכת ל-<span class="term">(v,u)</span>. מיון טופולוגי של <span class="term">G^T</span> הוא מיון טופולוגי הפוך של <span class="term">G</span>.</p>
+            <p><strong>הרעיון:</strong> נבנה את <strong>הגרף ההפוך</strong> \(G\hat{}T\) שבו כל קשת \((u,v)\) הופכת ל-\((v,u)\). מיון טופולוגי של \(G\hat{}T\) הוא מיון טופולוגי הפוך של \(G\).</p>
             <p><strong>אלגוריתם:</strong></p>
             <ol>
-              <li>בנה את <span class="term">G^T</span> ע״י היפוך כל קשת.</li>
+              <li>בנה את \(G\hat{}T\) ע״י היפוך כל קשת.</li>
               <li>הרץ <span class="term">TopologicalSort(G^T)</span>.</li>
               <li>החזר את הפלט.</li>
             </ol>
-            <p><strong>הצדקה:</strong> אם הפלט הוא מיון טופולוגי של <span class="term">G^T</span>, אז לכל קשת <span class="term">(v,u)</span> ב-<span class="term">G^T</span> (שהיא <span class="term">(u,v)</span> ב-<span class="term">G</span>), <span class="term">v</span> מופיע לפני <span class="term">u</span> בפלט — בדיוק התנאי. ✓</p>
-            <p><strong>סיבוכיות:</strong> בניית <span class="term">G^T</span> = <span class="term">Θ(n+m)</span>. מיון = <span class="term">Θ(n+m)</span>. סה״כ <span class="term">Θ(n+m)</span>.</p>
+            <p><strong>הצדקה:</strong> אם הפלט הוא מיון טופולוגי של \(G\hat{}T\), אז לכל קשת \((v,u)\) ב-\(G\hat{}T\) (שהיא \((u,v)\) ב-\(G\)), \(v\) מופיע לפני \(u\) בפלט — בדיוק התנאי. ✓</p>
+            <p><strong>סיבוכיות:</strong> בניית \(G\hat{}T\) = \(\Theta (n+m)\). מיון = \(\Theta (n+m)\). סה״כ \(\Theta (n+m)\).</p>
           </div>
 
           <div class="final-answer">
-            כל שלוש הגישות נותנות <span class="term">Θ(n+m)</span>. גישה 2 (היפוך פלט) היא הפשוטה ביותר ליישום בפועל.
+            כל שלוש הגישות נותנות \(\Theta (n+m)\). גישה 2 (היפוך פלט) היא הפשוטה ביותר ליישום בפועל.
           </div>
         </div>
       </div>
@@ -457,31 +457,31 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">proof · topological invariant</span>
-          <p>יהי <span class="term">G</span> גרף מכוון שעבורו קיים מיון טופולוגי. הראה ש<strong>כל</strong> מיון טופולוגי של <span class="term">G</span> שומר על מסלולים: לכל זוג קודקודים <span class="term">u, v</span>, אם קיים מסלול מ-<span class="term">u</span> ל-<span class="term">v</span> ב-<span class="term">G</span>, אז <span class="term">u</span> מופיע לפני <span class="term">v</span> במיון.</p>
+          <p>יהי \(G\) גרף מכוון שעבורו קיים מיון טופולוגי. הראה ש<strong>כל</strong> מיון טופולוגי של \(G\) שומר על מסלולים: לכל זוג קודקודים \(u, v\), אם קיים מסלול מ-\(u\) ל-\(v\) ב-\(G\), אז \(u\) מופיע לפני \(v\) במיון.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">שלב 1 · ניסוח רשמי</div>
-            <p>נניח שיש מסלול <span class="term">u = w₀ → w₁ → ... → wₖ = v</span> באורך <span class="term">k</span> (כלומר <span class="term">k</span> קשתות).</p>
-            <p>צריך להראות: בכל מיון טופולוגי <span class="term">π</span>, <span class="term">u</span> מופיע לפני <span class="term">v</span>.</p>
+            <p>נניח שיש מסלול \(u = w_{0} \to w_{1} \to ... \to w_{k} = v\) באורך \(k\) (כלומר \(k\) קשתות).</p>
+            <p>צריך להראות: בכל מיון טופולוגי \(\pi\), \(u\) מופיע לפני \(v\).</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 2 · הוכחה באינדוקציה על אורך המסלול</div>
-            <p><strong>בסיס (k=1):</strong> יש קשת ישירה <span class="term">(u,v)∈E</span>. מהגדרת מיון טופולוגי, <span class="term">u</span> מופיע לפני <span class="term">v</span>. ✓</p>
-            <p><strong>צעד:</strong> נניח שהטענה נכונה למסלולים באורך <span class="term">k−1</span>. ניקח מסלול באורך <span class="term">k</span>:</p>
+            <p><strong>בסיס (k=1):</strong> יש קשת ישירה \((u,v)\in E\). מהגדרת מיון טופולוגי, \(u\) מופיע לפני \(v\). ✓</p>
+            <p><strong>צעד:</strong> נניח שהטענה נכונה למסלולים באורך \(k-1\). ניקח מסלול באורך \(k\):</p>
             <p style="text-align:center;font-family:var(--mono);">u = w₀ → w₁ → ... → w<sub>k-1</sub> → w<sub>k</sub> = v</p>
             <ul>
-              <li>תת-המסלול <span class="term">u → w₁ → ... → w_{k-1}</span> באורך <span class="term">k−1</span>. מהנחת האינדוקציה: <span class="term">u</span> מופיע לפני <span class="term">w_{k-1}</span>.</li>
-              <li>הקשת <span class="term">(w_{k-1}, v) ∈ E</span>, ולכן <span class="term">w_{k-1}</span> מופיע לפני <span class="term">v</span>.</li>
-              <li>בטרנזיטיביות של הסדר: <span class="term">u</span> לפני <span class="term">v</span>. ✓</li>
+              <li>תת-המסלול \(u \to w_{1} \to ... \to w\_\{k-1\}\) באורך \(k-1\). מהנחת האינדוקציה: \(u\) מופיע לפני \(w\_\{k-1\}\).</li>
+              <li>הקשת \((w\_\{k-1\}, v) \in E\), ולכן \(w\_\{k-1\}\) מופיע לפני \(v\).</li>
+              <li>בטרנזיטיביות של הסדר: \(u\) לפני \(v\). ✓</li>
             </ul>
           </div>
 
           <div class="final-answer">
-            כל קיומו של מסלול מ-<span class="term">u</span> ל-<span class="term">v</span> מכריח את הסדר ביניהם. <strong>מסקנה:</strong> אם קיים מסלול מ-<span class="term">u</span> ל-<span class="term">v</span> וגם מסלול מ-<span class="term">v</span> ל-<span class="term">u</span>, אז <span class="term">u</span> לפני <span class="term">v</span> וגם הפוך — סתירה. לכן בגרף עם מיון טופולוגי, אסור שיתקיים זוג כזה (וזה בדיוק "אין מעגל").
+            כל קיומו של מסלול מ-\(u\) ל-\(v\) מכריח את הסדר ביניהם. <strong>מסקנה:</strong> אם קיים מסלול מ-\(u\) ל-\(v\) וגם מסלול מ-\(v\) ל-\(u\), אז \(u\) לפני \(v\) וגם הפוך — סתירה. לכן בגרף עם מיון טופולוגי, אסור שיתקיים זוג כזה (וזה בדיוק "אין מעגל").
           </div>
         </div>
       </div>
@@ -498,10 +498,10 @@
     <div class="box-head"><span class="icon">📌</span>המסגרת המנטלית</div>
     <div class="box-body">
       <ul>
-        <li><strong>הגדרה:</strong> סידור לינארי שמכבד את כל הקשתות. אם <span class="term">(u,v)∈E</span> אז <span class="term">u</span> לפני <span class="term">v</span>.</li>
+        <li><strong>הגדרה:</strong> סידור לינארי שמכבד את כל הקשתות. אם \((u,v)\in E\) אז \(u\) לפני \(v\).</li>
         <li><strong>קיום:</strong> אם״ם הגרף הוא DAG.</li>
-        <li><strong>אלגוריתם:</strong> איתור מקור (<span class="term">indeg=0</span>) ← הדפסה ← מחיקה ← חזרה. סיבוכיות <span class="term">Θ(n+m)</span>.</li>
-        <li><strong>זיהוי מעגל:</strong> אם הפלט קצר מ-<span class="term">|V|</span> — יש מעגל.</li>
+        <li><strong>אלגוריתם:</strong> איתור מקור (<span class="term">indeg=0</span>) ← הדפסה ← מחיקה ← חזרה. סיבוכיות \(\Theta (n+m)\).</li>
+        <li><strong>זיהוי מעגל:</strong> אם הפלט קצר מ-\(|V|\) — יש מעגל.</li>
         <li><strong>אי-יחידות:</strong> יכולים להיות כמה מיונים תקפים לאותו DAG.</li>
         <li><strong>שמירת מסלולים:</strong> כל מיון תקף שומר על סדר של זוגות קודקודים שיש ביניהם מסלול.</li>
       </ul>

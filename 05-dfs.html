@@ -284,20 +284,20 @@ VISIT(u):
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>עקרון הקינון (Parenthesis Theorem)</div>
     <div class="box-body">
-      <p>לכל זוג קודקודים <span class="term">u, v</span> מתקיים בדיוק <strong>אחד</strong> משלושת המקרים:</p>
+      <p>לכל זוג קודקודים \(u, v\) מתקיים בדיוק <strong>אחד</strong> משלושת המקרים:</p>
       <ol>
         <li><strong>קינון:</strong> אחד מבני התוכן <span class="term">[d[u], f[u]]</span> או <span class="term">[d[v], f[v]]</span> מכיל לחלוטין את השני. אז אחד הוא צאצא של השני בעץ DFS.</li>
         <li><strong>זרים:</strong> שני המרווחים זרים. אז אף אחד לא צאצא של השני.</li>
         <li><strong>חיתוך חלקי</strong> — לא יכול לקרות. זוהי הטענה המעניינת.</li>
       </ol>
-      <p>במילים אחרות: המרווחים <span class="term">[d, f]</span> מתנהגים כמו סוגריים — קינון או זרים, לעולם לא "(("יוצאים חוץ"))".</p>
+      <p>במילים אחרות: המרווחים \([d, f]\) מתנהגים כמו סוגריים — קינון או זרים, לעולם לא "(("יוצאים חוץ"))".</p>
     </div>
   </div>
 
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>עקרון המסלול הלבן (White Path Theorem)</div>
     <div class="box-body">
-      <p><span class="term">v</span> הוא צאצא של <span class="term">u</span> בעץ DFS <strong>אם״ם</strong> ברגע שבו <span class="term">u</span> הופך אפור (<span class="term">d[u]</span>), קיים מסלול מ-<span class="term">u</span> ל-<span class="term">v</span> שעובר רק דרך קודקודים <em>לבנים</em>.</p>
+      <p>\(v\) הוא צאצא של \(u\) בעץ DFS <strong>אם״ם</strong> ברגע שבו \(u\) הופך אפור (<span class="term">d[u]</span>), קיים מסלול מ-\(u\) ל-\(v\) שעובר רק דרך קודקודים <em>לבנים</em>.</p>
       <p><strong>למה זה חזק:</strong> זה משפט "אם״ם" — מאפשר להוכיח שתי טענות שונות: (1) אם יש מסלול לבן, אז יש צאצא; (2) אם הוא צאצא, אז היה מסלול לבן ברגע ההוא.</p>
     </div>
   </div>
@@ -307,12 +307,12 @@ VISIT(u):
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>ארבעה סוגי קשתות</div>
     <div class="box-body">
-      <p>כשמריצים DFS על גרף מכוון, כל קשת <span class="term">(u,v)∈E</span> נופלת לאחת מארבע קטגוריות לפי הצבע של <span class="term">v</span> בזמן שאנחנו "מסתכלים" עליה מ-<span class="term">u</span>:</p>
+      <p>כשמריצים DFS על גרף מכוון, כל קשת \((u,v)\in E\) נופלת לאחת מארבע קטגוריות לפי הצבע של \(v\) בזמן שאנחנו "מסתכלים" עליה מ-\(u\):</p>
       <ol>
-        <li><strong>Tree edge (קשת עץ):</strong> <span class="term">v</span> לבן. נכנסים אליו ב-VISIT, ומסמנים את הקשת כחלק מעץ ה-DFS. <em>סימן זיהוי: <span class="term">p[v] = u</span>.</em></li>
-        <li><strong>Back edge (קשת לאחור):</strong> <span class="term">v</span> אפור. כלומר <span class="term">v</span> הוא <em>אב קדמון</em> של <span class="term">u</span> בעץ DFS, ועדיין בסטאק. <em>סימן זיהוי: <span class="term">d[v] &lt; d[u] &lt; f[u] &lt; f[v]</span> (v מכיל את u).</em></li>
-        <li><strong>Forward edge (קשת קדימה):</strong> <span class="term">v</span> שחור, ו-<span class="term">v</span> הוא צאצא של <span class="term">u</span>. <em>סימן זיהוי: <span class="term">d[u] &lt; d[v] &lt; f[v] &lt; f[u]</span> וגם <span class="term">v</span> לא תינוק של <span class="term">u</span> בעץ.</em></li>
-        <li><strong>Cross edge (קשת חוצה):</strong> <span class="term">v</span> שחור, ו-<span class="term">v</span> <em>לא</em> צאצא של <span class="term">u</span>. <em>סימן זיהוי: <span class="term">f[v] &lt; d[u]</span>.</em></li>
+        <li><strong>Tree edge (קשת עץ):</strong> \(v\) לבן. נכנסים אליו ב-VISIT, ומסמנים את הקשת כחלק מעץ ה-DFS. <em>סימן זיהוי: <span class="term">p[v] = u</span>.</em></li>
+        <li><strong>Back edge (קשת לאחור):</strong> \(v\) אפור. כלומר \(v\) הוא <em>אב קדמון</em> של \(u\) בעץ DFS, ועדיין בסטאק. <em>סימן זיהוי: <span class="term">d[v] &lt; d[u] &lt; f[u] &lt; f[v]</span> (v מכיל את u).</em></li>
+        <li><strong>Forward edge (קשת קדימה):</strong> \(v\) שחור, ו-\(v\) הוא צאצא של \(u\). <em>סימן זיהוי: <span class="term">d[u] &lt; d[v] &lt; f[v] &lt; f[u]</span> וגם \(v\) לא תינוק של \(u\) בעץ.</em></li>
+        <li><strong>Cross edge (קשת חוצה):</strong> \(v\) שחור, ו-\(v\) <em>לא</em> צאצא של \(u\). <em>סימן זיהוי: <span class="term">f[v] &lt; d[u]</span>.</em></li>
       </ol>
     </div>
   </div>
@@ -320,8 +320,8 @@ VISIT(u):
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>דוגמה — סיווג קשתות</div>
     <div class="box-body">
-      <p>גרף מכוון עם 4 קודקודים: קשתות <span class="term">a→b, b→c, c→a, b→d, d→a</span>.</p>
-      <p>נריץ DFS מ-<span class="term">a</span>, סדר שכנים: <span class="term">a→b→c→a→...→d</span>.</p>
+      <p>גרף מכוון עם 4 קודקודים: קשתות \(a\to b, b\to c, c\to a, b\to d, d\to a\).</p>
+      <p>נריץ DFS מ-\(a\), סדר שכנים: \(a\to b\to c\to a\to ...\to d\).</p>
 
       <table>
         <tr><th>קודקוד</th><th>d</th><th>f</th></tr>
@@ -333,11 +333,11 @@ VISIT(u):
 
       <p><strong>סיווג הקשתות:</strong></p>
       <ul>
-        <li><span class="term">a→b</span>: <span class="term">b</span> לבן בעת הגילוי ← <strong>Tree</strong></li>
-        <li><span class="term">b→c</span>: <span class="term">c</span> לבן ← <strong>Tree</strong></li>
-        <li><span class="term">c→a</span>: <span class="term">a</span> אפור (עדיין בסטאק) ← <strong>Back</strong></li>
-        <li><span class="term">b→d</span>: <span class="term">d</span> לבן ← <strong>Tree</strong></li>
-        <li><span class="term">d→a</span>: <span class="term">a</span> אפור ← <strong>Back</strong></li>
+        <li>\(a\to b\): \(b\) לבן בעת הגילוי ← <strong>Tree</strong></li>
+        <li>\(b\to c\): \(c\) לבן ← <strong>Tree</strong></li>
+        <li>\(c\to a\): \(a\) אפור (עדיין בסטאק) ← <strong>Back</strong></li>
+        <li>\(b\to d\): \(d\) לבן ← <strong>Tree</strong></li>
+        <li>\(d\to a\): \(a\) אפור ← <strong>Back</strong></li>
       </ul>
 
       <p><strong>טענה חשובה:</strong> בגרף מכוון יש מעגל ⇔ DFS חושף לפחות קשת Back אחת. זה היסוד לאלגוריתם זיהוי מעגלים בפרק 6.</p>
@@ -349,7 +349,7 @@ VISIT(u):
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>גרף ל-trace</div>
     <div class="box-body">
-      <p>גרף עם 6 קודקודים <span class="term">{a, b, c, d, e, f}</span> וקשתות מכוונות:</p>
+      <p>גרף עם 6 קודקודים \(\{a, b, c, d, e, f\}\) וקשתות מכוונות:</p>
 
       <div style="text-align:center; margin: 12px 0;">
         <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
@@ -419,8 +419,8 @@ VISIT(u):
         </svg>
       </div>
 
-      <p><strong>קשתות:</strong> <span class="term">a→b, a→d, a→e, b→e, e→f, f→b, d→c, d→f</span></p>
-      <p><strong>סדר הסריקה:</strong> מ-<span class="term">a</span>, ב-DFS לפי סדר אלפבתי של שכנים.</p>
+      <p><strong>קשתות:</strong> \(a\to b, a\to d, a\to e, b\to e, e\to f, f\to b, d\to c, d\to f\)</p>
+      <p><strong>סדר הסריקה:</strong> מ-\(a\), ב-DFS לפי סדר אלפבתי של שכנים.</p>
     </div>
   </div>
 
@@ -437,17 +437,17 @@ VISIT(u):
         <tr><td>c</td><td class="num">9</td><td class="num">10</td></tr>
       </table>
 
-      <p style="margin-top:8px;"><strong>סדר העיבוד:</strong> מתחיל ב-<span class="term">a</span> (זמן 1). שכני <span class="term">a</span> בסדר אלפבתי: <span class="term">b, d, e</span>. יורד ל-<span class="term">b</span> (2), ואז <span class="term">e</span> (3), ואז <span class="term">f</span> (4). <span class="term">f</span> רואה <span class="term">b</span> אפור — קשת Back. חוזר אחורה: <span class="term">f</span> מסיים (5), <span class="term">e</span> (6), <span class="term">b</span> (7). חוזר ל-<span class="term">a</span>. שכן הבא: <span class="term">d</span> — יורד אליו ב-(8), שכניו c,f. <span class="term">c</span> ראשון (9, 10). חוזר ל-<span class="term">d</span>: <span class="term">d→f</span> ל-<span class="term">f</span> שחור — קשת Cross. <span class="term">d</span> מסיים (11). חוזר ל-<span class="term">a</span>: שכן אחרון <span class="term">e</span> שחור — קשת Forward. <span class="term">a</span> מסיים (12).</p>
+      <p style="margin-top:8px;"><strong>סדר העיבוד:</strong> מתחיל ב-\(a\) (זמן 1). שכני \(a\) בסדר אלפבתי: \(b, d, e\). יורד ל-\(b\) (2), ואז \(e\) (3), ואז \(f\) (4). \(f\) רואה \(b\) אפור — קשת Back. חוזר אחורה: \(f\) מסיים (5), \(e\) (6), \(b\) (7). חוזר ל-\(a\). שכן הבא: \(d\) — יורד אליו ב-(8), שכניו c,f. \(c\) ראשון (9, 10). חוזר ל-\(d\): \(d\to f\) ל-\(f\) שחור — קשת Cross. \(d\) מסיים (11). חוזר ל-\(a\): שכן אחרון \(e\) שחור — קשת Forward. \(a\) מסיים (12).</p>
 
       <p><strong>סיווג הקשתות:</strong></p>
       <ul>
-        <li><span class="term">a→b, a→d, b→e, e→f, d→c</span> — <strong>Tree (T)</strong></li>
-        <li><span class="term">f→b</span> — <strong>Back (B)</strong>: <span class="term">b</span> אפור בעת הסריקה. <span class="term">d[b]=2 &lt; d[f]=4 &lt; f[f]=5 &lt; f[b]=7</span> ✓ (קינון)</li>
-        <li><span class="term">d→f</span> — <strong>Cross (C)</strong>: <span class="term">f</span> שחור, ו-<span class="term">f[f]=5 &lt; d[d]=8</span> — סיים לפני שהתחלנו את <span class="term">d</span>, אז לא צאצא.</li>
-        <li><span class="term">a→e</span> — <strong>Forward (F)</strong>: <span class="term">e</span> שחור וצאצא של <span class="term">a</span> (<span class="term">d[a]=1 &lt; d[e]=3 &lt; f[e]=6 &lt; f[a]=12</span>) — קינון.</li>
+        <li>\(a\to b, a\to d, b\to e, e\to f, d\to c\) — <strong>Tree (T)</strong></li>
+        <li>\(f\to b\) — <strong>Back (B)</strong>: \(b\) אפור בעת הסריקה. <span class="term">d[b]=2 &lt; d[f]=4 &lt; f[f]=5 &lt; f[b]=7</span> ✓ (קינון)</li>
+        <li>\(d\to f\) — <strong>Cross (C)</strong>: \(f\) שחור, ו-<span class="term">f[f]=5 &lt; d[d]=8</span> — סיים לפני שהתחלנו את \(d\), אז לא צאצא.</li>
+        <li>\(a\to e\) — <strong>Forward (F)</strong>: \(e\) שחור וצאצא של \(a\) (<span class="term">d[a]=1 &lt; d[e]=3 &lt; f[e]=6 &lt; f[a]=12</span>) — קינון.</li>
       </ul>
 
-      <p><strong>מסקנה — יש מעגל?</strong> כן, יש קשת Back <span class="term">f→b</span>. המעגל המתאים: <span class="term">b → e → f → b</span>.</p>
+      <p><strong>מסקנה — יש מעגל?</strong> כן, יש קשת Back \(f\to b\). המעגל המתאים: \(b \to e \to f \to b\).</p>
     </div>
   </div>
 
@@ -456,7 +456,7 @@ VISIT(u):
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>מה השתנה?</div>
     <div class="box-body">
-      <p>בגרף לא-מכוון, אין הבדל בין קשת <span class="term">{u,v}</span> מ-<span class="term">u</span> ל-<span class="term">v</span> או הפוך. לכן <strong>אין קשתות Forward או Cross</strong> — רק Tree ו-Back.</p>
+      <p>בגרף לא-מכוון, אין הבדל בין קשת \(\{u,v\}\) מ-\(u\) ל-\(v\) או הפוך. לכן <strong>אין קשתות Forward או Cross</strong> — רק Tree ו-Back.</p>
       <p>סימן זיהוי קל: בגרף לא-מכוון, יש מעגל אם״ם DFS מגלה לפחות קשת Back.</p>
     </div>
   </div>
@@ -470,7 +470,7 @@ VISIT(u):
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">DFS · edge classification</span>
-          <p>נתון גרף מכוון <span class="term">G = (V, E)</span>. כיצד אפשר לקבוע, בעת הרצת DFS, אם קשת <span class="term">(u,v)</span> שאנחנו מסתכלים עליה היא <strong>Tree / Back / Forward / Cross</strong>, על-פי <em>צבעו של v בלבד</em>?</p>
+          <p>נתון גרף מכוון \(G = (V, E)\). כיצד אפשר לקבוע, בעת הרצת DFS, אם קשת \((u,v)\) שאנחנו מסתכלים עליה היא <strong>Tree / Back / Forward / Cross</strong>, על-פי <em>צבעו של v בלבד</em>?</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
@@ -478,11 +478,11 @@ VISIT(u):
           <div class="step">
             <div class="step-label">תשובה</div>
             <ul>
-              <li><span class="term">v</span> לבן ← <strong>Tree edge</strong> (תכף נסרוק את <span class="term">v</span>)</li>
-              <li><span class="term">v</span> אפור ← <strong>Back edge</strong> (<span class="term">v</span> אב קדמון של <span class="term">u</span> וב-stack)</li>
-              <li><span class="term">v</span> שחור ← <strong>Forward או Cross</strong> — נבחין ביניהן רק עם זמני <span class="term">d, f</span>:
+              <li>\(v\) לבן ← <strong>Tree edge</strong> (תכף נסרוק את \(v\))</li>
+              <li>\(v\) אפור ← <strong>Back edge</strong> (\(v\) אב קדמון של \(u\) וב-stack)</li>
+              <li>\(v\) שחור ← <strong>Forward או Cross</strong> — נבחין ביניהן רק עם זמני \(d, f\):
                 <ul>
-                  <li>אם <span class="term">d[u] &lt; d[v]</span> → Forward (<span class="term">v</span> צאצא)</li>
+                  <li>אם <span class="term">d[u] &lt; d[v]</span> → Forward (\(v\) צאצא)</li>
                   <li>אם <span class="term">d[u] &gt; d[v]</span> → Cross</li>
                 </ul>
               </li>
@@ -490,7 +490,7 @@ VISIT(u):
           </div>
 
           <div class="final-answer">
-            צבע <span class="term">v</span> מבחין בין שלוש קטגוריות (Tree, Back, "שחור"). בתוך "שחור" מבחינים בין Forward ל-Cross על-פי השוואת זמני הגילוי.
+            צבע \(v\) מבחין בין שלוש קטגוריות (Tree, Back, "שחור"). בתוך "שחור" מבחינים בין Forward ל-Cross על-פי השוואת זמני הגילוי.
           </div>
         </div>
       </div>
@@ -505,15 +505,15 @@ VISIT(u):
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">DFS · structural properties</span>
-          <p><strong>(א) קליקה בגרף לא-מכוון:</strong> תהי <span class="term">K ⊆ V</span> קליקה (כל זוג קודקודים שכנים). הוכח/הפרך:</p>
+          <p><strong>(א) קליקה בגרף לא-מכוון:</strong> תהי \(K \subseteq V\) קליקה (כל זוג קודקודים שכנים). הוכח/הפרך:</p>
           <ul>
-            <li><strong>טענה 1:</strong> כל קודקודי <span class="term">K</span> יופיעו על אותו <em>מסלול</em> בעץ DFS.</li>
-            <li><strong>טענה 2:</strong> כל קודקודי <span class="term">K</span> יופיעו <em>זה אחר זה</em> ברצף על המסלול.</li>
+            <li><strong>טענה 1:</strong> כל קודקודי \(K\) יופיעו על אותו <em>מסלול</em> בעץ DFS.</li>
+            <li><strong>טענה 2:</strong> כל קודקודי \(K\) יופיעו <em>זה אחר זה</em> ברצף על המסלול.</li>
           </ul>
-          <p><strong>(ב) מעגל פשוט <span class="term">C</span> בגרף מכוון:</strong></p>
+          <p><strong>(ב) מעגל פשוט \(C\) בגרף מכוון:</strong></p>
           <ul>
-            <li><strong>טענה 1:</strong> כל קודקודי <span class="term">C</span> יופיעו על מסלול מכוון אחד בעץ DFS.</li>
-            <li><strong>טענה 2:</strong> כל קודקודי <span class="term">C</span> יופיעו זה אחר זה על מסלול כנ"ל.</li>
+            <li><strong>טענה 1:</strong> כל קודקודי \(C\) יופיעו על מסלול מכוון אחד בעץ DFS.</li>
+            <li><strong>טענה 2:</strong> כל קודקודי \(C\) יופיעו זה אחר זה על מסלול כנ"ל.</li>
           </ul>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
@@ -521,24 +521,24 @@ VISIT(u):
 
           <div class="step">
             <div class="step-label">סעיף א, טענה 1 — נכונה</div>
-            <p>ב-DFS על גרף לא-מכוון יש רק קשתות עץ ו-Back. נניח בשלילה ש-<span class="term">u, v ∈ K</span> בשני תת-עצים שונים (אף אחד לא אב קדמון של השני).</p>
-            <p>הקשת <span class="term">{u, v}</span> קיימת (כי <span class="term">K</span> קליקה). היא לא קשת עץ (הם בשני תת-עצים) ולא Back (אף אחד לא אב קדמון). אז Cross — סתירה, כי בלא-מכוון אין Cross. ∎</p>
+            <p>ב-DFS על גרף לא-מכוון יש רק קשתות עץ ו-Back. נניח בשלילה ש-\(u, v \in K\) בשני תת-עצים שונים (אף אחד לא אב קדמון של השני).</p>
+            <p>הקשת \(\{u, v\}\) קיימת (כי \(K\) קליקה). היא לא קשת עץ (הם בשני תת-עצים) ולא Back (אף אחד לא אב קדמון). אז Cross — סתירה, כי בלא-מכוון אין Cross. ∎</p>
           </div>
 
           <div class="step">
             <div class="step-label">סעיף א, טענה 2 — לא נכונה</div>
-            <p><strong>דוגמה נגדית:</strong> 4 קודקודים <span class="term">a, b, c, d</span> שבהם <span class="term">{a, b, c}</span> קליקה (כל הזוגות מחוברים), ויש קודקוד <span class="term">d</span> שמחובר רק ל-<span class="term">a</span>.</p>
-            <p>סדר סריקה: התחל מ-<span class="term">a</span>. שכניו לפי סדר: <span class="term">b, c, d</span>. רד ל-<span class="term">b</span>, ואז ל-<span class="term">c</span> (דרך הקליקה). חזור ל-<span class="term">a</span>, רד ל-<span class="term">d</span>.</p>
-            <p>מסלול בעץ: <span class="term">a → b → c</span> ובהמשך <span class="term">a → d</span>. כל קליקה <span class="term">K = {a, b, c}</span> על מסלול אחד (<span class="term">a→b→c</span>) — טענה 1 נכונה. אבל אם בודקים קליקה <span class="term">{a, c, d}</span> — לא קליקה, אז זה לא רלוונטי.</p>
-            <p><strong>דוגמה נכונה יותר:</strong> 4 קודקודים <span class="term">u, v, w, x</span> ב-<span class="term">K = {u, v, w}</span> (קליקה). הוסף קודקוד <span class="term">x</span> שמחובר ל-<span class="term">v</span> בלבד (לא לקליקה). סדר: <span class="term">u → v → x → (חזור) → w</span>. אז מסלול בעץ: <span class="term">u → v → x</span>. אבל <span class="term">w</span> לא ברצף — הוא צאצא של <span class="term">u</span> דרך מסלול אחר. נחוצה ריצה ספציפית.</p>
+            <p><strong>דוגמה נגדית:</strong> 4 קודקודים \(a, b, c, d\) שבהם \(\{a, b, c\}\) קליקה (כל הזוגות מחוברים), ויש קודקוד \(d\) שמחובר רק ל-\(a\).</p>
+            <p>סדר סריקה: התחל מ-\(a\). שכניו לפי סדר: \(b, c, d\). רד ל-\(b\), ואז ל-\(c\) (דרך הקליקה). חזור ל-\(a\), רד ל-\(d\).</p>
+            <p>מסלול בעץ: \(a \to b \to c\) ובהמשך \(a \to d\). כל קליקה \(K = \{a, b, c\}\) על מסלול אחד (\(a\to b\to c\)) — טענה 1 נכונה. אבל אם בודקים קליקה \(\{a, c, d\}\) — לא קליקה, אז זה לא רלוונטי.</p>
+            <p><strong>דוגמה נכונה יותר:</strong> 4 קודקודים \(u, v, w, x\) ב-\(K = \{u, v, w\}\) (קליקה). הוסף קודקוד \(x\) שמחובר ל-\(v\) בלבד (לא לקליקה). סדר: <span class="term">u → v → x → (חזור) → w</span>. אז מסלול בעץ: \(u \to v \to x\). אבל \(w\) לא ברצף — הוא צאצא של \(u\) דרך מסלול אחר. נחוצה ריצה ספציפית.</p>
             <p><em>הרעיון:</em> אם DFS "יוצא" מהקליקה לקודקוד אחר באמצע, יחזור — אבל קודקודי הקליקה לא יהיו ברצף.</p>
           </div>
 
           <div class="step">
             <div class="step-label">סעיף ב, טענה 1 — לא נכונה</div>
-            <p><strong>דוגמה נגדית:</strong> 3 קודקודים <span class="term">u, v, w</span>, קשתות <span class="term">w→u, w→v, u→v, v→u</span> (יש מעגל <span class="term">u → v → u</span>).</p>
-            <p>אם <span class="term">w</span> נסרק ראשון ושכן ראשון הוא <span class="term">u</span>: עץ DFS הוא <span class="term">w → u → v</span>. הקשת <span class="term">v→u</span> היא Back.</p>
-            <p>אבל מעגל באורך גדול יותר (<span class="term">w → u → v → w</span>) — אם <span class="term">u, v</span> אחים תחת <span class="term">w</span> ולא צאצאי-צאצא, אז הם לא על מסלול אחד.</p>
+            <p><strong>דוגמה נגדית:</strong> 3 קודקודים \(u, v, w\), קשתות \(w\to u, w\to v, u\to v, v\to u\) (יש מעגל \(u \to v \to u\)).</p>
+            <p>אם \(w\) נסרק ראשון ושכן ראשון הוא \(u\): עץ DFS הוא \(w \to u \to v\). הקשת \(v\to u\) היא Back.</p>
+            <p>אבל מעגל באורך גדול יותר (\(w \to u \to v \to w\)) — אם \(u, v\) אחים תחת \(w\) ולא צאצאי-צאצא, אז הם לא על מסלול אחד.</p>
           </div>
 
           <div class="final-answer">
@@ -557,11 +557,11 @@ VISIT(u):
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">DFS · graph modeling</span>
-          <p>בעיית "המספר הסודי": ניחוש מספר סודי בעל <span class="term">n</span> ספרות שונות מתוך <span class="term">{1, ..., k}</span>. אחרי כל ניחוש מקבלים משוב. <strong>אסטרטגיה DFS:</strong> מודלל כסריקת DFS על גרף מסוים. הגדר ונתח:</p>
+          <p>בעיית "המספר הסודי": ניחוש מספר סודי בעל \(n\) ספרות שונות מתוך \(\{1, ..., k\}\). אחרי כל ניחוש מקבלים משוב. <strong>אסטרטגיה DFS:</strong> מודלל כסריקת DFS על גרף מסוים. הגדר ונתח:</p>
           <ol>
             <li>הגדר את הגרף — מכוון/לא מכוון? קודקודים? קשתות?</li>
-            <li>עבור <span class="term">n=2, k=4</span>: מספר קודקודים, דרגות, מספר קשתות.</li>
-            <li>הכללה: בטא את כל הנ"ל כפונקציה של <span class="term">n, k</span>.</li>
+            <li>עבור \(n=2, k=4\): מספר קודקודים, דרגות, מספר קשתות.</li>
+            <li>הכללה: בטא את כל הנ"ל כפונקציה של \(n, k\).</li>
           </ol>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
@@ -569,9 +569,9 @@ VISIT(u):
 
           <div class="step">
             <div class="step-label">שלב 1 · הגדרת הגרף</div>
-            <p>גרף <strong>לא-מכוון</strong> <span class="term">G = (V, E)</span>:</p>
+            <p>גרף <strong>לא-מכוון</strong> \(G = (V, E)\):</p>
             <ul>
-              <li><span class="term">V</span> = כל המחרוזות באורך <span class="term">n</span> בעלות ספרות שונות מ-<span class="term">{1, ..., k}</span></li>
+              <li>\(V\) = כל המחרוזות באורך \(n\) בעלות ספרות שונות מ-\(\{1, ..., k\}\)</li>
               <li><span class="term">E = {{u, v} : u, v נבדלות בספרה אחת בדיוק}</span></li>
             </ul>
             <p>כל קודקוד מייצג <em>פתרון אפשרי</em>. הקשתות מאפשרות "צעד" בין פתרונות סמוכים בריצת ה-DFS.</p>
@@ -580,9 +580,9 @@ VISIT(u):
           <div class="step">
             <div class="step-label">שלב 2 · הדוגמה n=2, k=4</div>
             <ul>
-              <li><strong>קודקודים:</strong> כל הזוגות מ-{1,2,3,4} עם ספרות שונות = <span class="term">4 · 3 = 12</span> קודקודים.</li>
+              <li><strong>קודקודים:</strong> כל הזוגות מ-{1,2,3,4} עם ספרות שונות = \(4 \cdot 3 = 12\) קודקודים.</li>
               <li><strong>דרגה של כל קודקוד:</strong> 4 (אפשר לשנות כל ספרה לאחת מ-2 אחרות, כפול 2 ספרות = 4 שכנים).</li>
-              <li><strong>קשתות:</strong> <span class="term">|E| = (4 · 12) / 2 = 24</span> (לפי "המתנה" — סכום דרגות חלקי 2).</li>
+              <li><strong>קשתות:</strong> \(|E| = (4 \cdot 12) / 2 = 24\) (לפי "המתנה" — סכום דרגות חלקי 2).</li>
             </ul>
           </div>
 
@@ -590,14 +590,14 @@ VISIT(u):
             <div class="step-label">שלב 3 · הכללה</div>
             <p>בטא קומבינטורית:</p>
             $$|V| = k(k-1)(k-2)\cdots(k-n+1) = \frac{k!}{(k-n)!}$$
-            <p><strong>דרגה:</strong> כל אחת מ-<span class="term">n</span> הספרות אפשר להחליף בכל אחת מ-<span class="term">(k − n)</span> ספרות שלא בשימוש. סה״כ:</p>
+            <p><strong>דרגה:</strong> כל אחת מ-\(n\) הספרות אפשר להחליף בכל אחת מ-\((k - n)\) ספרות שלא בשימוש. סה״כ:</p>
             $$\deg(v) = n(k-n)$$
             <p><strong>קשתות:</strong></p>
             $$|E| = \frac{|V| \cdot \deg(v)}{2} = \frac{n(k-n) \cdot k!}{2 \cdot (k-n)!}$$
           </div>
 
           <div class="final-answer">
-            הבעיה הופכת לסריקת DFS על גרף סדור. כל "ניחוש" = קודקוד חדש, כל משוב מצמצם את האפשרויות לתת-עץ הרלוונטי. סיבוכיות החיפוש: <span class="term">O(|V| + |E|) = O(n · k!/(k−n)!)</span> במקרה הגרוע.
+            הבעיה הופכת לסריקת DFS על גרף סדור. כל "ניחוש" = קודקוד חדש, כל משוב מצמצם את האפשרויות לתת-עץ הרלוונטי. סיבוכיות החיפוש: \(O(|V| + |E|) = O(n \cdot k!/(k-n)!)\) במקרה הגרוע.
           </div>
         </div>
       </div>
@@ -627,7 +627,7 @@ VISIT(u):
             <p>גרף <strong>מכוון</strong>:</p>
             <ul>
               <li>קודקודים = תיקיות + קבצים</li>
-              <li>קשת <span class="term">(f, f')</span> אם״ם תיקייה <span class="term">f</span> מכילה את <span class="term">f'</span> ישירות</li>
+              <li>קשת \((f, f')\) אם״ם תיקייה \(f\) מכילה את \(f'\) ישירות</li>
             </ul>
             <p><strong>תכונה:</strong> המבנה הוא <em>עץ מכוון</em> — שורש = תיקייה ראשית. לכל קודקוד אחר דרגת כניסה = 1.</p>
           </div>
@@ -645,9 +645,9 @@ VISIT(u):
           <div class="step">
             <div class="step-label">שלב 3 · נכונות + סיבוכיות</div>
             <p><strong>נכונות:</strong> באינדוקציה על עומק תת-העץ. בסיס: עלה (קובץ) — נמחק ישירות. ✓ צעד: ב-DELETE על תיקייה, מהנחת האינדוקציה כל תת-העצים נמחקו לפני שמגיעים ל-<span class="term">delete f</span>. ✓</p>
-            <p><strong>סיבוכיות:</strong> כל קודקוד מבוקר פעם אחת. עבודה לכל קודקוד היא <span class="term">O(deg)</span>. סה״כ:</p>
+            <p><strong>סיבוכיות:</strong> כל קודקוד מבוקר פעם אחת. עבודה לכל קודקוד היא \(O(\deg )\). סה״כ:</p>
             $$\sum_v O(\deg(v)) = O(|V| + |E|) = O(|V|)$$
-            <p>(בעץ, <span class="term">|E| = |V| − 1</span>.)</p>
+            <p>(בעץ, \(|E| = |V| - 1\).)</p>
           </div>
 
           <div class="final-answer">
@@ -665,11 +665,11 @@ VISIT(u):
     <div class="box-head"><span class="icon">📌</span>סיכום DFS</div>
     <div class="box-body">
       <ul>
-        <li><strong>סיבוכיות:</strong> <span class="term">Θ(n+m)</span> תמיד.</li>
+        <li><strong>סיבוכיות:</strong> \(\Theta (n+m)\) תמיד.</li>
         <li><strong>שני זמנים:</strong> <span class="term">d[v]</span> בגילוי, <span class="term">f[v]</span> בסיום.</li>
         <li><strong>סיווג קשתות בגרף מכוון:</strong> Tree, Back, Forward, Cross. בגרף לא-מכוון: רק Tree ו-Back.</li>
-        <li><strong>עקרון הקינון:</strong> שני מרווחי <span class="term">[d, f]</span> או מקוננים או זרים — בלי חיתוך חלקי.</li>
-        <li><strong>עקרון המסלול הלבן:</strong> <span class="term">v</span> צאצא של <span class="term">u</span> ⇔ בזמן <span class="term">d[u]</span> יש מסלול לבן <span class="term">u→v</span>.</li>
+        <li><strong>עקרון הקינון:</strong> שני מרווחי \([d, f]\) או מקוננים או זרים — בלי חיתוך חלקי.</li>
+        <li><strong>עקרון המסלול הלבן:</strong> \(v\) צאצא של \(u\) ⇔ בזמן <span class="term">d[u]</span> יש מסלול לבן \(u\to v\).</li>
         <li><strong>זיהוי מעגל:</strong> יש מעגל ⇔ יש Back edge.</li>
       </ul>
     </div>

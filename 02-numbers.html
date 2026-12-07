@@ -184,12 +184,12 @@
 
   <p class="lead">
     האבחנה היחידה והחשובה ביותר בפרק הזה: כש<strong>הקלט הוא מספר טבעי x</strong>, גודל הייצוג שלו הוא
-    <span class="term">log(x)</span>, לא <span class="term">x</span>. לולאה ש<em>סופרת מ-x ל-0</em> רצה <span class="term">Θ(x)</span> פעמים — שזה <strong>אקספוננציאלי בגודל הקלט</strong>.
+    \(\log (x)\), לא \(x\). לולאה ש<em>סופרת מ-x ל-0</em> רצה \(\Theta (x)\) פעמים — שזה <strong>אקספוננציאלי בגודל הקלט</strong>.
     בכל ניתוח סיבוכיות שמערב מספרים, השאלה הראשונה היא: <em>מה זה n? מספר האיברים, או אורך הייצוג?</em>
   </p>
 
   <div class="keypoint">
-    <strong>קביעה חמורה למבחן:</strong> אלגוריתם "פולינומי" שאורך הביצוע שלו הוא <span class="term">poly(x)</span> אבל גודל הקלט הוא <span class="term">log(x)</span> — הוא <em>אקספוננציאלי</em>. תמיד תציין מה <span class="term">n</span> מייצג.
+    <strong>קביעה חמורה למבחן:</strong> אלגוריתם "פולינומי" שאורך הביצוע שלו הוא <span class="term">poly(x)</span> אבל גודל הקלט הוא \(\log (x)\) — הוא <em>אקספוננציאלי</em>. תמיד תציין מה \(n\) מייצג.
   </div>
 
   <!-- =============== 1. ייצוג מספרים =============== -->
@@ -198,10 +198,10 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>בסיס עשרוני, בינארי, וכל k אחר</div>
     <div class="box-body">
-      <p><strong>בסיס עשרוני</strong> — שימוש בספרות <span class="term">{0,...,9}</span>. המספר <span class="term">6379</span> פירושו:</p>
+      <p><strong>בסיס עשרוני</strong> — שימוש בספרות \(\{0,...,9\}\). המספר \(6379\) פירושו:</p>
       $$6 \cdot 10^3 + 3 \cdot 10^2 + 7 \cdot 10^1 + 9 \cdot 10^0$$
       <p>כתבנו 4 ספרות, לא 6379. זוהי דרך <em>קומפקטית</em> לייצוג מספרים — חוסכת אקספוננציאלית בכמות הסימנים.</p>
-      <p><strong>הכלל הכללי:</strong> אם הבסיס <span class="term">k > 1</span> קבוע (לא תלוי ב-x), אז מספר הספרות הנדרש לייצוג <span class="term">x</span> הוא:</p>
+      <p><strong>הכלל הכללי:</strong> אם הבסיס \(k &gt; 1\) קבוע (לא תלוי ב-x), אז מספר הספרות הנדרש לייצוג \(x\) הוא:</p>
       $$\Theta(\log_k x) = \Theta(\log x)$$
       <p>(לבסיסים שונים יש קבוע מכפלי בלבד — שאסימפטוטית לא משנה).</p>
     </div>
@@ -210,15 +210,15 @@
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>גודל קלט מול ערך הקלט — ההבחנה הקריטית</div>
     <div class="box-body">
-      <p>בכל בעיה אלגוריתמית שכוללת מספר טבעי <span class="term">x</span>:</p>
+      <p>בכל בעיה אלגוריתמית שכוללת מספר טבעי \(x\):</p>
       <ul>
-        <li><strong>ערך הקלט</strong>: <span class="term">x</span> עצמו (לדוגמה: 1000000)</li>
-        <li><strong>גודל הייצוג</strong>: <span class="term">n = ⌈log₁₀(x)⌉</span> או <span class="term">log₂(x)</span> בייצוג בינארי (לדוגמה: 7 ספרות עשרוניות, או 20 ביטים)</li>
+        <li><strong>ערך הקלט</strong>: \(x\) עצמו (לדוגמה: 1000000)</li>
+        <li><strong>גודל הייצוג</strong>: \(n = \lceil \log _{10}(x)\rceil\) או \(\log _{2}(x)\) בייצוג בינארי (לדוגמה: 7 ספרות עשרוניות, או 20 ביטים)</li>
       </ul>
       <p>סיבוכיות נמדדת ב<strong>גודל הייצוג</strong>, לא בערך:</p>
       <ul>
-        <li>אלגוריתם ב-<span class="term">O(n)</span> = <span class="term">O(log x)</span> — מצוין</li>
-        <li>אלגוריתם ב-<span class="term">O(x)</span> = <span class="term">O(2^n)</span> — אקספוננציאלי, לא יעיל</li>
+        <li>אלגוריתם ב-\(O(n)\) = \(O(\log x)\) — מצוין</li>
+        <li>אלגוריתם ב-\(O(x)\) = \(O(2\hat{}n)\) — אקספוננציאלי, לא יעיל</li>
       </ul>
     </div>
   </div>
@@ -229,7 +229,7 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>פעולות בסיסיות שמותר להניח</div>
     <div class="box-body">
-      <p>כשנכתוב אלגוריתמים על מספרים טבעיים, מניחים שנתונות לנו הפעולות הבאות על <strong>ספרות בודדות</strong> (או מילים של <span class="term">O(log n)</span> ביטים) בזמן <span class="term">O(1)</span>:</p>
+      <p>כשנכתוב אלגוריתמים על מספרים טבעיים, מניחים שנתונות לנו הפעולות הבאות על <strong>ספרות בודדות</strong> (או מילים של \(O(\log n)\) ביטים) בזמן \(O(1)\):</p>
       <ul>
         <li><strong>חיבור +</strong></li>
         <li><strong>חיסור −</strong></li>
@@ -247,7 +247,7 @@
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>שיטה נאיבית מול שיטה אריתמטית</div>
     <div class="box-body">
-      <p><strong>שיטת ה"גולות":</strong> נחבר את <span class="term">x</span> ל-<span class="term">y</span> ע״י לקיחת <span class="term">x</span> גולות וגם <span class="term">y</span> גולות וספירת כולן. זמן: <span class="term">Θ(x+y)</span>. <em>זה אקספוננציאלי</em> ב-<span class="term">n=log(x+y)</span>.</p>
+      <p><strong>שיטת ה"גולות":</strong> נחבר את \(x\) ל-\(y\) ע״י לקיחת \(x\) גולות וגם \(y\) גולות וספירת כולן. זמן: \(\Theta (x+y)\). <em>זה אקספוננציאלי</em> ב-\(n=\log (x+y)\).</p>
       <p><strong>שיטת החיבור הארוך:</strong> פסאודו-קוד מהבסיס:</p>
 <pre style="margin:8px 0;"><code class="language-plaintext">LONG-ADD(x[1..n], y[1..n]):  # ספרות מימין לשמאל
     r = 0  # carry
@@ -269,15 +269,15 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>הוכחת נכונות (סקיצה)</div>
     <div class="box-body">
-      <p>הוכחה באינדוקציה על <span class="term">n</span>, מספר הספרות.</p>
+      <p>הוכחה באינדוקציה על \(n\), מספר הספרות.</p>
       <p><strong>בסיס (n=1):</strong> שני מקרים:</p>
       <ul>
-        <li>אם <span class="term">x₁+y₁ &lt; 10</span> — הפלט הוא <span class="term">x₁+y₁</span>, נכון.</li>
-        <li>אם <span class="term">x₁+y₁ ≥ 10</span> — הפלט הוא 2 ספרות: <span class="term">(x₁+y₁) mod 10</span> והספרה השנייה 1. זה בדיוק הייצוג העשרוני של הסכום.</li>
+        <li>אם \(x_{1}+y_{1} &lt; 10\) — הפלט הוא \(x_{1}+y_{1}\), נכון.</li>
+        <li>אם \(x_{1}+y_{1} \ge 10\) — הפלט הוא 2 ספרות: \((x_{1}+y_{1}) \bmod 10\) והספרה השנייה 1. זה בדיוק הייצוג העשרוני של הסכום.</li>
       </ul>
-      <p><strong>צעד אינדוקציה:</strong> הנח שהאלגוריתם נכון על מספרים באורך <span class="term">n−1</span>. נסמן <span class="term">x'=x[1..n-1]</span> ו-<span class="term">y'=y[1..n-1]</span>. אזי:</p>
+      <p><strong>צעד אינדוקציה:</strong> הנח שהאלגוריתם נכון על מספרים באורך \(n-1\). נסמן <span class="term">x'=x[1..n-1]</span> ו-<span class="term">y'=y[1..n-1]</span>. אזי:</p>
       $$x + y = (x_n + y_n) \cdot 10^{n-1} + (x' + y')$$
-      <p>מהנחת האינדוקציה, האלגוריתם מחשב נכון את <span class="term">x'+y'</span> ב-<span class="term">n−1</span> הספרות הראשונות, וה-<span class="term">carry</span> שעובר לספרה ה-<span class="term">n</span> בדיוק תואם ל-<span class="term">(x'+y') div 10^(n-1)</span>. הספרה האחרונה יוצאת <span class="term">(x_n + y_n + r) mod 10</span>, נכון. ∎</p>
+      <p>מהנחת האינדוקציה, האלגוריתם מחשב נכון את \(x'+y'\) ב-\(n-1\) הספרות הראשונות, וה-<span class="term">carry</span> שעובר לספרה ה-\(n\) בדיוק תואם ל-<span class="term">(x'+y') div 10^(n-1)</span>. הספרה האחרונה יוצאת <span class="term">(x_n + y_n + r) mod 10</span>, נכון. ∎</p>
     </div>
   </div>
 
@@ -285,21 +285,21 @@
   <h2>כפל מספרים גדולים — שלוש גישות</h2>
 
   <h3>גישה 1 — כפל נאיבי דרך חיבור</h3>
-  <p><span class="term">x·y</span> מתקבל ע״י חיבור <span class="term">y</span> לעצמו <span class="term">x</span> פעמים. ביצועים: <span class="term">x</span> פעולות חיבור, כל אחת ב-<span class="term">O(n)</span>. סך הכל <span class="term">O(x·n) = O(n · 2^n)</span> — <strong>אקספוננציאלי</strong>.</p>
+  <p>\(x\cdot y\) מתקבל ע״י חיבור \(y\) לעצמו \(x\) פעמים. ביצועים: \(x\) פעולות חיבור, כל אחת ב-\(O(n)\). סך הכל \(O(x\cdot n) = O(n \cdot 2\hat{}n)\) — <strong>אקספוננציאלי</strong>.</p>
 
   <h3>גישה 2 — כפל ארוך ("מאונך")</h3>
-  <p>השיטה מבית הספר: מכפילים ספרה-ספרה ומחברים. <span class="term">n × n</span> מכפלות של ספרות + <span class="term">n</span> חיבורים של מספרים באורך <span class="term">2n</span>. סך הכל <span class="term">Θ(n²)</span>. <em>פולינומי</em> אבל לא הכי מהיר.</p>
+  <p>השיטה מבית הספר: מכפילים ספרה-ספרה ומחברים. \(n \times n\) מכפלות של ספרות + \(n\) חיבורים של מספרים באורך \(2n\). סך הכל \(\Theta (n^{2})\). <em>פולינומי</em> אבל לא הכי מהיר.</p>
 
   <h3>גישה 3 — כפל רקורסיבי (לפני Karatsuba)</h3>
 
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>פירוק רקורסיבי לחצאים</div>
     <div class="box-body">
-      <p>נחלק את <span class="term">x</span> ואת <span class="term">y</span> לשני חצאים באורך <span class="term">n/2</span> ספרות:</p>
+      <p>נחלק את \(x\) ואת \(y\) לשני חצאים באורך \(n/2\) ספרות:</p>
       $$x = a \cdot 10^{n/2} + b, \quad y = c \cdot 10^{n/2} + d$$
       <p>מתקיימת הזהות:</p>
       $$xy = ac \cdot 10^n + (ad + bc) \cdot 10^{n/2} + bd$$
-      <p>זה דורש <strong>4 כפלים</strong> רקורסיביים (<span class="term">ac, ad, bc, bd</span>) של מספרים באורך <span class="term">n/2</span>, פלוס 3 חיבורים ושני "כפלים בחזקות של 10" (זזוז סיביות).</p>
+      <p>זה דורש <strong>4 כפלים</strong> רקורסיביים (\(ac, ad, bc, bd\)) של מספרים באורך \(n/2\), פלוס 3 חיבורים ושני "כפלים בחזקות של 10" (זזוז סיביות).</p>
     </div>
   </div>
 
@@ -321,7 +321,7 @@
     <div class="box-body">
       <p>במקום 4 כפלים, נשתמש ב<strong>3 בלבד</strong>. הזהות המרכזית:</p>
       $$ad + bc = (a+b)(c+d) - ac - bd$$
-      <p>נחשב רק שלושה כפלים: <span class="term">ac</span>, <span class="term">bd</span>, <span class="term">(a+b)(c+d)</span>. את <span class="term">ad+bc</span> מקבלים <em>בחיסור</em>:</p>
+      <p>נחשב רק שלושה כפלים: \(ac\), \(bd\), \((a+b)(c+d)\). את \(ad+bc\) מקבלים <em>בחיסור</em>:</p>
       $$xy = ac \cdot 10^n + \bigl[(a+b)(c+d) - ac - bd\bigr] \cdot 10^{n/2} + bd$$
     </div>
   </div>
@@ -347,12 +347,12 @@
       $$T(n) = 3T(n/2) + \Theta(n)$$
       <p>לפי משפט האב:</p>
       $$T(n) = \Theta(n^{\log_2 3}) \approx \Theta(n^{1.585})$$
-      <p><strong>הצלחה:</strong> מהר יותר מ-<span class="term">Θ(n²)</span> משמעותית — לדוגמה, על מספרים של 1000 ספרות, פי כ-25 מהיר.</p>
+      <p><strong>הצלחה:</strong> מהר יותר מ-\(\Theta (n^{2})\) משמעותית — לדוגמה, על מספרים של 1000 ספרות, פי כ-25 מהיר.</p>
     </div>
   </div>
 
   <div class="keypoint">
-    <strong>השוואת ארבעת האלגוריתמים</strong> על מספרים בני <span class="term">n</span> ספרות:
+    <strong>השוואת ארבעת האלגוריתמים</strong> על מספרים בני \(n\) ספרות:
     <table style="margin-top:10px;">
       <tr><th>אלגוריתם</th><th class="num">סיבוכיות</th></tr>
       <tr><td>נאיבי (חיבור חוזר)</td><td class="num">Θ(n · 10^n)</td></tr>
@@ -378,38 +378,38 @@
 while x &gt; 0:
     x ← x - 1
 </code></pre>
-          <p><strong>א.</strong> תן חסם תחתון וחסם עליון (לאו דווקא זהים) לעלות איטרציה אחת (פעולת החיסור), כפונקציה של <span class="term">x</span>. נמק.</p>
-          <p><strong>ב.</strong> הוכח כי סיבוכיות הזמן של קטע הקוד היא <span class="term">Θ(x)</span>. רמז: חשבו כמה פעמים <em>בסך הכל</em> משתנה כל אחת מהספרות.</p>
+          <p><strong>א.</strong> תן חסם תחתון וחסם עליון (לאו דווקא זהים) לעלות איטרציה אחת (פעולת החיסור), כפונקציה של \(x\). נמק.</p>
+          <p><strong>ב.</strong> הוכח כי סיבוכיות הזמן של קטע הקוד היא \(\Theta (x)\). רמז: חשבו כמה פעמים <em>בסך הכל</em> משתנה כל אחת מהספרות.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">סעיף א · עלות איטרציה בודדת</div>
-            <p>פעולת <span class="term">x ← x − 1</span> בייצוג עשרוני דורשת מעבר על ספרות מהמשמעותית פחות (ימין). אם הספרה הימנית ≥ 1, מוריד 1 והכל מסתיים — <span class="term">O(1)</span>. אם הימנית = 0, צריך "לשאול" מהספרה הבאה, ואם גם היא 0 — ממשיכים שמאלה.</p>
-            <p><strong>חסם תחתון:</strong> <span class="term">Ω(1)</span> — לפחות פעולה אחת.</p>
-            <p><strong>חסם עליון:</strong> <span class="term">O(log x)</span> — לכל היותר עוברים על כל ספרות <span class="term">x</span>, כלומר <span class="term">⌊log₁₀ x⌋ + 1</span> ספרות.</p>
-            <p>למשל: <span class="term">x = 1000</span>. החיסור צריך לשנות 4 ספרות (1000 → 0999) → <span class="term">O(log x)</span>.</p>
+            <p>פעולת <span class="term">x ← x − 1</span> בייצוג עשרוני דורשת מעבר על ספרות מהמשמעותית פחות (ימין). אם הספרה הימנית ≥ 1, מוריד 1 והכל מסתיים — \(O(1)\). אם הימנית = 0, צריך "לשאול" מהספרה הבאה, ואם גם היא 0 — ממשיכים שמאלה.</p>
+            <p><strong>חסם תחתון:</strong> \(\Omega (1)\) — לפחות פעולה אחת.</p>
+            <p><strong>חסם עליון:</strong> \(O(\log x)\) — לכל היותר עוברים על כל ספרות \(x\), כלומר \(\lfloor \log _{10} x\rfloor + 1\) ספרות.</p>
+            <p>למשל: \(x = 1000\). החיסור צריך לשנות 4 ספרות (1000 → 0999) → \(O(\log x)\).</p>
           </div>
 
           <div class="step">
             <div class="step-label">סעיף ב · סיבוכיות סך-הכל</div>
-            <p>החסם הנאיבי: <span class="term">x</span> איטרציות × <span class="term">O(log x)</span> לכל אחת = <span class="term">O(x log x)</span>. אבל זה <strong>לא הדוק</strong>.</p>
+            <p>החסם הנאיבי: \(x\) איטרציות × \(O(\log x)\) לכל אחת = \(O(x \log x)\). אבל זה <strong>לא הדוק</strong>.</p>
             <p>הטריק (מהרמז): נספור כמה פעמים <em>כל ספרה</em> משתנה לאורך כל הריצה:</p>
             <ul>
-              <li>הספרה הימנית (היחידות) משתנה <strong>בכל איטרציה</strong> → <span class="term">x</span> פעמים.</li>
-              <li>ספרת העשרות משתנה רק כש-יחידות "עוברות" 0 → <span class="term">x/10</span> פעמים.</li>
-              <li>ספרת המאות משתנה <span class="term">x/100</span> פעמים.</li>
+              <li>הספרה הימנית (היחידות) משתנה <strong>בכל איטרציה</strong> → \(x\) פעמים.</li>
+              <li>ספרת העשרות משתנה רק כש-יחידות "עוברות" 0 → \(x/10\) פעמים.</li>
+              <li>ספרת המאות משתנה \(x/100\) פעמים.</li>
               <li>...</li>
-              <li>בכלל: ספרה במקום <span class="term">i</span> משתנה <span class="term">x/10^i</span> פעמים.</li>
+              <li>בכלל: ספרה במקום \(i\) משתנה \(x/10\hat{}i\) פעמים.</li>
             </ul>
             <p>סך-כל שינויי הספרות לאורך כל הריצה:</p>
             $$\sum_{i=0}^{\log_{10} x} \frac{x}{10^i} = x \cdot \sum_{i=0}^{\infty} \frac{1}{10^i} \leq x \cdot \frac{10}{9}$$
-            <p>זוהי <strong>סדרה גיאומטרית</strong> שמתכנסת לקבוע × <span class="term">x</span>. סך הזמן: <span class="term">Θ(x)</span>. ∎</p>
+            <p>זוהי <strong>סדרה גיאומטרית</strong> שמתכנסת לקבוע × \(x\). סך הזמן: \(\Theta (x)\). ∎</p>
           </div>
 
           <div class="final-answer">
-            הזמן הוא <span class="term">Θ(x)</span> — לא <span class="term">Θ(x log x)</span>. החסם ההדוק מתקבל מסיכום סדרה גיאומטרית, לא מהכפלת הגרוע ביותר. <strong>הערה חשובה:</strong> <span class="term">Θ(x) = Θ(2^n)</span> כאשר <span class="term">n = log x</span> — האלגוריתם <em>אקספוננציאלי בגודל הקלט</em>.
+            הזמן הוא \(\Theta (x)\) — לא \(\Theta (x \log x)\). החסם ההדוק מתקבל מסיכום סדרה גיאומטרית, לא מהכפלת הגרוע ביותר. <strong>הערה חשובה:</strong> \(\Theta (x) = \Theta (2\hat{}n)\) כאשר \(n = \log x\) — האלגוריתם <em>אקספוננציאלי בגודל הקלט</em>.
           </div>
         </div>
       </div>
@@ -425,7 +425,7 @@ while x &gt; 0:
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">algorithm correctness + complexity</span>
-          <p><strong>הגדרה:</strong> <span class="term">n</span> מתחלק ב-<span class="term">a</span> אם קיים טבעי <span class="term">k</span> כך ש-<span class="term">n = ka</span>.</p>
+          <p><strong>הגדרה:</strong> \(n\) מתחלק ב-\(a\) אם קיים טבעי \(k\) כך ש-\(n = ka\).</p>
           <p>נתון האלגוריתם:</p>
 <pre style="margin:8px 0;"><code class="language-plaintext">DIV-CHECK(n, a):
     r = n
@@ -442,31 +442,31 @@ while x &gt; 0:
 
           <div class="step">
             <div class="step-label">שלב 1 · הוכחת נכונות (סעיף א)</div>
-            <p><strong>טענת אינווריאנט:</strong> בכל איטרציה, <span class="term">r ≡ n (mod a)</span> — כלומר השארית של <span class="term">r</span> בחלוקה ב-<span class="term">a</span> שווה לשארית של <span class="term">n</span> בחלוקה ב-<span class="term">a</span>.</p>
+            <p><strong>טענת אינווריאנט:</strong> בכל איטרציה, \(r \equiv n (\bmod a)\) — כלומר השארית של \(r\) בחלוקה ב-\(a\) שווה לשארית של \(n\) בחלוקה ב-\(a\).</p>
             <ul>
-              <li><strong>בסיס:</strong> בהתחלה <span class="term">r = n</span>, אז <span class="term">r ≡ n (mod a)</span> טריוויאלית.</li>
-              <li><strong>צעד:</strong> אם <span class="term">r ≡ n (mod a)</span>, אז גם <span class="term">r − a ≡ n (mod a)</span> (חיסור כפולה של <span class="term">a</span> לא משנה שארית). ✓</li>
+              <li><strong>בסיס:</strong> בהתחלה \(r = n\), אז \(r \equiv n (\bmod a)\) טריוויאלית.</li>
+              <li><strong>צעד:</strong> אם \(r \equiv n (\bmod a)\), אז גם \(r - a \equiv n (\bmod a)\) (חיסור כפולה של \(a\) לא משנה שארית). ✓</li>
             </ul>
-            <p><strong>תנאי עצירה:</strong> הלולאה נעצרת כש-<span class="term">r ≤ 0</span>. נראה ש-<span class="term">r = 0</span> בעצירה אם״ם <span class="term">a | n</span>:</p>
+            <p><strong>תנאי עצירה:</strong> הלולאה נעצרת כש-\(r \le 0\). נראה ש-\(r = 0\) בעצירה אם״ם \(a | n\):</p>
             <ul>
-              <li>אם <span class="term">a | n</span> אז <span class="term">n = ka</span>, ואחרי <span class="term">k</span> איטרציות <span class="term">r = 0</span> בדיוק.</li>
-              <li>אם <span class="term">a ∤ n</span>, אז יש שארית חיובית <span class="term">0 &lt; m &lt; a</span>. לאחר איטרציה כשמגיעים ל-<span class="term">r = m</span>, איטרציה נוספת תוריד אותו ל-<span class="term">m − a &lt; 0</span> ונעצור עם <span class="term">r &lt; 0</span> ≠ 0.</li>
+              <li>אם \(a | n\) אז \(n = ka\), ואחרי \(k\) איטרציות \(r = 0\) בדיוק.</li>
+              <li>אם \(a ∤ n\), אז יש שארית חיובית \(0 &lt; m &lt; a\). לאחר איטרציה כשמגיעים ל-\(r = m\), איטרציה נוספת תוריד אותו ל-\(m - a &lt; 0\) ונעצור עם \(r &lt; 0\) ≠ 0.</li>
             </ul>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 2 · סיבוכיות (סעיף ב)</div>
-            <p>מספר האיטרציות: <span class="term">⌈n/a⌉</span>. בכל איטרציה חיסור של מספרים באורכים <span class="term">O(log n)</span> = <span class="term">O(log n)</span> זמן.</p>
+            <p>מספר האיטרציות: \(\lceil n/a\rceil\). בכל איטרציה חיסור של מספרים באורכים \(O(\log n)\) = \(O(\log n)\) זמן.</p>
             <p>סך הכל:</p>
             $$T(n, a) = O\!\left(\frac{n}{a} \cdot \log n\right)$$
-            <p>במונחי גודל הקלט <span class="term">N = log n + log a</span>:</p>
+            <p>במונחי גודל הקלט \(N = \log n + \log a\):</p>
             $$T = O\!\left(\frac{2^N}{a} \cdot N\right)$$
             <p>זה <strong>אקספוננציאלי</strong> בגודל הקלט.</p>
-            <p><strong>זה אלגוריתם איטי:</strong> במספרים גדולים שווה לחלק "במאונך" ב-<span class="term">O(log² n)</span>, או להשתמש ב-<span class="term">mod</span> שמובנה.</p>
+            <p><strong>זה אלגוריתם איטי:</strong> במספרים גדולים שווה לחלק "במאונך" ב-\(O(\log ^{2} n)\), או להשתמש ב-\(\bmod\) שמובנה.</p>
           </div>
 
           <div class="final-answer">
-            (א) האלגוריתם נכון בעזרת אינווריאנט שמירת שארית. (ב) סיבוכיות <span class="term">O((n/a) · log n)</span> — <em>אקספוננציאלית בגודל הקלט</em>. שוב הלקח מתרגיל 1: <span class="term">n</span> כערך הוא אקספוננציאלי ב-<span class="term">log n</span> שהוא גודל הייצוג.
+            (א) האלגוריתם נכון בעזרת אינווריאנט שמירת שארית. (ב) סיבוכיות \(O((n/a) \cdot \log n)\) — <em>אקספוננציאלית בגודל הקלט</em>. שוב הלקח מתרגיל 1: \(n\) כערך הוא אקספוננציאלי ב-\(\log n\) שהוא גודל הייצוג.
           </div>
         </div>
       </div>
@@ -488,7 +488,7 @@ while x &gt; 0:
         <tr><td>כפל (Karatsuba)</td><td>3-קריאות רקורסיביות</td><td class="num highlight">Θ(n^1.585)</td></tr>
         <tr><td>חזקה x^k</td><td>חזקה מהירה (Repeated Squaring)</td><td class="num">Θ(log k · M(n))</td></tr>
       </table>
-      <p style="margin-top:14px;">כאשר <span class="term">n</span> הוא <em>מספר הספרות</em> ו-<span class="term">M(n)</span> זמן הכפל.</p>
+      <p style="margin-top:14px;">כאשר \(n\) הוא <em>מספר הספרות</em> ו-\(M(n)\) זמן הכפל.</p>
     </div>
   </div>
 
@@ -498,7 +498,7 @@ while x &gt; 0:
       <p>שלוש שאלות שמצוטטות פעם אחר פעם במבחן:</p>
       <ol>
         <li><strong>"האלגוריתם רץ ב-O(n)" — מה זה n?</strong> אם זה <em>ערך הקלט</em>, האלגוריתם אקספוננציאלי בגודל הייצוג. אם זה <em>מספר הספרות</em>, האלגוריתם פולינומי.</li>
-        <li><strong>חלוקת ערכים שונים בעולם של גדלים שונים.</strong> מספר באורך 1024 ביטים מבטא ערך עד <span class="term">2^1024 ≈ 10^308</span>. ספירה עד שם בלוופ "פשוט" אינה אפשרית.</li>
+        <li><strong>חלוקת ערכים שונים בעולם של גדלים שונים.</strong> מספר באורך 1024 ביטים מבטא ערך עד \(2\hat{}1024 \approx 10\hat{}308\). ספירה עד שם בלוופ "פשוט" אינה אפשרית.</li>
         <li><strong>Karatsuba מדגים שגם עבור פעולות "פשוטות", יש מקום לאלגוריתמיקה.</strong> ה-O(n²) הנאיבי לא בהכרח אופטימלי.</li>
       </ol>
     </div>

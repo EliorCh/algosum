@@ -195,14 +195,14 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>הגדרה פורמלית</div>
     <div class="box-body">
-      <p>גרף הוא זוג <span class="term">G = (V, E)</span> כאשר:</p>
+      <p>גרף הוא זוג \(G = (V, E)\) כאשר:</p>
       <ul>
-        <li><span class="term">V</span> — קבוצת <strong>קודקודים</strong> (vertices, גם nodes)</li>
-        <li><span class="term">E</span> — קבוצת <strong>קשתות</strong> (edges) המחברות זוגות של קודקודים</li>
+        <li>\(V\) — קבוצת <strong>קודקודים</strong> (vertices, גם nodes)</li>
+        <li>\(E\) — קבוצת <strong>קשתות</strong> (edges) המחברות זוגות של קודקודים</li>
       </ul>
-      <p><strong>גרף מכוון (directed):</strong> כל קשת היא זוג סדור <span class="term">(u,v)</span> — יש לה <em>כיוון</em> מ-<span class="term">u</span> ל-<span class="term">v</span>. הקשתות <span class="term">(u,v)</span> ו-<span class="term">(v,u)</span> שונות.</p>
-      <p><strong>גרף לא-מכוון (undirected):</strong> כל קשת היא זוג לא-סדור <span class="term">{u,v}</span> — אין כיוון. הקשת <span class="term">{u,v}</span> זהה ל-<span class="term">{v,u}</span>.</p>
-      <p><strong>סימונים:</strong> <span class="term">n = |V|</span> (מספר קודקודים), <span class="term">m = |E|</span> (מספר קשתות).</p>
+      <p><strong>גרף מכוון (directed):</strong> כל קשת היא זוג סדור \((u,v)\) — יש לה <em>כיוון</em> מ-\(u\) ל-\(v\). הקשתות \((u,v)\) ו-\((v,u)\) שונות.</p>
+      <p><strong>גרף לא-מכוון (undirected):</strong> כל קשת היא זוג לא-סדור \(\{u,v\}\) — אין כיוון. הקשת \(\{u,v\}\) זהה ל-\(\{v,u\}\).</p>
+      <p><strong>סימונים:</strong> \(n = |V|\) (מספר קודקודים), \(m = |E|\) (מספר קשתות).</p>
     </div>
   </div>
 
@@ -264,14 +264,14 @@
     <div class="box-body">
       <p><strong>בגרף לא-מכוון:</strong></p>
       <ul>
-        <li><span class="term">d(v)</span> — דרגה (degree): מספר הקשתות הנוגעות ב-<span class="term">v</span></li>
+        <li>\(d(v)\) — דרגה (degree): מספר הקשתות הנוגעות ב-\(v\)</li>
       </ul>
       <p><strong>בגרף מכוון:</strong></p>
       <ul>
-        <li><span class="term">d_in(v)</span> — דרגת כניסה (indegree): מספר הקשתות הנכנסות ל-<span class="term">v</span></li>
-        <li><span class="term">d_out(v)</span> — דרגת יציאה (outdegree): מספר הקשתות היוצאות מ-<span class="term">v</span></li>
+        <li><span class="term">d_in(v)</span> — דרגת כניסה (indegree): מספר הקשתות הנכנסות ל-\(v\)</li>
+        <li><span class="term">d_out(v)</span> — דרגת יציאה (outdegree): מספר הקשתות היוצאות מ-\(v\)</li>
       </ul>
-      <p><strong>סך הדרגות:</strong> בגרף לא-מכוון, סכום הדרגות שווה ל-<span class="term">2m</span> (כל קשת תורמת 1 לכל קצה). בגרף מכוון, סכום דרגות הכניסה = סכום דרגות היציאה = <span class="term">m</span>.</p>
+      <p><strong>סך הדרגות:</strong> בגרף לא-מכוון, סכום הדרגות שווה ל-\(2m\) (כל קשת תורמת 1 לכל קצה). בגרף מכוון, סכום דרגות הכניסה = סכום דרגות היציאה = \(m\).</p>
     </div>
   </div>
 
@@ -285,13 +285,13 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>הגדרות פורמליות</div>
     <div class="box-body">
-      <p><strong>מסלול (path):</strong> סדרת קודקודים <span class="term">(v₀, v₁, ..., vₖ)</span> כאשר כל זוג עוקבים <span class="term">(vᵢ₋₁, vᵢ)</span> מחובר בקשת.</p>
-      <p><strong>אורך המסלול:</strong> מספר ה<em>קשתות</em>, כלומר <span class="term">k</span> (לא מספר הקודקודים). קודקוד מבודד הוא מסלול באורך 0.</p>
+      <p><strong>מסלול (path):</strong> סדרת קודקודים \((v_{0}, v_{1}, ..., v_{k})\) כאשר כל זוג עוקבים \((v_{i-1}, v_{i})\) מחובר בקשת.</p>
+      <p><strong>אורך המסלול:</strong> מספר ה<em>קשתות</em>, כלומר \(k\) (לא מספר הקודקודים). קודקוד מבודד הוא מסלול באורך 0.</p>
       <p><strong>מסלול פשוט (simple path):</strong> מסלול שבו <em>כל הקודקודים שונים</em>. בלי חזרות.</p>
       <p><strong>מעגל (cycle):</strong></p>
       <ul>
-        <li><strong>בגרף מכוון:</strong> מסלול שבו הקודקוד האחרון = הראשון, ואורכו לפחות 1 (אפילו לולאה עצמית <span class="term">(v,v)</span> היא מעגל באורך 1).</li>
-        <li><strong>בגרף לא-מכוון:</strong> אורכו לפחות 3. למה? כי בגרף לא-מכוון, מעבר על קשת <span class="term">{u,v}</span> ואז חזרה דרך אותה קשת לא נחשב מעגל — הוא משתמש באותה קשת פעמיים.</li>
+        <li><strong>בגרף מכוון:</strong> מסלול שבו הקודקוד האחרון = הראשון, ואורכו לפחות 1 (אפילו לולאה עצמית \((v,v)\) היא מעגל באורך 1).</li>
+        <li><strong>בגרף לא-מכוון:</strong> אורכו לפחות 3. למה? כי בגרף לא-מכוון, מעבר על קשת \(\{u,v\}\) ואז חזרה דרך אותה קשת לא נחשב מעגל — הוא משתמש באותה קשת פעמיים.</li>
       </ul>
       <p><strong>מעגל פשוט:</strong> מעגל שבו פרט לקודקוד הראשון והאחרון (שזהים), אין חזרות על קודקודים.</p>
     </div>
@@ -300,7 +300,7 @@
   <div class="box warn">
     <div class="box-head"><span class="icon">⚠</span>פרט עדין: אורך מסלול נמדד בקשתות</div>
     <div class="box-body">
-      <p>אם מסלול הוא <span class="term">(v₀, v₁, v₂, v₃)</span>, אורכו הוא <strong>3</strong> (שלוש קשתות), לא 4. זה מקור נפוץ לטעויות בתרגילים שמדברים על "מסלול באורך k" — ההתייחסות תמיד לקשתות.</p>
+      <p>אם מסלול הוא \((v_{0}, v_{1}, v_{2}, v_{3})\), אורכו הוא <strong>3</strong> (שלוש קשתות), לא 4. זה מקור נפוץ לטעויות בתרגילים שמדברים על "מסלול באורך k" — ההתייחסות תמיד לקשתות.</p>
     </div>
   </div>
 
@@ -314,7 +314,7 @@
     <div class="box-head"><span class="icon">📘</span>שלושה סוגים של קשירות</div>
     <div class="box-body">
       <p><strong>קשירות בגרף לא-מכוון:</strong> הגרף <em>קשיר</em> אם בין כל זוג קודקודים קיים מסלול. אחרת — לא קשיר, ויש לו כמה רכיבי קשירות.</p>
-      <p><strong>קשירות חזקה בגרף מכוון:</strong> הגרף <em>קשיר חזק</em> (strongly connected) אם בין כל זוג קודקודים <span class="term">u, v</span> קיים מסלול <span class="term">u→v</span> <em>וגם</em> מסלול <span class="term">v→u</span>.</p>
+      <p><strong>קשירות חזקה בגרף מכוון:</strong> הגרף <em>קשיר חזק</em> (strongly connected) אם בין כל זוג קודקודים \(u, v\) קיים מסלול \(u\to v\) <em>וגם</em> מסלול \(v\to u\).</p>
       <p><strong>רכיב קשירות חזקה (SCC):</strong> תת-גרף שהוא קשיר חזק ו<em>מקסימלי בהכלה</em> — אי-אפשר להוסיף לו עוד קודקודים מבלי לאבד את הקשירות החזקה.</p>
       <p><strong>הבחנה:</strong> כל גרף ניתן לחלק לתת-גרפים זרים שהם רכיבי הקשירות (או הקשירות החזקה, בגרף מכוון).</p>
     </div>
@@ -323,7 +323,7 @@
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>טענה — חסם תחתון על מספר הקשתות</div>
     <div class="box-body">
-      <p>בגרף לא-מכוון <em>קשיר</em> מתקיים <span class="term">m ≥ n − 1</span>. כלומר, צריך לפחות <span class="term">n−1</span> קשתות כדי לחבר <span class="term">n</span> קודקודים.</p>
+      <p>בגרף לא-מכוון <em>קשיר</em> מתקיים \(m \ge n - 1\). כלומר, צריך לפחות \(n-1\) קשתות כדי לחבר \(n\) קודקודים.</p>
       <p><strong>שוויון</strong> מתקיים אם״ם הגרף הוא <strong>עץ</strong>.</p>
     </div>
   </div>
@@ -336,13 +336,13 @@
     <div class="box-body">
       <p><strong>עץ (לא מכוון):</strong> גרף לא-מכוון שהוא קשיר וחסר מעגלים. תכונות שקולות:</p>
       <ul>
-        <li>קשיר עם בדיוק <span class="term">n−1</span> קשתות</li>
-        <li>חסר מעגלים עם <span class="term">n−1</span> קשתות</li>
+        <li>קשיר עם בדיוק \(n-1\) קשתות</li>
+        <li>חסר מעגלים עם \(n-1\) קשתות</li>
         <li>בין כל זוג קודקודים מסלול יחיד</li>
       </ul>
       <p><strong>יער:</strong> אוסף של עצים זרים = גרף לא-מכוון חסר מעגלים (לא בהכרח קשיר).</p>
-      <p><strong>גרף שלם <span class="term">K_n</span>:</strong> גרף לא-מכוון שבו כל זוג קודקודים מחובר. מספר הקשתות: <span class="term">n(n−1)/2</span>.</p>
-      <p><strong>גרף דו-צדדי (bipartite):</strong> ניתן לחלק את <span class="term">V</span> לשתי קבוצות זרות <span class="term">V₁, V₂</span> כך שכל קשת מחברת קודקוד ב-<span class="term">V₁</span> לקודקוד ב-<span class="term">V₂</span> (אין קשתות בתוך אותה קבוצה). שקול ל: הגרף לא מכיל מעגל באורך אי-זוגי.</p>
+      <p><strong>גרף שלם <span class="term">K_n</span>:</strong> גרף לא-מכוון שבו כל זוג קודקודים מחובר. מספר הקשתות: \(n(n-1)/2\).</p>
+      <p><strong>גרף דו-צדדי (bipartite):</strong> ניתן לחלק את \(V\) לשתי קבוצות זרות \(V_{1}, V_{2}\) כך שכל קשת מחברת קודקוד ב-\(V_{1}\) לקודקוד ב-\(V_{2}\) (אין קשתות בתוך אותה קבוצה). שקול ל: הגרף לא מכיל מעגל באורך אי-זוגי.</p>
     </div>
   </div>
 
@@ -352,13 +352,13 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>שתי הדרכים המקובלות</div>
     <div class="box-body">
-      <p><strong>1. מטריצת שכנויות (Adjacency Matrix):</strong> מטריצה <span class="term">M</span> בגודל <span class="term">n × n</span>:</p>
+      <p><strong>1. מטריצת שכנויות (Adjacency Matrix):</strong> מטריצה \(M\) בגודל \(n \times n\):</p>
       <ul>
-        <li><span class="term">M[i][j] = 1</span> אם יש קשת <span class="term">(i,j)</span></li>
+        <li><span class="term">M[i][j] = 1</span> אם יש קשת \((i,j)\)</li>
         <li><span class="term">M[i][j] = 0</span> אחרת</li>
       </ul>
       <p>בגרף לא-מכוון המטריצה <strong>סימטרית</strong>. בגרף לא ממושקל — ערכים בינאריים; בגרף ממושקל — הערך הוא משקל הקשת.</p>
-      <p><strong>2. רשימת שכנויות (Adjacency List):</strong> לכל קודקוד <span class="term">v</span> שומרים רשימה של שכניו (קודקודים שיש אליהם קשת יוצאת מ-<span class="term">v</span>).</p>
+      <p><strong>2. רשימת שכנויות (Adjacency List):</strong> לכל קודקוד \(v\) שומרים רשימה של שכניו (קודקודים שיש אליהם קשת יוצאת מ-\(v\)).</p>
     </div>
   </div>
 
@@ -372,7 +372,7 @@
         <tr><td>איטרציה על כל הקשתות</td><td class="num">O(n²)</td><td class="num">O(n + m)</td></tr>
         <tr><td>זיכרון</td><td class="num">O(n²)</td><td class="num">O(n + m)</td></tr>
       </table>
-      <p style="margin-top:14px;"><strong>כלל אצבע:</strong> רשימה עדיפה לגרפים <em>דלילים</em> (<span class="term">m = O(n)</span>). מטריצה עדיפה לגרפים <em>צפופים</em> (<span class="term">m = Θ(n²)</span>) או כשבדיקת קשת ספציפית חשובה.</p>
+      <p style="margin-top:14px;"><strong>כלל אצבע:</strong> רשימה עדיפה לגרפים <em>דלילים</em> (\(m = O(n)\)). מטריצה עדיפה לגרפים <em>צפופים</em> (\(m = \Theta (n^{2})\)) או כשבדיקת קשת ספציפית חשובה.</p>
     </div>
   </div>
 
@@ -386,22 +386,22 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">prove or disprove</span>
-          <p><strong>טענה 1:</strong> יהי <span class="term">G</span> גרף לא-מכוון קשיר. <strong>בכל דרך</strong> שבה נכוון את צלעות <span class="term">G</span>, נקבל גרף קשיר חזק.</p>
-          <p><strong>טענה 2:</strong> יהי <span class="term">G</span> גרף לא-מכוון קשיר. <strong>קיימת דרך</strong> לכוון את הצלעות כך שנקבל גרף קשיר חזק.</p>
+          <p><strong>טענה 1:</strong> יהי \(G\) גרף לא-מכוון קשיר. <strong>בכל דרך</strong> שבה נכוון את צלעות \(G\), נקבל גרף קשיר חזק.</p>
+          <p><strong>טענה 2:</strong> יהי \(G\) גרף לא-מכוון קשיר. <strong>קיימת דרך</strong> לכוון את הצלעות כך שנקבל גרף קשיר חזק.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">טענה 1 — שגויה</div>
-            <p><strong>דוגמה נגדית:</strong> משולש פשוט (3 קודקודים <span class="term">1,2,3</span> עם קשתות <span class="term">{1,2}, {2,3}, {1,3}</span>).</p>
-            <p>נכוון: <span class="term">2→1, 2→3, 1→3</span>. אז <span class="term">2</span> הוא מקור, אבל אין מסלול אל <span class="term">2</span> משום קודקוד אחר, אז הגרף <em>לא קשיר חזק</em>. סתירה.</p>
+            <p><strong>דוגמה נגדית:</strong> משולש פשוט (3 קודקודים \(1,2,3\) עם קשתות \(\{1,2\}, \{2,3\}, \{1,3\}\)).</p>
+            <p>נכוון: \(2\to 1, 2\to 3, 1\to 3\). אז \(2\) הוא מקור, אבל אין מסלול אל \(2\) משום קודקוד אחר, אז הגרף <em>לא קשיר חזק</em>. סתירה.</p>
           </div>
 
           <div class="step">
             <div class="step-label">טענה 2 — גם שגויה</div>
-            <p><strong>דוגמה נגדית:</strong> עץ <span class="term">P₂</span> (גרף קשיר על 2 קודקודים, קשת בודדת <span class="term">{1,2}</span>).</p>
-            <p>אפשרויות כיוון: <span class="term">1→2</span> (אז אין מסלול <span class="term">2→1</span>), או <span class="term">2→1</span> (אז אין מסלול <span class="term">1→2</span>). בשני המקרים לא קשיר חזק.</p>
+            <p><strong>דוגמה נגדית:</strong> עץ \(P_{2}\) (גרף קשיר על 2 קודקודים, קשת בודדת \(\{1,2\}\)).</p>
+            <p>אפשרויות כיוון: \(1\to 2\) (אז אין מסלול \(2\to 1\)), או \(2\to 1\) (אז אין מסלול \(1\to 2\)). בשני המקרים לא קשיר חזק.</p>
             <p><strong>הכללה:</strong> בכל עץ עם קשת אחת לפחות, אי-אפשר לכוון לקשירות חזקה — כי קשת מגשרת בין שני "צדדים" של העץ, ובלי קשת חוזרת אין מסלול הפוך.</p>
           </div>
 
@@ -421,18 +421,18 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">prove</span>
-          <p><strong>טענה:</strong> יהי <span class="term">G</span> גרף מכוון. אם <span class="term">G</span> קשיר חזק, אז <em>כל קשת</em> ב-<span class="term">G</span> שייכת למעגל.</p>
+          <p><strong>טענה:</strong> יהי \(G\) גרף מכוון. אם \(G\) קשיר חזק, אז <em>כל קשת</em> ב-\(G\) שייכת למעגל.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">הוכחה ישירה</div>
-            <p>תהי <span class="term">(u,v)</span> קשת בגרף.</p>
+            <p>תהי \((u,v)\) קשת בגרף.</p>
             <ul>
-              <li>הקשת עצמה היא מסלול מ-<span class="term">u</span> ל-<span class="term">v</span>.</li>
-              <li>מהגדרת קשירות חזקה, קיים מסלול מ-<span class="term">v</span> ל-<span class="term">u</span> (נסמנו <span class="term">P</span>).</li>
-              <li>שרשור: הקשת <span class="term">(u,v)</span> ואחריה <span class="term">P</span> יוצרים מסלול שמתחיל ב-<span class="term">u</span> וחוזר אליו — <strong>מעגל</strong> שמכיל את <span class="term">(u,v)</span>. ∎</li>
+              <li>הקשת עצמה היא מסלול מ-\(u\) ל-\(v\).</li>
+              <li>מהגדרת קשירות חזקה, קיים מסלול מ-\(v\) ל-\(u\) (נסמנו \(P\)).</li>
+              <li>שרשור: הקשת \((u,v)\) ואחריה \(P\) יוצרים מסלול שמתחיל ב-\(u\) וחוזר אליו — <strong>מעגל</strong> שמכיל את \((u,v)\). ∎</li>
             </ul>
           </div>
 
@@ -476,7 +476,7 @@
         <li><strong>אורך מסלול ≠ מספר קודקודים.</strong> אורך = מספר קשתות = (מספר קודקודים − 1).</li>
         <li><strong>מעגל בגרף לא-מכוון חייב להיות באורך ≥ 3.</strong> אסור לחזור באותה קשת.</li>
         <li><strong>קשירות vs קשירות חזקה.</strong> בגרף לא-מכוון יש רק "קשירות". בגרף מכוון, "קשיר" יכול להתייחס לקשירות בגרף הלא-מכוון התואם, ולכן כשמתכוונים לקשירות במובן הצפוי — צריך להגיד <em>קשיר חזק</em>.</li>
-        <li><strong>בחירה לא נכונה של ייצוג</strong> — בגרף עם <span class="term">n=10⁶</span> ו-<span class="term">m=10⁷</span> (דליל), מטריצה תיקח 4TB. השתמשו ברשימה.</li>
+        <li><strong>בחירה לא נכונה של ייצוג</strong> — בגרף עם \(n=10^{6}\) ו-\(m=10^{7}\) (דליל), מטריצה תיקח 4TB. השתמשו ברשימה.</li>
       </ol>
     </div>
   </div>

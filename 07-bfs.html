@@ -224,7 +224,7 @@
   </div>
 
   <p class="lead">
-    אם DFS "צולל עמוק" — BFS "מתפשט רחב". בכל שלב מבקרים בכל הקודקודים שמרחקם <span class="term">k</span> מהמקור, ורק אז ממשיכים למרחק <span class="term">k+1</span>. התוצאה: <strong>BFS מוצא מסלול עם הכי פחות קשתות</strong> בין שני קודקודים בגרף לא-ממושקל. זה הופך אותו לאלגוריתם בסיסי לבעיית "המרחק הקצר ביותר", ולמודל הרבה בעיות מהעולם האמיתי דרך גרפים.
+    אם DFS "צולל עמוק" — BFS "מתפשט רחב". בכל שלב מבקרים בכל הקודקודים שמרחקם \(k\) מהמקור, ורק אז ממשיכים למרחק \(k+1\). התוצאה: <strong>BFS מוצא מסלול עם הכי פחות קשתות</strong> בין שני קודקודים בגרף לא-ממושקל. זה הופך אותו לאלגוריתם בסיסי לבעיית "המרחק הקצר ביותר", ולמודל הרבה בעיות מהעולם האמיתי דרך גרפים.
   </p>
 
   <div class="keypoint">
@@ -236,7 +236,7 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>הרעיון</div>
     <div class="box-body">
-      <p>מתחילים מהקודקוד <span class="term">s</span>. <strong>מרחק</strong> <span class="term">d[v]</span> = מספר הקשתות במסלול הקצר ביותר מ-<span class="term">s</span> ל-<span class="term">v</span>. נסדר את הקודקודים בתור FIFO ונסרוק לפי הסדר. כל קודקוד נסרק פעם אחת.</p>
+      <p>מתחילים מהקודקוד \(s\). <strong>מרחק</strong> <span class="term">d[v]</span> = מספר הקשתות במסלול הקצר ביותר מ-\(s\) ל-\(v\). נסדר את הקודקודים בתור FIFO ונסרוק לפי הסדר. כל קודקוד נסרק פעם אחת.</p>
     </div>
   </div>
 
@@ -271,15 +271,15 @@
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>הטענה</div>
     <div class="box-body">
-      <p>בסיום BFS מ-<span class="term">s</span>, לכל קודקוד <span class="term">v</span> שנגיש מ-<span class="term">s</span>: <span class="term">d[v]</span> שווה למרחק האמיתי <span class="term">δ(s, v)</span> במונחי <em>מספר קשתות</em>.</p>
-      <p>(אם <span class="term">v</span> לא נגיש: <span class="term">d[v]</span> נשאר <span class="term">∞</span>.)</p>
+      <p>בסיום BFS מ-\(s\), לכל קודקוד \(v\) שנגיש מ-\(s\): <span class="term">d[v]</span> שווה למרחק האמיתי \(\delta (s, v)\) במונחי <em>מספר קשתות</em>.</p>
+      <p>(אם \(v\) לא נגיש: <span class="term">d[v]</span> נשאר \(\infty\).)</p>
     </div>
   </div>
 
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>אינטואיציה</div>
     <div class="box-body">
-      <p>BFS מבקר בכל הקודקודים במרחק 0 (רק <span class="term">s</span>), ואז במרחק 1 (השכנים של <span class="term">s</span>), ואז במרחק 2 וכך הלאה. כשמגיעים ל-<span class="term">v</span> בפעם הראשונה, זה <em>הכרחית</em> דרך המסלול הקצר ביותר — כי אחרת היינו צריכים להגיע אליו דרך מסלול ארוך יותר, אבל מסלולים ארוכים יותר מבוקרים <em>אחר כך</em>.</p>
+      <p>BFS מבקר בכל הקודקודים במרחק 0 (רק \(s\)), ואז במרחק 1 (השכנים של \(s\)), ואז במרחק 2 וכך הלאה. כשמגיעים ל-\(v\) בפעם הראשונה, זה <em>הכרחית</em> דרך המסלול הקצר ביותר — כי אחרת היינו צריכים להגיע אליו דרך מסלול ארוך יותר, אבל מסלולים ארוכים יותר מבוקרים <em>אחר כך</em>.</p>
     </div>
   </div>
 
@@ -346,18 +346,18 @@
 
       <p><strong>סדר התור (FIFO):</strong></p>
       <ol>
-        <li>הכנס <span class="term">s</span>. שלוף <span class="term">s</span>, גלה את <span class="term">a, b, c</span> (כולם במרחק 1) והכנס אותם.</li>
-        <li>שלוף <span class="term">a</span>, גלה את <span class="term">d</span> (מרחק 2). הכנס.</li>
-        <li>שלוף <span class="term">b</span>, גלה את <span class="term">e</span>. הכנס.</li>
-        <li>שלוף <span class="term">c</span>, גלה את <span class="term">f</span>. הכנס.</li>
-        <li>שלוף <span class="term">d, e, f</span> — אין שכנים חדשים. סיום.</li>
+        <li>הכנס \(s\). שלוף \(s\), גלה את \(a, b, c\) (כולם במרחק 1) והכנס אותם.</li>
+        <li>שלוף \(a\), גלה את \(d\) (מרחק 2). הכנס.</li>
+        <li>שלוף \(b\), גלה את \(e\). הכנס.</li>
+        <li>שלוף \(c\), גלה את \(f\). הכנס.</li>
+        <li>שלוף \(d, e, f\) — אין שכנים חדשים. סיום.</li>
       </ol>
 
       <p><strong>תוצאות:</strong> <span class="term">d[s]=0, d[a]=d[b]=d[c]=1, d[d]=d[e]=d[f]=2</span>.</p>
 
       <p><strong>הקווים הכחולים/ירוקים:</strong> קשתות עץ BFS. <strong>הקווים האפורים המקווקווים:</strong> קשתות שבגרף המקורי אבל לא נכללו בעץ (קשתות בין קודקודים באותה שכבה או חוזרות לאחור).</p>
 
-      <p><strong>תכונה מרכזית:</strong> כל קודקוד בשכבה <span class="term">k</span> מחובר ל-<span class="term">s</span> דרך מסלול עץ באורך בדיוק <span class="term">k</span>. זה המסלול הקצר ביותר ב-<span class="term">G</span>.</p>
+      <p><strong>תכונה מרכזית:</strong> כל קודקוד בשכבה \(k\) מחובר ל-\(s\) דרך מסלול עץ באורך בדיוק \(k\). זה המסלול הקצר ביותר ב-\(G\).</p>
     </div>
   </div>
 
@@ -366,8 +366,8 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>בניית עץ BFS</div>
     <div class="box-body">
-      <p>בריצת BFS, כל קודקוד <span class="term">v</span> (פרט ל-<span class="term">s</span>) מקבל <em>אב</em> <span class="term">p[v]</span> — הקודקוד ממנו גילינו את <span class="term">v</span>. הקשתות <span class="term">{p[v], v}</span> יוצרות עץ <strong>שורש</strong> <span class="term">s</span>, כאשר המסלול מ-<span class="term">s</span> לכל <span class="term">v</span> הוא מסלול קצר ביותר בגרף המקורי.</p>
-      <p><strong>חשוב:</strong> עץ ה-BFS נותן <em>מסלול אחד</em> לכל קודקוד. אבל לפעמים יש <em>כמה</em> מסלולים קצרים ביותר ל-<span class="term">v</span>, ועץ BFS מציג רק אחד מהם (השרירותית הראשונה שהאלגוריתם פגש).</p>
+      <p>בריצת BFS, כל קודקוד \(v\) (פרט ל-\(s\)) מקבל <em>אב</em> <span class="term">p[v]</span> — הקודקוד ממנו גילינו את \(v\). הקשתות <span class="term">{p[v], v}</span> יוצרות עץ <strong>שורש</strong> \(s\), כאשר המסלול מ-\(s\) לכל \(v\) הוא מסלול קצר ביותר בגרף המקורי.</p>
+      <p><strong>חשוב:</strong> עץ ה-BFS נותן <em>מסלול אחד</em> לכל קודקוד. אבל לפעמים יש <em>כמה</em> מסלולים קצרים ביותר ל-\(v\), ועץ BFS מציג רק אחד מהם (השרירותית הראשונה שהאלגוריתם פגש).</p>
     </div>
   </div>
 
@@ -376,8 +376,8 @@
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>הגדרה</div>
     <div class="box-body">
-      <p><strong>גרף המסלולים הקצרים</strong> <span class="term">G* = (V*, E*)</span>: תת-גרף של <span class="term">G</span> שמכיל קודקוד <span class="term">v</span> ⇔ <span class="term">v</span> נגיש מ-<span class="term">s</span>, וקשת <span class="term">(u, v) ∈ E*</span> ⇔ הקשת קיימת ב-<span class="term">G</span> וגם <span class="term">d[v] = d[u] + 1</span>.</p>
-      <p><strong>מה היא נותנת:</strong> כל מסלול ב-<span class="term">G*</span> מ-<span class="term">s</span> ל-<span class="term">v</span> הוא מסלול קצר ביותר ב-<span class="term">G</span>. ההפך גם נכון.</p>
+      <p><strong>גרף המסלולים הקצרים</strong> \(G^* = (V^*, E^*)\): תת-גרף של \(G\) שמכיל קודקוד \(v\) ⇔ \(v\) נגיש מ-\(s\), וקשת \((u, v) \in E^*\) ⇔ הקשת קיימת ב-\(G\) וגם <span class="term">d[v] = d[u] + 1</span>.</p>
+      <p><strong>מה היא נותנת:</strong> כל מסלול ב-\(G^*\) מ-\(s\) ל-\(v\) הוא מסלול קצר ביותר ב-\(G\). ההפך גם נכון.</p>
     </div>
   </div>
 
@@ -389,8 +389,8 @@
 for each edge (u, v) in E:
     if d[v] = d[u] + 1:
         E* = E* ∪ {(u, v)}</code></pre>
-      <p>סיבוכיות: <span class="term">Θ(n+m)</span> נוסף ל-BFS.</p>
-      <p><strong>מבנה:</strong> <span class="term">G*</span> הוא DAG מכוון משכבות, כל קשת מקדמת בדיוק שכבה אחת. ספירת מסלולים: אפשר לחשב את "מספר המסלולים הקצרים מ-<span class="term">s</span> ל-<span class="term">v</span>" ב-<span class="term">G*</span> דרך DP פשוט.</p>
+      <p>סיבוכיות: \(\Theta (n+m)\) נוסף ל-BFS.</p>
+      <p><strong>מבנה:</strong> \(G^*\) הוא DAG מכוון משכבות, כל קשת מקדמת בדיוק שכבה אחת. ספירת מסלולים: אפשר לחשב את "מספר המסלולים הקצרים מ-\(s\) ל-\(v\)" ב-\(G^*\) דרך DP פשוט.</p>
     </div>
   </div>
 
@@ -399,18 +399,18 @@ for each edge (u, v) in E:
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>בעיית הכדים</div>
     <div class="box-body">
-      <p><strong>הבעיה:</strong> שני כדים, אחד בגודל <span class="term">a=5</span> ליטר ואחד בגודל <span class="term">b=3</span> ליטר. אפשר: למלא את אחד הכדים עד הסוף, לרוקן אחד, או להעביר מים מאחד לשני עד שאחד מלא או השני ריק. <strong>שאלה:</strong> כמה צעדים מינימליים נדרשים כדי להשיג בדיוק 4 ליטר באחד הכדים?</p>
+      <p><strong>הבעיה:</strong> שני כדים, אחד בגודל \(a=5\) ליטר ואחד בגודל \(b=3\) ליטר. אפשר: למלא את אחד הכדים עד הסוף, לרוקן אחד, או להעביר מים מאחד לשני עד שאחד מלא או השני ריק. <strong>שאלה:</strong> כמה צעדים מינימליים נדרשים כדי להשיג בדיוק 4 ליטר באחד הכדים?</p>
 
       <p><strong>מידול לגרף:</strong></p>
       <ul>
-        <li><strong>קודקוד:</strong> זוג <span class="term">(x, y)</span> שמייצג כמות מים בשני הכדים. <span class="term">0 ≤ x ≤ 5, 0 ≤ y ≤ 3</span>. סה״כ 6×4 = 24 מצבים אפשריים.</li>
-        <li><strong>קשת:</strong> מ-<span class="term">(x,y)</span> ל-<span class="term">(x',y')</span> אם״ם פעולה חוקית אחת מובילה ממצב אחד לשני.</li>
-        <li><strong>מצב התחלתי:</strong> <span class="term">(0, 0)</span>. <strong>מצב מטרה:</strong> כל מצב שבו <span class="term">x=4</span> או <span class="term">y=4</span>.</li>
+        <li><strong>קודקוד:</strong> זוג \((x, y)\) שמייצג כמות מים בשני הכדים. \(0 \le x \le 5, 0 \le y \le 3\). סה״כ 6×4 = 24 מצבים אפשריים.</li>
+        <li><strong>קשת:</strong> מ-\((x,y)\) ל-\((x',y')\) אם״ם פעולה חוקית אחת מובילה ממצב אחד לשני.</li>
+        <li><strong>מצב התחלתי:</strong> \((0, 0)\). <strong>מצב מטרה:</strong> כל מצב שבו \(x=4\) או \(y=4\).</li>
       </ul>
 
-      <p><strong>פתרון:</strong> BFS מ-<span class="term">(0,0)</span>. המרחק לראשון מצב-המטרה = מספר הפעולות המינימלי.</p>
+      <p><strong>פתרון:</strong> BFS מ-\((0,0)\). המרחק לראשון מצב-המטרה = מספר הפעולות המינימלי.</p>
 
-      <p>סיבוכיות: <span class="term">O(ab)</span> מצבים, <span class="term">O(ab)</span> קשתות (כל מצב יש לו לכל היותר 6 פעולות לבצע). BFS רץ ב-<span class="term">Θ(ab)</span>.</p>
+      <p>סיבוכיות: \(O(ab)\) מצבים, \(O(ab)\) קשתות (כל מצב יש לו לכל היותר 6 פעולות לבצע). BFS רץ ב-\(\Theta (ab)\).</p>
     </div>
   </div>
 
@@ -419,9 +419,9 @@ for each edge (u, v) in E:
   <table>
     <tr><th>אפיון</th><th>DFS</th><th>BFS</th></tr>
     <tr><td>מבנה</td><td>סטאק (רקורסיה)</td><td>תור FIFO</td></tr>
-    <tr><td>מאפיין מרכזי</td><td>זמני <span class="term">d, f</span></td><td>מרחק <span class="term">d[v]</span></td></tr>
+    <tr><td>מאפיין מרכזי</td><td>זמני \(d, f\)</td><td>מרחק <span class="term">d[v]</span></td></tr>
     <tr><td>מסלולים</td><td>כל מסלול (לא בהכרח קצר)</td><td>מסלול קצר ביותר (במס׳ קשתות)</td></tr>
-    <tr><td>סיבוכיות</td><td><span class="term">Θ(n+m)</span></td><td><span class="term">Θ(n+m)</span></td></tr>
+    <tr><td>סיבוכיות</td><td>\(\Theta (n+m)\)</td><td>\(\Theta (n+m)\)</td></tr>
     <tr><td>שימושים</td><td>SCC, מעגלים, גשרים</td><td>מסלולים קצרים, מידול בעיות</td></tr>
   </table>
 
@@ -434,30 +434,30 @@ for each edge (u, v) in E:
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">BFS · invariant proof</span>
-          <p>בריצת BFS, נטען שלכל זוג קודקודים <span class="term">u, v</span> שמופיעים בתור באותו זמן: <span class="term">d[u] ≤ d[v]</span> אם״ם <span class="term">u</span> הוצא ל-Q לפני <span class="term">v</span>. הוכח את הטענה.</p>
+          <p>בריצת BFS, נטען שלכל זוג קודקודים \(u, v\) שמופיעים בתור באותו זמן: <span class="term">d[u] ≤ d[v]</span> אם״ם \(u\) הוצא ל-Q לפני \(v\). הוכח את הטענה.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">אינווריאנט</div>
-            <p>נטען: בכל רגע במהלך BFS, אם התור מכיל את הקודקודים <span class="term">v₁, v₂, ..., vₖ</span> לפי סדר ההכנסה, אז:</p>
+            <p>נטען: בכל רגע במהלך BFS, אם התור מכיל את הקודקודים \(v_{1}, v_{2}, ..., v_{k}\) לפי סדר ההכנסה, אז:</p>
             $$d[v_1] \leq d[v_2] \leq \ldots \leq d[v_k] \leq d[v_1] + 1$$
             <p>(כלומר, ה-d-ים מסודרים, וההפרש בין הראשון לאחרון בתור הוא לכל היותר 1.)</p>
           </div>
 
           <div class="step">
             <div class="step-label">הוכחה באינדוקציה על מס׳ פעולות התור</div>
-            <p><strong>בסיס:</strong> בתחילה התור מכיל רק <span class="term">s</span>, ו-<span class="term">d[s] = 0</span>. האינווריאנט מתקיים טריוויאלית.</p>
+            <p><strong>בסיס:</strong> בתחילה התור מכיל רק \(s\), ו-<span class="term">d[s] = 0</span>. האינווריאנט מתקיים טריוויאלית.</p>
 
-            <p><strong>צעד הוצאה (dequeue u):</strong> נסיר את <span class="term">v₁ = u</span>. הסדר נשמר. ההפרש בין הראשון לאחרון לאחר ההסרה הוא לכל היותר <span class="term">d[v_k] - d[v_2]</span> ≤ <span class="term">d[v_k] - d[v_1]</span> ≤ 1. ✓</p>
+            <p><strong>צעד הוצאה (dequeue u):</strong> נסיר את \(v_{1} = u\). הסדר נשמר. ההפרש בין הראשון לאחרון לאחר ההסרה הוא לכל היותר <span class="term">d[v_k] - d[v_2]</span> ≤ <span class="term">d[v_k] - d[v_1]</span> ≤ 1. ✓</p>
 
-            <p><strong>צעד הכנסה (enqueue x):</strong> כש-<span class="term">u</span> נסרק (כעת הוצא), הוסף <span class="term">x</span> שכן של <span class="term">u</span> וצבעו לבן. הקובע: <span class="term">d[x] = d[u] + 1</span>. נטעון ש-<span class="term">d[x]</span> גדול-שווה לכל ה-<span class="term">d[vᵢ]</span> בתור.</p>
-            <p>בזמן הסריקה של <span class="term">u</span>, היה <span class="term">u</span> בראש התור לפני ההוצאה. אז כל <span class="term">vᵢ</span> בתור (שנכנסו אחרי <span class="term">u</span>) קיימים בגלל <span class="term">d[vᵢ] ≥ d[u] = d[x] - 1</span>, וההפרש ביניהם לכל היותר 1. אז <span class="term">d[vᵢ] ∈ {d[u], d[u]+1}</span>, ו-<span class="term">d[x] = d[u]+1 ≥ d[vᵢ]</span>. בנוסף, <span class="term">d[x] = d[v_1] + 1</span> כי <span class="term">v_1</span> זה ה-<span class="term">u</span> שיצא. האינווריאנט נשמר. ∎</p>
+            <p><strong>צעד הכנסה (enqueue x):</strong> כש-\(u\) נסרק (כעת הוצא), הוסף \(x\) שכן של \(u\) וצבעו לבן. הקובע: <span class="term">d[x] = d[u] + 1</span>. נטעון ש-<span class="term">d[x]</span> גדול-שווה לכל ה-<span class="term">d[vᵢ]</span> בתור.</p>
+            <p>בזמן הסריקה של \(u\), היה \(u\) בראש התור לפני ההוצאה. אז כל \(v_{i}\) בתור (שנכנסו אחרי \(u\)) קיימים בגלל <span class="term">d[vᵢ] ≥ d[u] = d[x] - 1</span>, וההפרש ביניהם לכל היותר 1. אז <span class="term">d[vᵢ] ∈ {d[u], d[u]+1}</span>, ו-<span class="term">d[x] = d[u]+1 ≥ d[vᵢ]</span>. בנוסף, <span class="term">d[x] = d[v_1] + 1</span> כי <span class="term">v_1</span> זה ה-\(u\) שיצא. האינווריאנט נשמר. ∎</p>
           </div>
 
           <div class="final-answer">
-            התוצאה: BFS באמת מבצע "סריקה לפי שכבות" — קודקודים במרחק <span class="term">k</span> נכנסים לתור לפני קודקודים במרחק <span class="term">k+1</span>.
+            התוצאה: BFS באמת מבצע "סריקה לפי שכבות" — קודקודים במרחק \(k\) נכנסים לתור לפני קודקודים במרחק \(k+1\).
           </div>
         </div>
       </div>
@@ -472,33 +472,33 @@ for each edge (u, v) in E:
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">BFS · shortest paths graph properties</span>
-          <p>יהי <span class="term">G = (V, E)</span> גרף מכוון, <span class="term">s ∈ V</span>, ותהי <span class="term">(u, v) ∈ E</span>. הוכח:</p>
-          <p><strong>(א)</strong> <span class="term">(u, v)</span> שייכת לגרף המסלולים הקצרים ביותר מ-<span class="term">s</span> אם״ם <span class="term">δ(s, v) = δ(s, u) + 1</span> וגם <span class="term">δ(s, u) &lt; ∞</span>.</p>
-          <p><strong>(ב)</strong> בגרף המסלולים הקצרים ביותר מ-<span class="term">s</span> אין מעגל.</p>
+          <p>יהי \(G = (V, E)\) גרף מכוון, \(s \in V\), ותהי \((u, v) \in E\). הוכח:</p>
+          <p><strong>(א)</strong> \((u, v)\) שייכת לגרף המסלולים הקצרים ביותר מ-\(s\) אם״ם \(\delta (s, v) = \delta (s, u) + 1\) וגם \(\delta (s, u) &lt; \infty\).</p>
+          <p><strong>(ב)</strong> בגרף המסלולים הקצרים ביותר מ-\(s\) אין מעגל.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">סעיף א — כיוון 1: התנאי גורר שהקשת בגרף</div>
-            <p>נניח <span class="term">δ(s, v) = δ(s, u) + 1</span> ו-<span class="term">δ(s, u) &lt; ∞</span>. מהשני, יש מסלול קצר ביותר <span class="term">P_u</span> מ-<span class="term">s</span> ל-<span class="term">u</span> באורך <span class="term">δ(s, u)</span>.</p>
-            <p>נשרשר את הקשת <span class="term">(u, v)</span> לסוף <span class="term">P_u</span>: נקבל מסלול חוקי מ-<span class="term">s</span> ל-<span class="term">v</span> באורך <span class="term">δ(s, u) + 1 = δ(s, v)</span>. זה מסלול קצר ביותר, והקשת <span class="term">(u, v)</span> משתתפת בו. לכן <span class="term">(u, v)</span> בגרף המסלולים הקצרים. ✓</p>
+            <p>נניח \(\delta (s, v) = \delta (s, u) + 1\) ו-\(\delta (s, u) &lt; \infty\). מהשני, יש מסלול קצר ביותר <span class="term">P_u</span> מ-\(s\) ל-\(u\) באורך \(\delta (s, u)\).</p>
+            <p>נשרשר את הקשת \((u, v)\) לסוף <span class="term">P_u</span>: נקבל מסלול חוקי מ-\(s\) ל-\(v\) באורך \(\delta (s, u) + 1 = \delta (s, v)\). זה מסלול קצר ביותר, והקשת \((u, v)\) משתתפת בו. לכן \((u, v)\) בגרף המסלולים הקצרים. ✓</p>
           </div>
 
           <div class="step">
             <div class="step-label">סעיף א — כיוון 2: הקשת בגרף גוררת את התנאי</div>
-            <p>נניח <span class="term">(u, v)</span> בגרף המסלולים הקצרים. אז קיים מסלול קצר ביותר <span class="term">P</span> מ-<span class="term">s</span> ל-<span class="term">v</span> שעובר דרך הקשת <span class="term">(u, v)</span>. הקודקוד הקודם לפני <span class="term">v</span> ב-<span class="term">P</span> הוא <span class="term">u</span>.</p>
-            <p>מ"אי-שוויון המשולש — המקרה ההדוק" (תכונה ידועה של מסלולים קצרים): אם <span class="term">u</span> הוא הקודקוד הלפני-אחרון במסלול קצר ביותר מ-<span class="term">s</span> ל-<span class="term">v</span>, אז <span class="term">δ(s, v) = δ(s, u) + 1</span>. ובוודאי <span class="term">δ(s, u) &lt; ∞</span> כי קיים מסלול. ✓</p>
+            <p>נניח \((u, v)\) בגרף המסלולים הקצרים. אז קיים מסלול קצר ביותר \(P\) מ-\(s\) ל-\(v\) שעובר דרך הקשת \((u, v)\). הקודקוד הקודם לפני \(v\) ב-\(P\) הוא \(u\).</p>
+            <p>מ"אי-שוויון המשולש — המקרה ההדוק" (תכונה ידועה של מסלולים קצרים): אם \(u\) הוא הקודקוד הלפני-אחרון במסלול קצר ביותר מ-\(s\) ל-\(v\), אז \(\delta (s, v) = \delta (s, u) + 1\). ובוודאי \(\delta (s, u) &lt; \infty\) כי קיים מסלול. ✓</p>
           </div>
 
           <div class="step">
             <div class="step-label">סעיף ב — אין מעגלים בגרף המסלולים הקצרים</div>
-            <p>נניח בשלילה שיש מעגל <span class="term">(v₀, v₁, ..., vₖ = v₀)</span> באורך <span class="term">k ≥ 1</span> בגרף המסלולים הקצרים.</p>
-            <p>מסעיף א, לכל קשת <span class="term">(vᵢ, vᵢ₊₁)</span> במעגל:</p>
+            <p>נניח בשלילה שיש מעגל \((v_{0}, v_{1}, ..., v_{k} = v_{0})\) באורך \(k \ge 1\) בגרף המסלולים הקצרים.</p>
+            <p>מסעיף א, לכל קשת \((v_{i}, v_{i+1})\) במעגל:</p>
             $$\delta(s, v_{i+1}) = \delta(s, v_i) + 1$$
             <p>נסכם על פני כל קשתות המעגל:</p>
             $$\sum_{i=0}^{k-1} \delta(s, v_{i+1}) = \sum_{i=0}^{k-1} \delta(s, v_i) + k$$
-            <p>שני האגפים שווים כיוון ש-<span class="term">v₀ = vₖ</span> (סכומים מחזוריים זהים). לכן <span class="term">0 = k</span>. אבל <span class="term">k ≥ 1</span> — סתירה. ∎</p>
+            <p>שני האגפים שווים כיוון ש-\(v_{0} = v_{k}\) (סכומים מחזוריים זהים). לכן \(0 = k\). אבל \(k \ge 1\) — סתירה. ∎</p>
           </div>
 
           <div class="final-answer">
@@ -516,7 +516,7 @@ for each edge (u, v) in E:
     <div class="box-head"><span class="icon">📌</span>סיכום BFS</div>
     <div class="box-body">
       <ul>
-        <li><strong>סיבוכיות:</strong> <span class="term">Θ(n+m)</span>.</li>
+        <li><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</li>
         <li><strong>מבנה נתונים:</strong> תור FIFO.</li>
         <li><strong>תוצרים:</strong> <span class="term">d[v]</span> (מרחק בקשתות) ו-<span class="term">p[v]</span> (אב בעץ).</li>
         <li><strong>נכונות:</strong> <span class="term">d[v] = δ(s,v)</span> לכל קודקוד נגיש.</li>

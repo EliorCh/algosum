@@ -201,7 +201,7 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>תזכורת — שיטת Ford ופעולת Relax</div>
     <div class="box-body">
-      <p><strong>אתחול:</strong> <span class="term">d[s]=0</span>, ולכל <span class="term">v≠s</span> בצע <span class="term">d[v]=∞</span> ו-<span class="term">p[v]=NULL</span>.</p>
+      <p><strong>אתחול:</strong> <span class="term">d[s]=0</span>, ולכל \(v\neq s\) בצע <span class="term">d[v]=∞</span> ו-<span class="term">p[v]=NULL</span>.</p>
       <p><strong>פעולת Relax על קשת (u,v):</strong> אם מתקיים התנאי</p>
       $$d[v] > d[u] + w(u,v)$$
       <p>אז מעדכנים:</p>
@@ -214,8 +214,8 @@
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>ארבע ההבחנות של שיטת Ford</div>
     <div class="box-body">
-      <p><strong>הבחנה א׳ — מונוטוניות:</strong> לכל קודקוד <span class="term">v</span>, ערכי <span class="term">d[v]</span> יורדים מונוטונית.</p>
-      <p><strong>הבחנה ב׳ — משמעות d[v]:</strong> בכל שלב שבו <span class="term">d[v]≠∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של מסלול כלשהו מ-<span class="term">s</span> ל-<span class="term">v</span>, העובר דרך הקשת <span class="term">(p[v],v)</span>.</p>
+      <p><strong>הבחנה א׳ — מונוטוניות:</strong> לכל קודקוד \(v\), ערכי <span class="term">d[v]</span> יורדים מונוטונית.</p>
+      <p><strong>הבחנה ב׳ — משמעות d[v]:</strong> בכל שלב שבו <span class="term">d[v]≠∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של מסלול כלשהו מ-\(s\) ל-\(v\), העובר דרך הקשת <span class="term">(p[v],v)</span>.</p>
       <p><strong>הבחנה ג׳ — חסם תחתון:</strong> בכל שלב ולכל קודקוד מתקיים</p>
       $$d[v] \geq \delta(s,v)$$
       <p><strong>הבחנה ד׳ — סופיות התיקון:</strong> אם בנקודת זמן כלשהי הערך נכון, כלומר</p>
@@ -226,13 +226,13 @@
   </div>
 
   <h3>תזכורת קצרה — Bellman-Ford</h3>
-  <p>זה האלגוריתם המכליל ביותר. עובד על כל גרף מכוון, כולל משקלים שליליים, ויודע לזהות מעגלים שליליים. הוא מבצע <span class="term">n−1</span> איטרציות; בכל איטרציה הוא עובר על <em>כל</em> קשתות הגרף ומבצע Relax.</p>
+  <p>זה האלגוריתם המכליל ביותר. עובד על כל גרף מכוון, כולל משקלים שליליים, ויודע לזהות מעגלים שליליים. הוא מבצע \(n-1\) איטרציות; בכל איטרציה הוא עובר על <em>כל</em> קשתות הגרף ומבצע Relax.</p>
 
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>למה דווקא n−1 איטרציות?</div>
     <div class="box-body">
-      <p>אם אין מעגלים שליליים — קיים מסלול קל ביותר <em>פשוט</em> לכל קודקוד, ובמסלול פשוט יש לכל היותר <span class="term">n−1</span> קשתות. <strong>טענת העזר:</strong> אחרי <span class="term">k</span> איטרציות, <span class="term">d[v]</span> כבר משקלל את כל המסלולים מ-<span class="term">s</span> ל-<span class="term">v</span> בעלי <em>לכל היותר k קשתות</em>. לכן אחרי <span class="term">n−1</span> איטרציות סיימנו.</p>
-      <p>איטרציה נוספת (ה-n-ית) משמשת ל<strong>זיהוי מעגלים שליליים</strong>: אם עדיין קיימת קשת משפרת — קיים מעגל שלילי נגיש מ-<span class="term">s</span>.</p>
+      <p>אם אין מעגלים שליליים — קיים מסלול קל ביותר <em>פשוט</em> לכל קודקוד, ובמסלול פשוט יש לכל היותר \(n-1\) קשתות. <strong>טענת העזר:</strong> אחרי \(k\) איטרציות, <span class="term">d[v]</span> כבר משקלל את כל המסלולים מ-\(s\) ל-\(v\) בעלי <em>לכל היותר k קשתות</em>. לכן אחרי \(n-1\) איטרציות סיימנו.</p>
+      <p>איטרציה נוספת (ה-n-ית) משמשת ל<strong>זיהוי מעגלים שליליים</strong>: אם עדיין קיימת קשת משפרת — קיים מעגל שלילי נגיש מ-\(s\).</p>
     </div>
   </div>
 
@@ -276,8 +276,8 @@
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>הרעיון המרכזי</div>
     <div class="box-body">
-      <p>בגרף אציקלי, קיים מיון טופולוגי לקודקודים. <strong>טענה:</strong> קיים מיון טופולוגי שבו <span class="term">s</span> מופיע ראשון (כל קודקוד שלא נגיש מ-<span class="term">s</span> ממילא יישאר עם <span class="term">d=∞</span> — אפשר להתעלם ממנו).</p>
-      <p>אם נסרוק את הקודקודים <em>לפי הסדר הטופולוגי</em> ולכל קודקוד <span class="term">u</span> נבצע Relax על כל קשתותיו היוצאות, אז <strong>כשמגיעים לקודקוד u — כבר ביצענו Relax על כל הקשתות הנכנסות אליו</strong>. לכן <span class="term">d[u]</span> כבר נכון, ומעבר אחד מספיק.</p>
+      <p>בגרף אציקלי, קיים מיון טופולוגי לקודקודים. <strong>טענה:</strong> קיים מיון טופולוגי שבו \(s\) מופיע ראשון (כל קודקוד שלא נגיש מ-\(s\) ממילא יישאר עם \(d=\infty\) — אפשר להתעלם ממנו).</p>
+      <p>אם נסרוק את הקודקודים <em>לפי הסדר הטופולוגי</em> ולכל קודקוד \(u\) נבצע Relax על כל קשתותיו היוצאות, אז <strong>כשמגיעים לקודקוד u — כבר ביצענו Relax על כל הקשתות הנכנסות אליו</strong>. לכן <span class="term">d[u]</span> כבר נכון, ומעבר אחד מספיק.</p>
     </div>
   </div>
 
@@ -298,7 +298,7 @@
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>דוגמת הרצה — DAG עם משקלים שליליים</div>
     <div class="box-body">
-      <p>הגרף הבא הוא אציקלי וקודקוד <span class="term">s</span> הוא מקור (אין קשתות נכנסות אליו). נמצא מק״בים מ-<span class="term">s</span> באמצעות מיון טופולוגי <span class="term">s, b, a, c</span>:</p>
+      <p>הגרף הבא הוא אציקלי וקודקוד \(s\) הוא מקור (אין קשתות נכנסות אליו). נמצא מק״בים מ-\(s\) באמצעות מיון טופולוגי \(s, b, a, c\):</p>
 
       <div class="figure">
         <svg viewBox="0 0 440 260" xmlns="http://www.w3.org/2000/svg">
@@ -345,10 +345,10 @@
           <line x1="103" y1="80" x2="338" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
           <text x="200" y="125" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700" fill="#be123c">−2</text>
         </svg>
-        <div class="cap">משקלי הקשתות (אדום) וערכי <span class="term">δ(s,v)</span> הסופיים (ירוק). שני משקלים שליליים — DAG-SP מטפל בזה ללא בעיה.</div>
+        <div class="cap">משקלי הקשתות (אדום) וערכי \(\delta (s,v)\) הסופיים (ירוק). שני משקלים שליליים — DAG-SP מטפל בזה ללא בעיה.</div>
       </div>
 
-      <p><strong>טבלת איטרציות לפי הסדר הטופולוגי <span class="term">s, b, a, c</span>:</strong></p>
+      <p><strong>טבלת איטרציות לפי הסדר הטופולוגי \(s, b, a, c\):</strong></p>
       <table>
         <tr><th>שלב</th><th>נסרק</th><th class="num">d[s]</th><th class="num">d[a]</th><th class="num">d[b]</th><th class="num">d[c]</th></tr>
         <tr><td>אתחול</td><td>—</td><td class="num">0</td><td class="num">∞</td><td class="num">∞</td><td class="num">∞</td></tr>
@@ -360,14 +360,14 @@
 
       <p style="margin-top:14px;"><strong>שים לב לשלב I:</strong> כש-s נסרק, כל הקשתות היוצאות ממנו מתעדכנות בבת אחת. ב-II ו-III, אף שעוברים על הקשתות, אף שיפור לא קורה כי <span class="term">d[c]=−2</span> כבר מינימלי. <strong>זה היתרון של DAG-SP:</strong> בזכות הסדר הטופולוגי, מעבר אחד מספיק — לא חוזרים על הקשתות שוב.</p>
 
-      <p><strong>למה המסלול הקצר ל-c הוא דרך הקשת הישירה?</strong> שלושה מסלולים אפשריים מ-<span class="term">s</span> ל-<span class="term">c</span>: ישיר (משקל −2), דרך a (5+(−4)=1), דרך b (6+(−3)=3). הישיר הוא הקצר. DAG-SP עובד <em>עם משקלים שליליים</em> כל עוד אין מעגלים — וזה היתרון הגדול שלו על Dijkstra.</p>
+      <p><strong>למה המסלול הקצר ל-c הוא דרך הקשת הישירה?</strong> שלושה מסלולים אפשריים מ-\(s\) ל-\(c\): ישיר (משקל −2), דרך a (5+(−4)=1), דרך b (6+(−3)=3). הישיר הוא הקצר. DAG-SP עובד <em>עם משקלים שליליים</em> כל עוד אין מעגלים — וזה היתרון הגדול שלו על Dijkstra.</p>
     </div>
   </div>
 
   <div class="box warn">
     <div class="box-head"><span class="icon">⚠</span>מה אם s לא מקור (כלומר יש לו דרגת כניסה > 0)?</div>
     <div class="box-body">
-      <p>אם <span class="term">s</span> אינו קודקוד מקור (יש קשתות הנכנסות אליו), <em>אין בעיה</em>: פשוט <strong>מוחקים את כל הקודקודים שאינם נגישים מ-s</strong> לפני ההרצה. בגרף שנותר, <span class="term">s</span> בהכרח יהיה מקור. הקודקודים הנגישים מ-<span class="term">s</span> דרך <span class="term">s</span> בלבד — שום קשת לא הולכת חזרה ל-<span class="term">s</span> כי הגרף אציקלי.</p>
+      <p>אם \(s\) אינו קודקוד מקור (יש קשתות הנכנסות אליו), <em>אין בעיה</em>: פשוט <strong>מוחקים את כל הקודקודים שאינם נגישים מ-s</strong> לפני ההרצה. בגרף שנותר, \(s\) בהכרח יהיה מקור. הקודקודים הנגישים מ-\(s\) דרך \(s\) בלבד — שום קשת לא הולכת חזרה ל-\(s\) כי הגרף אציקלי.</p>
     </div>
   </div>
 
@@ -376,12 +376,12 @@
   <!-- ============================================================== -->
   <h2>אלגוריתם Dijkstra</h2>
 
-  <p>אלגוריתם Dijkstra פותר את בעיית המוצא היחיד בגרף עם <strong>משקלים אי-שליליים</strong> ביעילות <span class="term amber">Θ(m + n log n)</span> (עם ערימת פיבונאצ׳י). הוא בוחר בכל שלב את הקודקוד עם <span class="term">d</span> מינימלי שטרם טופל, ועליו מבצע Relax.</p>
+  <p>אלגוריתם Dijkstra פותר את בעיית המוצא היחיד בגרף עם <strong>משקלים אי-שליליים</strong> ביעילות <span class="term amber">Θ(m + n log n)</span> (עם ערימת פיבונאצ׳י). הוא בוחר בכל שלב את הקודקוד עם \(d\) מינימלי שטרם טופל, ועליו מבצע Relax.</p>
 
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>אבחנת הקדימות — הבסיס לחמדנות</div>
     <div class="box-body">
-      <p><strong>טענה:</strong> יהי <span class="term">G=(V,E,w)</span> גרף ממושקל עם <em>משקלים אי-שליליים</em>. אם <span class="term">u</span> נמצא על מסלול קל ביותר מ-<span class="term">s</span> ל-<span class="term">v</span>, אז:</p>
+      <p><strong>טענה:</strong> יהי \(G=(V,E,w)\) גרף ממושקל עם <em>משקלים אי-שליליים</em>. אם \(u\) נמצא על מסלול קל ביותר מ-\(s\) ל-\(v\), אז:</p>
       $$\delta(s,u) \leq \delta(s,v)$$
       <p><strong>הוכחה (בקצרה):</strong> מתכונת תת-המסלולים מתקיים</p>
       $$\delta(s,v) = \delta(s,u) + \delta(u,v)$$
@@ -389,7 +389,7 @@
       $$\delta(u,v) \geq 0$$
       <p>ולכן, בהעברת אגפים</p>
       $$\delta(s,u) \leq \delta(s,v) \quad\checkmark$$
-      <p><strong>המסקנה החמדנית:</strong> הקודקוד עם <span class="term">d</span> מינימלי שטרם טופל הוא הבא ש"מוכן" — לא יכול להיווצר לו מסלול קצר יותר דרך קודקוד שעדיין בתור.</p>
+      <p><strong>המסקנה החמדנית:</strong> הקודקוד עם \(d\) מינימלי שטרם טופל הוא הבא ש"מוכן" — לא יכול להיווצר לו מסלול קצר יותר דרך קודקוד שעדיין בתור.</p>
     </div>
   </div>
 
@@ -413,7 +413,7 @@
 
   <h3>יעילות — לפי מימוש תור הקדימויות</h3>
 
-  <p>זמן הריצה של Dijkstra <strong>נשלט לחלוטין על-ידי פעולות תור הקדימויות</strong>. יש לנו <span class="term">n</span> פעולות <span class="term">DeleteMin</span> ו-<span class="term">m</span> פעולות <span class="term">DecreaseKey</span>. לכן הבחירה במבנה הנתונים קובעת הכל.</p>
+  <p>זמן הריצה של Dijkstra <strong>נשלט לחלוטין על-ידי פעולות תור הקדימויות</strong>. יש לנו \(n\) פעולות <span class="term">DeleteMin</span> ו-\(m\) פעולות <span class="term">DecreaseKey</span>. לכן הבחירה במבנה הנתונים קובעת הכל.</p>
 
   <div class="algo-compare">
     <table>
@@ -449,13 +449,13 @@
   </div>
 
   <div class="keypoint">
-    <strong>איך לזכור איזה מימוש הכי טוב מתי?</strong> כשהגרף <em>צפוף</em> (<span class="term">m=Θ(n²)</span>) — מערך רגיל ב-<span class="term">Θ(n²)</span> כבר טוב כמו ערימת פיבונאצ׳י. כשהגרף <em>דליל</em> (<span class="term">m=O(n)</span>) — ערימה בינארית נותנת <span class="term">O(n log n)</span>, וזה הכי מהיר בפועל. ערימת פיבונאצ׳י עוזרת באמצע (לדוגמה <span class="term">m=Θ(n log n)</span>).
+    <strong>איך לזכור איזה מימוש הכי טוב מתי?</strong> כשהגרף <em>צפוף</em> (\(m=\Theta (n^{2})\)) — מערך רגיל ב-\(\Theta (n^{2})\) כבר טוב כמו ערימת פיבונאצ׳י. כשהגרף <em>דליל</em> (\(m=O(n)\)) — ערימה בינארית נותנת \(O(n \log n)\), וזה הכי מהיר בפועל. ערימת פיבונאצ׳י עוזרת באמצע (לדוגמה \(m=\Theta (n \log n)\)).
   </div>
 
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>דוגמת הרצה — Dijkstra צעד אחר צעד</div>
     <div class="box-body">
-      <p>הגרף הבא, הקודקוד הראשי <span class="term">s</span>, וכל הקשתות עם משקלים <em>אי-שליליים</em>:</p>
+      <p>הגרף הבא, הקודקוד הראשי \(s\), וכל הקשתות עם משקלים <em>אי-שליליים</em>:</p>
 
       <div class="figure">
         <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
@@ -492,7 +492,7 @@
           <line x1="244" y1="160" x2="360" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#arrow2)"/>
           <text x="295" y="160" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">7</text>
         </svg>
-        <div class="cap">הצהוב הוא <span class="term">s</span>. נריץ Dijkstra ונציג את התור בכל שלב.</div>
+        <div class="cap">הצהוב הוא \(s\). נריץ Dijkstra ונציג את התור בכל שלב.</div>
       </div>
 
       <table>
@@ -504,7 +504,7 @@
         <tr><td>4</td><td>t</td><td class="num">[]</td><td class="num highlight">0</td><td class="num highlight">4</td><td class="num highlight">6</td><td class="num highlight">13</td></tr>
       </table>
 
-      <p style="margin-top:14px;"><strong>שים לב לשלב 2:</strong> כשהוצאנו את <span class="term">x</span>, ערך <span class="term">d[w]</span> ירד מ-8 ל-6 דרך הקשת <span class="term">s→x→w</span>. זה בדיוק מה ש-<span class="term">DecreaseKey</span> עושה — מעדכן את העדיפות בתוך התור.</p>
+      <p style="margin-top:14px;"><strong>שים לב לשלב 2:</strong> כשהוצאנו את \(x\), ערך <span class="term">d[w]</span> ירד מ-8 ל-6 דרך הקשת \(s\to x\to w\). זה בדיוק מה ש-<span class="term">DecreaseKey</span> עושה — מעדכן את העדיפות בתוך התור.</p>
     </div>
   </div>
 
@@ -544,10 +544,10 @@
           <line x1="214" y1="160" x2="360" y2="113" stroke="#475569" stroke-width="2" marker-end="url(#arrow3)"/>
           <text x="280" y="155" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">2</text>
         </svg>
-        <div class="cap">הקשת מ-<span class="term">x</span> ל-<span class="term">w</span> שלילית. Dijkstra יוציא את <span class="term">w</span> מהתור עם <span class="term">d[w]=1</span>, אבל המסלול הקצר באמת הוא <span class="term">s→x→w</span> במשקל 0.</div>
+        <div class="cap">הקשת מ-\(x\) ל-\(w\) שלילית. Dijkstra יוציא את \(w\) מהתור עם <span class="term">d[w]=1</span>, אבל המסלול הקצר באמת הוא \(s\to x\to w\) במשקל 0.</div>
       </div>
 
-      <p><strong>הריצה:</strong> אחרי שמוציאים את <span class="term">s</span>, התור הוא <span class="term">[w:1, x:2, t:∞]</span>. Dijkstra בוחר את <span class="term">w</span> (מינימום), <em>סוגר אותו ל-d[w]=1</em>, ומעדכן <span class="term">d[t]=3</span>. אבל המסלול האמיתי <span class="term">s→x→w</span> שווה <span class="term">2 + (-2) = 0</span>, ולכן <span class="term">δ(s,t)=2</span>, לא 3.</p>
+      <p><strong>הריצה:</strong> אחרי שמוציאים את \(s\), התור הוא \([w:1, x:2, t:\infty ]\). Dijkstra בוחר את \(w\) (מינימום), <em>סוגר אותו ל-d[w]=1</em>, ומעדכן <span class="term">d[t]=3</span>. אבל המסלול האמיתי \(s\to x\to w\) שווה \(2 + (-2) = 0\), ולכן \(\delta (s,t)=2\), לא 3.</p>
 
       <p><strong>למה החמדנות נשברת?</strong> אבחנת הקדימות הניחה <em>שכל המשקלים אי-שליליים</em> — בלעדיה, "הקודקוד עם d המינימלי" עדיין יכול לקבל שיפור דרך קשת שלילית עתידית.</p>
     </div>
@@ -558,51 +558,51 @@
   <!-- ============================================================== -->
   <h2>אלגוריתם A* — חיפוש מוכוון יעד</h2>
 
-  <p>עד עכשיו פתרנו את <em>בעיית המוצא היחיד</em>: מצא את המרחק מ-<span class="term">s</span> לכל הקודקודים. אבל לעיתים אנחנו רוצים רק את המרחק <strong>מ-s ל-t</strong> (זוג יחיד) — למשל בניווט. <strong>A*</strong> הוא וריאנט של Dijkstra שמשתמש ב<em>יוריסטיקה</em> כדי לחסוך עבודה: במקום לסרוק שווה-בשווה לכל הכיוונים, הוא מטה את החיפוש <em>אל היעד</em>.</p>
+  <p>עד עכשיו פתרנו את <em>בעיית המוצא היחיד</em>: מצא את המרחק מ-\(s\) לכל הקודקודים. אבל לעיתים אנחנו רוצים רק את המרחק <strong>מ-s ל-t</strong> (זוג יחיד) — למשל בניווט. <strong>A*</strong> הוא וריאנט של Dijkstra שמשתמש ב<em>יוריסטיקה</em> כדי לחסוך עבודה: במקום לסרוק שווה-בשווה לכל הכיוונים, הוא מטה את החיפוש <em>אל היעד</em>.</p>
 
   <div class="box theory">
     <div class="box-head"><span class="icon">📘</span>הרעיון: עדיפות = מה שיש + הערכה למה שנותר</div>
     <div class="box-body">
-      <p>במקום לסדר את התור לפי <span class="term">d[v]</span> בלבד, A* משתמש בערך <strong>מורכב</strong> שלוקח בחשבון גם הערכה כמה נותר עד היעד <span class="term">t</span>:</p>
+      <p>במקום לסדר את התור לפי <span class="term">d[v]</span> בלבד, A* משתמש בערך <strong>מורכב</strong> שלוקח בחשבון גם הערכה כמה נותר עד היעד \(t\):</p>
       $$q[v] = d[v] + h(v)$$
-      <p>כאשר <span class="term">h(v)</span> היא <strong>פונקציית יוריסטיקה</strong> — הערכה (לא מדויקת) של המרחק מ-<span class="term">v</span> ל-<span class="term">t</span>.</p>
-      <p><strong>קריטריון העצירה:</strong> כשמוציאים את <span class="term">t</span> מהתור — מסיימים.</p>
+      <p>כאשר \(h(v)\) היא <strong>פונקציית יוריסטיקה</strong> — הערכה (לא מדויקת) של המרחק מ-\(v\) ל-\(t\).</p>
+      <p><strong>קריטריון העצירה:</strong> כשמוציאים את \(t\) מהתור — מסיימים.</p>
     </div>
   </div>
 
   <div class="box formula">
     <div class="box-head"><span class="icon">📐</span>תנאי קבילות היוריסטיקה (Admissibility + Consistency)</div>
     <div class="box-body">
-      <p>כדי ש-A* יחזיר תוצאה נכונה, היוריסטיקה <span class="term">h</span> חייבת לקיים שלושה תנאים:</p>
+      <p>כדי ש-A* יחזיר תוצאה נכונה, היוריסטיקה \(h\) חייבת לקיים שלושה תנאים:</p>
 
-      <p><strong>① אי-שוויון המשולש על h</strong> (קונסיסטנטיות) — לכל קשת <span class="term">(u,v)</span>:</p>
+      <p><strong>① אי-שוויון המשולש על h</strong> (קונסיסטנטיות) — לכל קשת \((u,v)\):</p>
       $$h(u) \leq w(u,v) + h(v)$$
 
-      <p><strong>② אפס ביעד</strong> — בקודקוד היעד <span class="term">t</span>:</p>
+      <p><strong>② אפס ביעד</strong> — בקודקוד היעד \(t\):</p>
       $$h(t) = 0$$
 
-      <p><strong>③ חסם תחתון על המרחק האמיתי</strong> (קבילות) — לכל קודקוד <span class="term">v</span>:</p>
+      <p><strong>③ חסם תחתון על המרחק האמיתי</strong> (קבילות) — לכל קודקוד \(v\):</p>
       $$h(v) \leq \delta(v,t)$$
 
-      <p style="margin-top:14px;"><strong>שלושת התנאים יחד אומרים:</strong> ההערכה <span class="term">h</span> אופטימיסטית — היא תמיד <em>מקטינה או שווה</em> למרחק האמיתי, ולעולם לא מגזימה.</p>
+      <p style="margin-top:14px;"><strong>שלושת התנאים יחד אומרים:</strong> ההערכה \(h\) אופטימיסטית — היא תמיד <em>מקטינה או שווה</em> למרחק האמיתי, ולעולם לא מגזימה.</p>
     </div>
   </div>
 
   <h3>גרפים המדמים מפה דו-מימדית</h3>
 
-  <p>הדוגמה הקלאסית של A* היא ניווט על מפה. גרף ממושקל <span class="term">G=(V,E,w)</span> "ממדל מפה דו-מימדית" אם מתקיימים שני התנאים הבאים.</p>
+  <p>הדוגמה הקלאסית של A* היא ניווט על מפה. גרף ממושקל \(G=(V,E,w)\) "ממדל מפה דו-מימדית" אם מתקיימים שני התנאים הבאים.</p>
 
   <p><strong>תנאי 1:</strong> כל קודקוד הוא נקודה במישור —</p>
   $$V \subset \mathbb{R}^2$$
 
-  <p><strong>תנאי 2:</strong> משקל כל קשת שווה למרחק האוקלידי בין קצוותיה — לכל קשת <span class="term">((x₁,y₁), (x₂,y₂))</span>:</p>
+  <p><strong>תנאי 2:</strong> משקל כל קשת שווה למרחק האוקלידי בין קצוותיה — לכל קשת \(((x_{1},y_{1}), (x_{2},y_{2}))\):</p>
   $$w((x_1,y_1), (x_2,y_2)) = \sqrt{(x_1-x_2)^2 + (y_1-y_2)^2}$$
 
-  <p>במקרה הזה, היוריסטיקה הטבעית היא <strong>המרחק האוקלידי מ-<span class="term">v</span> ל-<span class="term">t</span></strong>:</p>
+  <p>במקרה הזה, היוריסטיקה הטבעית היא <strong>המרחק האוקלידי מ-\(v\) ל-\(t\)</strong>:</p>
   $$h(v) = \Delta_E(v, t) = \sqrt{(v_x - t_x)^2 + (v_y - t_y)^2}$$
 
   <div class="keypoint">
-    <strong>למה זה עובד?</strong> במפה דו-מימדית, המרחק האוקלידי הוא הקצר ביותר אפשרי בין שתי נקודות (קו ישר). כל מסלול בגרף יכול רק להיות ארוך יותר. לכן <span class="term">Δ_E(v,t)</span> בהכרח חסם תחתון על <span class="term">δ(v,t)</span> — תנאי 3. תנאי 1 הוא אי-שוויון המשולש של מטריקות, ותנאי 2 מתקיים כי <span class="term">Δ_E(t,t)=0</span>.
+    <strong>למה זה עובד?</strong> במפה דו-מימדית, המרחק האוקלידי הוא הקצר ביותר אפשרי בין שתי נקודות (קו ישר). כל מסלול בגרף יכול רק להיות ארוך יותר. לכן \(\Delta \_E(v,t)\) בהכרח חסם תחתון על \(\delta (v,t)\) — תנאי 3. תנאי 1 הוא אי-שוויון המשולש של מטריקות, ותנאי 2 מתקיים כי \(\Delta \_E(t,t)=0\).
   </div>
 
   <div class="code-label">
@@ -628,8 +628,8 @@
   <div class="box example">
     <div class="box-head"><span class="icon">💡</span>למה A* בודק פחות קודקודים מ-Dijkstra?</div>
     <div class="box-body">
-      <p>Dijkstra סורק קודקודים <em>שווה-בשווה לכל הכיוונים</em> מסביב ל-<span class="term">s</span> — הוא לא יודע איפה נמצא <span class="term">t</span>. A*, בעזרת היוריסטיקה, מטה את הסריקה לכיוון <span class="term">t</span>.</p>
-      <p><strong>אינטואיציה:</strong> דמיין את Dijkstra מתפשט כעיגול גדל מסביב ל-<span class="term">s</span> עד שמגיע ל-<span class="term">t</span>. A* מתפשט כ<em>אליפסה</em> מוארכת בכיוון <span class="term">t</span> — אותו תוצאה סופית, אבל הרבה פחות קודקודים נסרקים בדרך.</p>
+      <p>Dijkstra סורק קודקודים <em>שווה-בשווה לכל הכיוונים</em> מסביב ל-\(s\) — הוא לא יודע איפה נמצא \(t\). A*, בעזרת היוריסטיקה, מטה את הסריקה לכיוון \(t\).</p>
+      <p><strong>אינטואיציה:</strong> דמיין את Dijkstra מתפשט כעיגול גדל מסביב ל-\(s\) עד שמגיע ל-\(t\). A* מתפשט כ<em>אליפסה</em> מוארכת בכיוון \(t\) — אותו תוצאה סופית, אבל הרבה פחות קודקודים נסרקים בדרך.</p>
       <p>זה לא מקטין את ה<em>סיבוכיות הקבוצתית</em> במקרה הגרוע (היא נשארת כמו של Dijkstra), אבל ב<em>פועל</em> על גרפי מפות, A* יכול להיות מהיר פי 10 או יותר.</p>
     </div>
   </div>
@@ -639,8 +639,8 @@
     <div class="box-body">
       <p>אם הופכים את אחד התנאים (במיוחד תנאי 3 — חסם תחתון):</p>
       <ul>
-        <li>אם <span class="term">h</span> <strong>מגזימה</strong> (גדולה ממדי מהמרחק האמיתי) — A* עלול לפסול קודקוד שנמצא על מסלול קל ביותר אמיתי, ולהחזיר מסלול לא-אופטימלי.</li>
-        <li>אם <span class="term">h(t) ≠ 0</span> — קריטריון העצירה נשבר, אפשר לעצור מוקדם מדי.</li>
+        <li>אם \(h\) <strong>מגזימה</strong> (גדולה ממדי מהמרחק האמיתי) — A* עלול לפסול קודקוד שנמצא על מסלול קל ביותר אמיתי, ולהחזיר מסלול לא-אופטימלי.</li>
+        <li>אם \(h(t) \neq 0\) — קריטריון העצירה נשבר, אפשר לעצור מוקדם מדי.</li>
         <li>אם אין קונסיסטנטיות (תנאי 1) — אפשר לקבל מסלול לא-אופטימלי, גם אם תנאי 3 מתקיים.</li>
       </ul>
       <p style="margin-top:14px;"><strong>על המבחן:</strong> אם נותנים לך פונקצית h ושואלים אם A* יעבוד נכון — תבדוק את שלושת התנאים <em>במפורש</em>. אל תנחש.</p>
@@ -698,7 +698,7 @@
   </div>
 
   <div class="keypoint">
-    <strong>צ׳קליסט להחלטה במבחן:</strong> (1) האם הגרף אציקלי? → DAG-SP. (2) האם יש משקלים שליליים? → Bellman-Ford. (3) זוג יחיד + יש יוריסטיקה טבעית (מפה)? → A*. (4) משקלים בקבוצה סופית קטנה (למשל <span class="term">{1,2,3}</span>)? → שקול <strong>רדוקציה ל-BFS</strong>: החלף כל קשת במשקל <span class="term">k</span> במסלול באורך <span class="term">k</span>, ורוץ BFS על הגרף החדש. (5) כל היתר → Dijkstra.
+    <strong>צ׳קליסט להחלטה במבחן:</strong> (1) האם הגרף אציקלי? → DAG-SP. (2) האם יש משקלים שליליים? → Bellman-Ford. (3) זוג יחיד + יש יוריסטיקה טבעית (מפה)? → A*. (4) משקלים בקבוצה סופית קטנה (למשל \(\{1,2,3\}\))? → שקול <strong>רדוקציה ל-BFS</strong>: החלף כל קשת במשקל \(k\) במסלול באורך \(k\), ורוץ BFS על הגרף החדש. (5) כל היתר → Dijkstra.
   </div>
 
   <!-- ============================================================== -->
@@ -716,8 +716,8 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">true-false · BF properties</span>
-          <p>נתון גרף מכוון וממושקל <span class="term">G=(V,E,w)</span> עם קודקוד מוצא <span class="term">s</span>, ללא מעגלים שליליים. קיים בגרף קודקוד <span class="term">v</span> עבורו <em>שני</em> מסלולים קלים ביותר במשקל מ-<span class="term">s</span> ל-<span class="term">v</span>, אך באחד מהם (נקרא לו <span class="term">P₁</span>) <strong>יש פחות קשתות</strong> מאשר בשני (<span class="term">P₂</span>).</p>
-          <p><strong>הוכח או הפרך:</strong> Bellman-Ford יחזיר תמיד את המסלול <span class="term">P₁</span> (הקצר בקשתות).</p>
+          <p>נתון גרף מכוון וממושקל \(G=(V,E,w)\) עם קודקוד מוצא \(s\), ללא מעגלים שליליים. קיים בגרף קודקוד \(v\) עבורו <em>שני</em> מסלולים קלים ביותר במשקל מ-\(s\) ל-\(v\), אך באחד מהם (נקרא לו \(P_{1}\)) <strong>יש פחות קשתות</strong> מאשר בשני (\(P_{2}\)).</p>
+          <p><strong>הוכח או הפרך:</strong> Bellman-Ford יחזיר תמיד את המסלול \(P_{1}\) (הקצר בקשתות).</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
@@ -729,24 +729,24 @@
 
           <div class="step">
             <div class="step-label">שלב 2 · בניית גרף-הפרכה</div>
-            <p>גרף עם שלושה קודקודים <span class="term">s, u, v</span> וקשתות:</p>
+            <p>גרף עם שלושה קודקודים \(s, u, v\) וקשתות:</p>
             <ul>
-              <li><span class="term">(s,u)</span> במשקל <strong>2</strong></li>
-              <li><span class="term">(u,v)</span> במשקל <strong>3</strong></li>
-              <li><span class="term">(s,v)</span> במשקל <strong>5</strong> ← מסלול ישיר</li>
+              <li>\((s,u)\) במשקל <strong>2</strong></li>
+              <li>\((u,v)\) במשקל <strong>3</strong></li>
+              <li>\((s,v)\) במשקל <strong>5</strong> ← מסלול ישיר</li>
             </ul>
-            <p>שני מסלולים מ-<span class="term">s</span> ל-<span class="term">v</span>: <span class="term">P₁ = s→v</span> (קשת אחת, משקל 5) ו-<span class="term">P₂ = s→u→v</span> (שתי קשתות, משקל 5). שניהם קלים ביותר.</p>
+            <p>שני מסלולים מ-\(s\) ל-\(v\): \(P_{1} = s\to v\) (קשת אחת, משקל 5) ו-\(P_{2} = s\to u\to v\) (שתי קשתות, משקל 5). שניהם קלים ביותר.</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 3 · הסדר שמוביל ל-P₂</div>
-            <p>נריץ BF כשסדר הקשתות הוא: <span class="term">(s,u), (u,v), (s,v)</span>.</p>
+            <p>נריץ BF כשסדר הקשתות הוא: \((s,u), (u,v), (s,v)\).</p>
             <ul>
-              <li>Relax על <span class="term">(s,u)</span>: <span class="term">d[u]=2, p[u]=s</span></li>
-              <li>Relax על <span class="term">(u,v)</span>: <span class="term">d[v]=5, p[v]=u</span></li>
-              <li>Relax על <span class="term">(s,v)</span>: <span class="term">d[v] > d[s]+w(s,v)?</span> כלומר <span class="term">5 > 0+5</span>? לא. אין שיפור — <span class="term">p[v]</span> נשאר <span class="term">u</span>.</li>
+              <li>Relax על \((s,u)\): <span class="term">d[u]=2, p[u]=s</span></li>
+              <li>Relax על \((u,v)\): <span class="term">d[v]=5, p[v]=u</span></li>
+              <li>Relax על \((s,v)\): <span class="term">d[v] > d[s]+w(s,v)?</span> כלומר \(5 &gt; 0+5\)? לא. אין שיפור — <span class="term">p[v]</span> נשאר \(u\).</li>
             </ul>
-            <p>האלגוריתם החזיר את <span class="term">P₂</span> (דרך <span class="term">u</span>) — המסלול עם <em>יותר</em> קשתות.</p>
+            <p>האלגוריתם החזיר את \(P_{2}\) (דרך \(u\)) — המסלול עם <em>יותר</em> קשתות.</p>
           </div>
 
           <div class="final-answer">
@@ -766,7 +766,7 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">trace · Bellman-Ford</span>
-          <p>הרץ את Bellman-Ford על הקלט הבא, גרף מכוון ממושקל עם קודקודים <span class="term">A,B,C,D,E,F</span> וקודקוד מוצא <span class="term">D</span>. סדר הקשתות (משמאל לימין):</p>
+          <p>הרץ את Bellman-Ford על הקלט הבא, גרף מכוון ממושקל עם קודקודים \(A,B,C,D,E,F\) וקודקוד מוצא \(D\). סדר הקשתות (משמאל לימין):</p>
           <p style="direction:ltr;font-family:var(--mono);font-size:14px;background:#f5f5f4;padding:10px;border-radius:6px;">EF: 2, CE: −2, DC: 0, BC: 2, EB: 2, AD: −2, FD: 4, FA: 3, EA: 5, ED: 4</p>
           <p>הצג את התהליך בטבלה: לכל קודקוד את <span class="term">d[v]</span> ואת <span class="term">p[v]</span> בכל איטרציה.</p>
         </div>
@@ -780,27 +780,27 @@
 
           <div class="step">
             <div class="step-label">שלב 2 · איטרציה I — עוברים על הקשתות לפי הסדר</div>
-            <p>הקודקוד היחיד עם <span class="term">d≠∞</span> בתחילת האיטרציה הוא <span class="term">D</span>. רק קשתות שמתחילות מ-<span class="term">D</span> יכולות להפעיל שיפור:</p>
+            <p>הקודקוד היחיד עם \(d\neq \infty\) בתחילת האיטרציה הוא \(D\). רק קשתות שמתחילות מ-\(D\) יכולות להפעיל שיפור:</p>
             <ul>
-              <li><span class="term">EF: 2</span> → <span class="term">d[E]=∞</span>, אין שיפור</li>
-              <li><span class="term">CE: −2</span> → <span class="term">d[C]=∞</span>, אין שיפור</li>
-              <li><span class="term">DC: 0</span> → <span class="term">0+0=0 &lt; ∞</span>, יש שיפור: <span class="term">d[C]=0, p[C]=D</span></li>
-              <li>שאר הקשתות מתחילות מקודקודים עם <span class="term">d=∞</span> ולא משפרות</li>
+              <li>\(EF: 2\) → <span class="term">d[E]=∞</span>, אין שיפור</li>
+              <li>\(CE: -2\) → <span class="term">d[C]=∞</span>, אין שיפור</li>
+              <li>\(DC: 0\) → \(0+0=0 &lt; \infty\), יש שיפור: <span class="term">d[C]=0, p[C]=D</span></li>
+              <li>שאר הקשתות מתחילות מקודקודים עם \(d=\infty\) ולא משפרות</li>
             </ul>
             <p>אחרי איטרציה I: רק <span class="term">d[C]=0</span> עודכן.</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 3 · איטרציה II — שינויים בתוך אותה איטרציה</div>
-            <p><strong>שים לב:</strong> בתוך איטרציה אחת, אם קשת מוקדמת בסדר עדכנה את <span class="term">d[v]</span>, אז קשת מאוחרת יותר שיוצאת מ-<span class="term">v</span> יכולה <em>גם היא</em> להשתפר באותה איטרציה. נעקוב בקפדנות:</p>
+            <p><strong>שים לב:</strong> בתוך איטרציה אחת, אם קשת מוקדמת בסדר עדכנה את <span class="term">d[v]</span>, אז קשת מאוחרת יותר שיוצאת מ-\(v\) יכולה <em>גם היא</em> להשתפר באותה איטרציה. נעקוב בקפדנות:</p>
             <ul>
-              <li><span class="term">EF: 2</span> → עדיין <span class="term">d[E]=∞</span>, אין שיפור</li>
-              <li><span class="term">CE: −2</span> → <span class="term">0+(−2)=−2 &lt; ∞</span>, יש שיפור: <span class="term">d[E]=−2, p[E]=C</span> 🔔</li>
-              <li><span class="term">DC, BC</span>: אין שיפור</li>
-              <li><span class="term">EB: 2</span> → כעת <span class="term">d[E]=−2</span> (מהשלב הקודם!), אז <span class="term">−2+2=0 &lt; ∞</span>: <span class="term">d[B]=0, p[B]=E</span> 🔔</li>
-              <li><span class="term">AD, FD, FA</span>: אין שיפור</li>
-              <li><span class="term">EA: 5</span> → <span class="term">−2+5=3 &lt; ∞</span>: <span class="term">d[A]=3, p[A]=E</span> 🔔</li>
-              <li><span class="term">ED: 4</span> → <span class="term">−2+4=2 &gt; 0</span>, אין שיפור</li>
+              <li>\(EF: 2\) → עדיין <span class="term">d[E]=∞</span>, אין שיפור</li>
+              <li>\(CE: -2\) → \(0+(-2)=-2 &lt; \infty\), יש שיפור: <span class="term">d[E]=−2, p[E]=C</span> 🔔</li>
+              <li>\(DC, BC\): אין שיפור</li>
+              <li>\(EB: 2\) → כעת <span class="term">d[E]=−2</span> (מהשלב הקודם!), אז \(-2+2=0 &lt; \infty\): <span class="term">d[B]=0, p[B]=E</span> 🔔</li>
+              <li>\(AD, FD, FA\): אין שיפור</li>
+              <li>\(EA: 5\) → \(-2+5=3 &lt; \infty\): <span class="term">d[A]=3, p[A]=E</span> 🔔</li>
+              <li>\(ED: 4\) → \(-2+4=2 &gt; 0\), אין שיפור</li>
             </ul>
             <p>אחרי איטרציה II: <span class="term">d[E]=−2, d[B]=0, d[A]=3</span> — <strong>שלושה</strong> עדכונים באותה איטרציה.</p>
           </div>
@@ -808,9 +808,9 @@
           <div class="step">
             <div class="step-label">שלב 4 · איטרציה III</div>
             <ul>
-              <li><span class="term">EF: 2</span> → <span class="term">−2+2=0 &lt; ∞</span>: <span class="term">d[F]=0, p[F]=E</span> 🔔</li>
+              <li>\(EF: 2\) → \(-2+2=0 &lt; \infty\): <span class="term">d[F]=0, p[F]=E</span> 🔔</li>
               <li>שאר הקשתות בודקות מצב יציב — אף שיפור</li>
-              <li>(<span class="term">AD</span>: <span class="term">3+(−2)=1 &gt; 0</span>, <span class="term">CE</span>: <span class="term">0+(−2)=−2</span> שווה, <span class="term">EB</span>: <span class="term">−2+2=0</span> שווה, וכו׳)</li>
+              <li>(\(AD\): \(3+(-2)=1 &gt; 0\), \(CE\): \(0+(-2)=-2\) שווה, \(EB\): \(-2+2=0\) שווה, וכו׳)</li>
             </ul>
             <p>אחרי איטרציה III: רק <span class="term">d[F]=0</span> עודכן.</p>
           </div>
@@ -847,65 +847,65 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">algorithm design · reduction</span>
-          <p>נתון גרף מכוון <span class="term">G=(V,E,w)</span> שבו <strong>כל קשת בגרף שווה במשקלה ל-1 או 2 בלבד</strong> (כלומר <span class="term">w: E → {1,2}</span>), וקודקוד מוצא <span class="term">s</span>.</p>
-          <p>כתוב אלגוריתם <strong>לינארי</strong> בגודל הקלט שמוצא את המק״בים מ-<span class="term">s</span> לכל הקודקודים.</p>
-          <p><em>רמז:</em> אם נריץ Dijkstra נקבל <span class="term">O(m + n log n)</span> — לא מספיק טוב.</p>
+          <p>נתון גרף מכוון \(G=(V,E,w)\) שבו <strong>כל קשת בגרף שווה במשקלה ל-1 או 2 בלבד</strong> (כלומר \(w: E \to \{1,2\}\)), וקודקוד מוצא \(s\).</p>
+          <p>כתוב אלגוריתם <strong>לינארי</strong> בגודל הקלט שמוצא את המק״בים מ-\(s\) לכל הקודקודים.</p>
+          <p><em>רמז:</em> אם נריץ Dijkstra נקבל \(O(m + n \log n)\) — לא מספיק טוב.</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">שלב 1 · הרעיון</div>
-            <p>נעשה <strong>רדוקציה</strong> לבעיית מק״בים בגרף <em>ללא משקלים</em> (שעבורה BFS פותר ב-<span class="term">O(n+m)</span>). נחליף כל קשת במשקל 2 ב<em>מסלול</em> של שתי קשתות במשקל 1.</p>
+            <p>נעשה <strong>רדוקציה</strong> לבעיית מק״בים בגרף <em>ללא משקלים</em> (שעבורה BFS פותר ב-\(O(n+m)\)). נחליף כל קשת במשקל 2 ב<em>מסלול</em> של שתי קשתות במשקל 1.</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 2 · בניית הגרף G′</div>
-            <p>נגדיר גרף חדש <span class="term">G' = (V', E')</span>:</p>
+            <p>נגדיר גרף חדש \(G' = (V', E')\):</p>
             <ul>
-              <li><span class="term">V' = V ∪ V_new</span>, כאשר לכל קשת <span class="term">(i,j)∈E</span> שמשקלה 2 נוסיף קודקוד ביניים <span class="term">v_{i,j}</span></li>
-              <li>בונים את <span class="term">E'</span> מ-<span class="term">E</span> באופן הבא:
+              <li><span class="term">V' = V ∪ V_new</span>, כאשר לכל קשת \((i,j)\in E\) שמשקלה 2 נוסיף קודקוד ביניים \(v\_\{i,j\}\)</li>
+              <li>בונים את \(E'\) מ-\(E\) באופן הבא:
                 <ul>
-                  <li>קשת <span class="term">(i,j)</span> במשקל <strong>1</strong> נכנסת ל-<span class="term">E'</span> כפי שהיא</li>
-                  <li>קשת <span class="term">(i,j)</span> במשקל <strong>2</strong> מוחלפת (לא מתווספת!) בזוג קשתות: <span class="term">(i, v_{i,j})</span> ו-<span class="term">(v_{i,j}, j)</span></li>
+                  <li>קשת \((i,j)\) במשקל <strong>1</strong> נכנסת ל-\(E'\) כפי שהיא</li>
+                  <li>קשת \((i,j)\) במשקל <strong>2</strong> מוחלפת (לא מתווספת!) בזוג קשתות: \((i, v\_\{i,j\})\) ו-\((v\_\{i,j\}, j)\)</li>
                 </ul>
               </li>
             </ul>
-            <p><strong>חשוב:</strong> ב-<span class="term">G'</span> כל הקשתות באותו משקל (1). זה מאפשר להריץ BFS עליו ולקבל מק״בים במונחי <em>מספר קשתות</em>, ששקול למשקל המקורי ב-G.</p>
+            <p><strong>חשוב:</strong> ב-\(G'\) כל הקשתות באותו משקל (1). זה מאפשר להריץ BFS עליו ולקבל מק״בים במונחי <em>מספר קשתות</em>, ששקול למשקל המקורי ב-G.</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 3 · האלגוריתם</div>
             <ol>
-              <li>בנה את <span class="term">G'</span> מ-<span class="term">G</span>.</li>
-              <li>הרץ BFS על <span class="term">G'</span> מ-<span class="term">s</span>. קבל מערכי <span class="term">d, p</span>.</li>
-              <li>בנה מערך פלט <span class="term">d'</span> עבור הקודקודים המקוריים בלבד: לכל <span class="term">v∈V</span>: <span class="term">d'[v] = d[v]</span>.</li>
-              <li>בנה <span class="term">p'</span>: אם <span class="term">p[j]∈V</span> אז <span class="term">p'[j]=p[j]</span>, אחרת (אם <span class="term">p[j]=v_{i,j}</span>) אז <span class="term">p'[j]=i</span>.</li>
+              <li>בנה את \(G'\) מ-\(G\).</li>
+              <li>הרץ BFS על \(G'\) מ-\(s\). קבל מערכי \(d, p\).</li>
+              <li>בנה מערך פלט \(d'\) עבור הקודקודים המקוריים בלבד: לכל \(v\in V\): <span class="term">d'[v] = d[v]</span>.</li>
+              <li>בנה \(p'\): אם <span class="term">p[j]∈V</span> אז <span class="term">p'[j]=p[j]</span>, אחרת (אם <span class="term">p[j]=v_{i,j}</span>) אז \(p'[j]=i\).</li>
             </ol>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 4 · ניתוח יעילות</div>
-            <p>גודל הגרף החדש: <span class="term">|V'| ≤ |V| + |E|</span>, <span class="term">|E'| ≤ 2|E|</span>.</p>
+            <p>גודל הגרף החדש: \(|V'| \le |V| + |E|\), \(|E'| \le 2|E|\).</p>
             <ul>
-              <li>בניית <span class="term">G'</span>: <span class="term">O(n+m)</span></li>
-              <li>BFS: <span class="term">O(|V'| + |E'|) = O(n+m)</span></li>
-              <li>בניית <span class="term">d', p'</span>: <span class="term">Θ(n)</span></li>
+              <li>בניית \(G'\): \(O(n+m)\)</li>
+              <li>BFS: \(O(|V'| + |E'|) = O(n+m)\)</li>
+              <li>בניית \(d', p'\): \(\Theta (n)\)</li>
             </ul>
-            <p><strong>סה״כ: <span class="term">O(n+m)</span> — לינארי, כנדרש.</strong></p>
+            <p><strong>סה״כ: \(O(n+m)\) — לינארי, כנדרש.</strong></p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 5 · הוכחת נכונות (בקצרה)</div>
-            <p><strong>טענת עזר:</strong> לכל <span class="term">v∈V</span> מתקיים <span class="term">δ_{G'}(s,v) = δ_G(s,v)</span>.</p>
+            <p><strong>טענת עזר:</strong> לכל \(v\in V\) מתקיים \(\delta \_\{G'\}(s,v) = \delta \_G(s,v)\).</p>
             <ul>
               <li><strong>כיוון אחד:</strong> כל מסלול ב-G מקביל למסלול ב-G' באותו אורך — קשת במשקל 2 הוחלפה במסלול שאורכו 2, קשת במשקל 1 נשארה.</li>
-              <li><strong>כיוון שני (בשלילה):</strong> אם קיים מסלול קצר יותר ב-G', צריך לבדוק שני מקרים: (א) המסלול עובר רק בקודקודי <span class="term">V</span> — אז אורכו ב-G' שווה למשקלו ב-G, סתירה. (ב) המסלול עובר ב-<span class="term">v_{i,j}</span> כלשהו — אז <span class="term">w(i,j)=2</span> ב-G, שווה לאורך תת-המסלול ב-G'. שוב סתירה.</li>
+              <li><strong>כיוון שני (בשלילה):</strong> אם קיים מסלול קצר יותר ב-G', צריך לבדוק שני מקרים: (א) המסלול עובר רק בקודקודי \(V\) — אז אורכו ב-G' שווה למשקלו ב-G, סתירה. (ב) המסלול עובר ב-\(v\_\{i,j\}\) כלשהו — אז \(w(i,j)=2\) ב-G, שווה לאורך תת-המסלול ב-G'. שוב סתירה.</li>
             </ul>
           </div>
 
           <div class="final-answer">
-            הרדוקציה ל-BFS היא הטריק המרכזי. הוא עובד גם למשקלים <span class="term">{1,2,3,...,k}</span> עם <span class="term">k</span> קבוע — נחליף קשת במשקל <span class="term">k</span> במסלול באורך <span class="term">k</span>. הגרף נשאר לינארי בגודלו (תוספת של עד <span class="term">k·m</span> קודקודים).
+            הרדוקציה ל-BFS היא הטריק המרכזי. הוא עובד גם למשקלים \(\{1,2,3,...,k\}\) עם \(k\) קבוע — נחליף קשת במשקל \(k\) במסלול באורך \(k\). הגרף נשאר לינארי בגודלו (תוספת של עד \(k\cdot m\) קודקודים).
           </div>
         </div>
       </div>
@@ -921,15 +921,15 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">multiple-choice · A* heuristics</span>
-          <p>נתון גרף ממושקל המדמה מפה דו-מימדית, וקודקוד יעד <span class="term">t</span>. עבור פונקציית שערוך <span class="term">h(v)</span>, איזה <em>מהבאות</em> בהכרח גורם ל-A* להחזיר תוצאה <strong>לא נכונה</strong>?</p>
+          <p>נתון גרף ממושקל המדמה מפה דו-מימדית, וקודקוד יעד \(t\). עבור פונקציית שערוך \(h(v)\), איזה <em>מהבאות</em> בהכרח גורם ל-A* להחזיר תוצאה <strong>לא נכונה</strong>?</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
           <ul class="mc-list">
-            <li class="wrong"><span class="mc-marker"></span><div class="mc-text"><strong>א.</strong> <span class="term">h(v) = 0</span> לכל קודקוד <span class="term">v</span>.<span class="why">זה בסדר! כשהיוריסטיקה זהותית 0, A* מתנהג בדיוק כמו Dijkstra (העדיפות <span class="term">q[v] = d[v]+0 = d[v]</span>). שלושת התנאים מתקיימים טריוויאלית.</span></div></li>
-            <li class="correct"><span class="mc-marker"></span><div class="mc-text"><strong>ב.</strong> <span class="term">h(v) = 2 · Δ_E(v,t)</span> — פעמיים המרחק האוקלידי לקודקוד היעד.<span class="why">זאת הבעיה! היוריסטיקה <em>מגזימה</em> במרחק. תנאי 3 (חסם תחתון) נשבר: <span class="term">h(v) > δ(v,t)</span>. A* עלול לפסול מסלול אופטימלי כי הוא נראה "ארוך מדי" בהערכה המוגזמת.</span></div></li>
-            <li class="wrong"><span class="mc-marker"></span><div class="mc-text"><strong>ג.</strong> <span class="term">h(v) = Δ_E(v,t)</span> — המרחק האוקלידי.<span class="why">הסטנדרט. כל שלושת התנאים מתקיימים על מפה דו-מימדית — קו ישר הוא הקצר ביותר אפשרי, ולכן זה חסם תחתון נכון.</span></div></li>
-            <li class="wrong"><span class="mc-marker"></span><div class="mc-text"><strong>ד.</strong> <span class="term">h(v) = Δ_E(v,t)/2</span> — חצי מהמרחק האוקלידי.<span class="why">בסדר! כל היוריסטיקה <em>קטנה</em> מהמרחק האמיתי קבילה. היא תגרום ל-A* לסרוק יותר קודקודים מהמינימום, אבל התשובה תהיה נכונה.</span></div></li>
+            <li class="wrong"><span class="mc-marker"></span><div class="mc-text"><strong>א.</strong> \(h(v) = 0\) לכל קודקוד \(v\).<span class="why">זה בסדר! כשהיוריסטיקה זהותית 0, A* מתנהג בדיוק כמו Dijkstra (העדיפות <span class="term">q[v] = d[v]+0 = d[v]</span>). שלושת התנאים מתקיימים טריוויאלית.</span></div></li>
+            <li class="correct"><span class="mc-marker"></span><div class="mc-text"><strong>ב.</strong> \(h(v) = 2 \cdot \Delta \_E(v,t)\) — פעמיים המרחק האוקלידי לקודקוד היעד.<span class="why">זאת הבעיה! היוריסטיקה <em>מגזימה</em> במרחק. תנאי 3 (חסם תחתון) נשבר: \(h(v) &gt; \delta (v,t)\). A* עלול לפסול מסלול אופטימלי כי הוא נראה "ארוך מדי" בהערכה המוגזמת.</span></div></li>
+            <li class="wrong"><span class="mc-marker"></span><div class="mc-text"><strong>ג.</strong> \(h(v) = \Delta \_E(v,t)\) — המרחק האוקלידי.<span class="why">הסטנדרט. כל שלושת התנאים מתקיימים על מפה דו-מימדית — קו ישר הוא הקצר ביותר אפשרי, ולכן זה חסם תחתון נכון.</span></div></li>
+            <li class="wrong"><span class="mc-marker"></span><div class="mc-text"><strong>ד.</strong> \(h(v) = \Delta \_E(v,t)/2\) — חצי מהמרחק האוקלידי.<span class="why">בסדר! כל היוריסטיקה <em>קטנה</em> מהמרחק האמיתי קבילה. היא תגרום ל-A* לסרוק יותר קודקודים מהמינימום, אבל התשובה תהיה נכונה.</span></div></li>
           </ul>
 
           <div class="final-answer">
@@ -948,17 +948,17 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">grid graph · metric comparison</span>
-          <p><strong>הגדרת גרף מנהטן:</strong> <span class="term">G = (V, E)</span> כאשר:</p>
+          <p><strong>הגדרת גרף מנהטן:</strong> \(G = (V, E)\) כאשר:</p>
           <ul>
-            <li><span class="term">V = {(i, j) : i, j ∈ {1, ..., n}}</span> — סריג <span class="term">n × n</span></li>
-            <li>קשת בין <span class="term">(i,j)</span> ו-<span class="term">(i+1,j)</span> או בין <span class="term">(i,j)</span> ו-<span class="term">(i,j+1)</span> (כשהם בתוך הגרף)</li>
+            <li>\(V = \{(i, j) : i, j \in \{1, ..., n\}\}\) — סריג \(n \times n\)</li>
+            <li>קשת בין \((i,j)\) ו-\((i+1,j)\) או בין \((i,j)\) ו-\((i,j+1)\) (כשהם בתוך הגרף)</li>
           </ul>
           <p>כלומר כל קודקוד מחובר לארבעה שכנים לכל היותר: ימין/שמאל/למעלה/למטה.</p>
-          <p>בהינתן זוג קודקודים <span class="term">(i₁, j₁), (i₂, j₂)</span> (לא בהכרח שכנים), חשב את:</p>
+          <p>בהינתן זוג קודקודים \((i_{1}, j_{1}), (i_{2}, j_{2})\) (לא בהכרח שכנים), חשב את:</p>
           <ol>
-            <li><strong>המרחק האוקלידי</strong> <span class="term">Δ_E</span> ביניהם.</li>
-            <li><strong>המרחק בקשתות</strong> <span class="term">δ</span> ביניהם (כמו ב-BFS).</li>
-            <li><strong>חסמים</strong> (תחתון ועליון) על היחס <span class="term">δ / Δ_E</span>.</li>
+            <li><strong>המרחק האוקלידי</strong> \(\Delta \_E\) ביניהם.</li>
+            <li><strong>המרחק בקשתות</strong> \(\delta\) ביניהם (כמו ב-BFS).</li>
+            <li><strong>חסמים</strong> (תחתון ועליון) על היחס \(\delta / \Delta \_E\).</li>
           </ol>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
@@ -966,7 +966,7 @@
 
           <div class="step">
             <div class="step-label">שלב 1 · המרחק האוקלידי</div>
-            <p>נסמן <span class="term">a = |i₁ − i₂|, b = |j₁ − j₂|</span>.</p>
+            <p>נסמן \(a = |i_{1} - i_{2}|, b = |j_{1} - j_{2}|\).</p>
             $$\Delta_E((i_1, j_1), (i_2, j_2)) = \sqrt{a^2 + b^2}$$
           </div>
 
@@ -974,27 +974,27 @@
             <div class="step-label">שלב 2 · המרחק בקשתות</div>
             <p>בגרף מנהטן יש רק קשתות אופקיות ואנכיות, אז כל מסלול מורכב מצעדים בכיוון אחד או השני. מינימום של צעדים נדרשים:</p>
             $$\delta((i_1, j_1), (i_2, j_2)) = a + b$$
-            <p>זה גם נקרא <strong>מרחק מנהטן</strong> או <span class="term">L₁</span> מטריקה.</p>
+            <p>זה גם נקרא <strong>מרחק מנהטן</strong> או \(L_{1}\) מטריקה.</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 3 · חסם תחתון על היחס</div>
-            <p>נראה ש-<span class="term">(a+b) / √(a²+b²) ≥ 1</span>:</p>
+            <p>נראה ש-\((a+b) / \sqrt{a^{2}+b^{2}} \ge 1\):</p>
             $$\frac{a+b}{\sqrt{a^2+b^2}} \geq \frac{a+b}{\sqrt{(a+b)^2}} = \frac{a+b}{a+b} = 1$$
-            <p>השוויון מתקיים כש-<span class="term">a=0</span> או <span class="term">b=0</span> (תנועה רק בציר אחד).</p>
+            <p>השוויון מתקיים כש-\(a=0\) או \(b=0\) (תנועה רק בציר אחד).</p>
           </div>
 
           <div class="step">
             <div class="step-label">שלב 4 · חסם עליון על היחס</div>
-            <p>נראה ש-<span class="term">(a+b) / √(a²+b²) ≤ √2</span>. נעלה בריבוע:</p>
+            <p>נראה ש-\((a+b) / \sqrt{a^{2}+b^{2}} \le \sqrt{2}\). נעלה בריבוע:</p>
             $$\left(\frac{a+b}{\sqrt{a^2+b^2}}\right)^2 = \frac{(a+b)^2}{a^2+b^2} = \frac{a^2+2ab+b^2}{a^2+b^2} = 1 + \frac{2ab}{a^2+b^2}$$
-            <p>מאי-שוויון הממוצעים: <span class="term">2ab ≤ a²+b²</span> (שקול ל-<span class="term">(a-b)² ≥ 0</span>). לכן:</p>
+            <p>מאי-שוויון הממוצעים: \(2ab \le a^{2}+b^{2}\) (שקול ל-\((a-b)^{2} \ge 0\)). לכן:</p>
             $$1 + \frac{2ab}{a^2+b^2} \leq 1 + 1 = 2$$
-            <p>אז היחס בריבוע <span class="term">≤ 2</span>, ולכן היחס עצמו <span class="term">≤ √2</span>. השוויון כש-<span class="term">a = b</span> (זווית 45°).</p>
+            <p>אז היחס בריבוע \(\le 2\), ולכן היחס עצמו \(\le \sqrt{2}\). השוויון כש-\(a = b\) (זווית 45°).</p>
           </div>
 
           <div class="final-answer">
-            <span class="term">1 ≤ δ/Δ_E ≤ √2</span>. כיוון שהמרחק האוקלידי הוא תמיד <span class="term">≤</span> המרחק בקשתות, <strong><span class="term">Δ_E</span> היא יוריסטיקה קבילה ל-A* על גרף מנהטן</strong> — היא לעולם לא משערכת יתר. זה בדיוק המקרה שהאלגוריתם A* תוכנן עבורו במצגת.
+            \(1 \le \delta /\Delta \_E \le \sqrt{2}\). כיוון שהמרחק האוקלידי הוא תמיד \(\le\) המרחק בקשתות, <strong>\(\Delta \_E\) היא יוריסטיקה קבילה ל-A* על גרף מנהטן</strong> — היא לעולם לא משערכת יתר. זה בדיוק המקרה שהאלגוריתם A* תוכנן עבורו במצגת.
           </div>
         </div>
       </div>
@@ -1009,21 +1009,21 @@
       <div class="exercise-card">
         <div class="exercise-q">
           <span class="exercise-tag">A* · generalized correctness</span>
-          <p>כשניתחנו A* הנחנו שהגרף ממדל מפה דו-ממדית, כלומר <span class="term">w(u,v) = Δ_E(u,v)</span>.</p>
-          <p><strong>(א)</strong> הוכח שלכל פונקציית שערוך <span class="term">h: V × V → ℝ⁺</span> שמקיימת:</p>
+          <p>כשניתחנו A* הנחנו שהגרף ממדל מפה דו-ממדית, כלומר \(w(u,v) = \Delta \_E(u,v)\).</p>
+          <p><strong>(א)</strong> הוכח שלכל פונקציית שערוך \(h: V \times V \to \mathbb{R}^{+}\) שמקיימת:</p>
           <ol>
-            <li><strong>הערכת חסר:</strong> <span class="term">h(u, v) ≤ δ(u, v)</span> לכל זוג</li>
-            <li><strong>אי-שוויון המשולש:</strong> <span class="term">h(u, v) ≤ h(u, w) + h(w, v)</span></li>
+            <li><strong>הערכת חסר:</strong> \(h(u, v) \le \delta (u, v)\) לכל זוג</li>
+            <li><strong>אי-שוויון המשולש:</strong> \(h(u, v) \le h(u, w) + h(w, v)\)</li>
           </ol>
-          <p>אם נשתמש ב-<span class="term">h</span> במקום <span class="term">Δ_E</span> ב-A* (כלומר <span class="term">q[v] = d[v] + h(v, t)</span>), האלגוריתם עדיין יחזיר תשובה נכונה.</p>
-          <p><strong>(ב)</strong> איך להגדיר <span class="term">h</span> לאפליקציית ניווט עם פקקי תנועה?</p>
+          <p>אם נשתמש ב-\(h\) במקום \(\Delta \_E\) ב-A* (כלומר <span class="term">q[v] = d[v] + h(v, t)</span>), האלגוריתם עדיין יחזיר תשובה נכונה.</p>
+          <p><strong>(ב)</strong> איך להגדיר \(h\) לאפליקציית ניווט עם פקקי תנועה?</p>
         </div>
         <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
         <div class="solution">
 
           <div class="step">
             <div class="step-label">סעיף א · האבחנה המרכזית בהוכחת A*</div>
-            <p>בהוכחת נכונות A* (במצגת) נשתמשנו באבחנה: אם <span class="term">vᵢ, vⱼ</span> שני קודקודים על מסלול קל ביותר מ-<span class="term">s</span> ל-<span class="term">t</span> כאשר <span class="term">i &lt; j</span>, אז:</p>
+            <p>בהוכחת נכונות A* (במצגת) נשתמשנו באבחנה: אם \(v_{i}, v_{j}\) שני קודקודים על מסלול קל ביותר מ-\(s\) ל-\(t\) כאשר \(i &lt; j\), אז:</p>
             $$\delta(v_i, v_j) \geq h(v_i, t) - h(v_j, t)$$
             <p>זה תנאי הכרחי לכך ש-A* יסרוק קודקודים בסדר ה"נכון" — לפי הקרבה למסלול האופטימלי.</p>
           </div>
@@ -1034,24 +1034,24 @@
             $$h(v_i, t) \leq h(v_i, v_j) + h(v_j, t)$$
             <p>נעביר אגפים:</p>
             $$h(v_i, t) - h(v_j, t) \leq h(v_i, v_j)$$
-            <p>מתנאי 1: <span class="term">h(vᵢ, vⱼ) ≤ δ(vᵢ, vⱼ)</span>. שילוב:</p>
+            <p>מתנאי 1: \(h(v_{i}, v_{j}) \le \delta (v_{i}, v_{j})\). שילוב:</p>
             $$h(v_i, t) - h(v_j, t) \leq h(v_i, v_j) \leq \delta(v_i, v_j)$$
-            <p>קיבלנו את האבחנה הדרושה, ולכן הוכחת נכונות A* תקפה גם עבור <span class="term">h</span> כללית. ∎</p>
+            <p>קיבלנו את האבחנה הדרושה, ולכן הוכחת נכונות A* תקפה גם עבור \(h\) כללית. ∎</p>
           </div>
 
           <div class="step">
             <div class="step-label">סעיף ב · יישום לאפליקציית ניווט</div>
-            <p><strong>הבעיה:</strong> רשת כבישים עם זמני נסיעה משתנים (פקקים). <span class="term">δ(v, t)</span> = זמן הנסיעה האמיתי הנוכחי (עם פקקים).</p>
-            <p><strong>הגדרת <span class="term">h</span>:</strong></p>
-            <p><span class="term">h(v, t)</span> = הזמן הנדרש לנסוע מ-<span class="term">v</span> ל-<span class="term">t</span> <em>בהנחה שאין פקקים</em>. מחושב פעם אחת <strong>offline</strong>: נריץ Dijkstra מכל קודקוד עם משקלים שהם זמני-נסיעה-ללא-פקקים.</p>
+            <p><strong>הבעיה:</strong> רשת כבישים עם זמני נסיעה משתנים (פקקים). \(\delta (v, t)\) = זמן הנסיעה האמיתי הנוכחי (עם פקקים).</p>
+            <p><strong>הגדרת \(h\):</strong></p>
+            <p>\(h(v, t)\) = הזמן הנדרש לנסוע מ-\(v\) ל-\(t\) <em>בהנחה שאין פקקים</em>. מחושב פעם אחת <strong>offline</strong>: נריץ Dijkstra מכל קודקוד עם משקלים שהם זמני-נסיעה-ללא-פקקים.</p>
 
             <p><strong>בדיקה שהתנאים מתקיימים:</strong></p>
             <ol>
-              <li><strong>הערכת חסר:</strong> זמן ללא פקקים <span class="term">≤</span> זמן עם פקקים (פקקים רק מאריכים זמן). ✓</li>
+              <li><strong>הערכת חסר:</strong> זמן ללא פקקים \(\le\) זמן עם פקקים (פקקים רק מאריכים זמן). ✓</li>
               <li><strong>אי-שוויון המשולש:</strong> זמני נסיעה ללא פקקים מקיימים את אי-שוויון המשולש כי הם מסלולים קלים ביותר בגרף עם משקלים קבועים. ✓</li>
             </ol>
 
-            <p><strong>זמן ריצה:</strong> Dijkstra מכל קודקוד <span class="term">O(n · (m + n log n))</span> offline. שאילתת <span class="term">h(v, t)</span> בזמן ריצה: <span class="term">O(1)</span>.</p>
+            <p><strong>זמן ריצה:</strong> Dijkstra מכל קודקוד \(O(n \cdot (m + n \log n))\) offline. שאילתת \(h(v, t)\) בזמן ריצה: \(O(1)\).</p>
           </div>
 
           <div class="final-answer">
@@ -1084,7 +1084,7 @@
     <div class="box-body">
       <ol>
         <li><strong>להריץ Dijkstra עם משקל שלילי אחד.</strong> אפילו קשת שלילית בודדת שוברת את האלגוריתם. אם רואים מינוס באחת הקשתות — Bellman-Ford או DAG-SP.</li>
-        <li><strong>לבלבל בין יעילות ערימה בינארית לפיבונאצ׳י.</strong> בינארית: <span class="term">O(m log n)</span>. פיבונאצ׳י: <span class="term">O(m + n log n)</span>. ההבדל מהותי בגרפים צפופים.</li>
+        <li><strong>לבלבל בין יעילות ערימה בינארית לפיבונאצ׳י.</strong> בינארית: \(O(m \log n)\). פיבונאצ׳י: \(O(m + n \log n)\). ההבדל מהותי בגרפים צפופים.</li>
         <li><strong>לשכוח שאחרי n−1 איטרציות, BF צריך עוד איטרציה</strong> כדי לזהות מעגלים שליליים.</li>
         <li><strong>להגיד "h קבילה" בלי לבדוק את שלושת התנאים.</strong> במבחן צריך לכתוב את שלושתם במפורש: חסם תחתון, אפס ביעד, ואי-שוויון משולש.</li>
         <li><strong>לחשוב ש-A* מהיר יותר אסימפטוטית.</strong> במקרה הגרוע הוא בדיוק כמו Dijkstra. ההאצה היא בפועל, לא בניתוח התיאורטי.</li>
@@ -1093,7 +1093,7 @@
   </div>
 
   <div class="keypoint">
-    <strong>חמדן אחד, ארבעה אלגוריתמים:</strong> כולם פורד בליבה. Bellman-Ford סורק עיוור (כל הקשתות בכל איטרציה). DAG-SP חכם (סדר טופולוגי). Dijkstra חמדני (תור קדימויות לפי <span class="term">d</span>). A* חמדני-מכוון (תור קדימויות לפי <span class="term">d+h</span>). זוהי ההיררכיה.
+    <strong>חמדן אחד, ארבעה אלגוריתמים:</strong> כולם פורד בליבה. Bellman-Ford סורק עיוור (כל הקשתות בכל איטרציה). DAG-SP חכם (סדר טופולוגי). Dijkstra חמדני (תור קדימויות לפי \(d\)). A* חמדני-מכוון (תור קדימויות לפי \(d+h\)). זוהי ההיררכיה.
   </div>
 
 </main>

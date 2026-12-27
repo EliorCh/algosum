@@ -179,101 +179,80 @@
 
 <main>
 <span class="page-eyebrow">פרק 11 · תכנות דינמי</span>
-  <h1 class="page-title">תכנות דינמי</h1>
-  <p class="page-subtitle">חמשת השלבים של DP, ושני יישומים קלאסיים: מקדמים בינומיים ובעיית התרמיל (knapsack).</p>
+<h1 class="page-title">תכנות דינמי: השיטה ושלושה יישומים</h1>
+<p class="hook">פותרים כל תת-בעיה פעם אחת, ורושמים את התשובה בטבלה.</p><p class="klead"><strong>תכנות דינמי</strong> מתאים כשפתרון טוב לבעיה בנוי מפתרונות טובים לבעיות קטנות יותר, וכשאותן <strong>תת-בעיות</strong> חוזרות שוב ושוב. במקום לחשב אותן כל פעם מחדש, ממלאים <strong>טבלה</strong> מהקטן לגדול. לכל בעיה עוברים אותם חמישה שלבים.</p>
+<div style="text-align:center; margin: 18px 0 8px;">
+<svg style="max-width:100%;height:auto;max-width:540px;" viewbox="0 0 540 200" xmlns="http://www.w3.org/2000/svg">
+<!-- Fibonacci recursion tree showing overlapping subproblems -->
+<!-- Root: fib(5) -->
+<circle cx="270" cy="25" fill="#fef9e7" r="18" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="270" y="30">f(5)</text>
+<!-- Level 1: fib(4), fib(3) -->
+<circle cx="180" cy="75" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="180" y="80">f(4)</text>
+<circle cx="360" cy="75" fill="#ecfdf5" r="18" stroke="#047857" stroke-width="2"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="360" y="80">f(3)</text>
+<!-- Level 2: fib(3), fib(2), fib(2), fib(1) -->
+<circle cx="120" cy="125" fill="#ecfdf5" r="16" stroke="#047857" stroke-width="2"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="120" y="130">f(3)</text>
+<circle cx="220" cy="125" fill="#fff1f2" r="16" stroke="#be123c" stroke-width="2"></circle>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="220" y="130">f(2)</text>
+<circle cx="320" cy="125" fill="#fff1f2" r="16" stroke="#be123c" stroke-width="2"></circle>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="320" y="130">f(2)</text>
+<circle cx="400" cy="125" fill="#fff" r="14" stroke="#94a3b8" stroke-width="1.5"></circle>
+<text fill="#475569" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="400" y="129">f(1)</text>
+<!-- Level 3 (partial, just showing overlap) -->
+<circle cx="80" cy="175" fill="#fff1f2" r="14" stroke="#be123c" stroke-width="2"></circle>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="80" y="179">f(2)</text>
+<circle cx="160" cy="175" fill="#fff" r="13" stroke="#94a3b8" stroke-width="1.5"></circle>
+<text fill="#475569" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="160" y="179">f(1)</text>
+<!-- Edges -->
+<line stroke="#94a3b8" stroke-width="1.5" x1="258" x2="192" y1="38" y2="62"></line>
+<line stroke="#94a3b8" stroke-width="1.5" x1="282" x2="348" y1="38" y2="62"></line>
+<line stroke="#94a3b8" stroke-width="1.5" x1="170" x2="128" y1="88" y2="112"></line>
+<line stroke="#94a3b8" stroke-width="1.5" x1="190" x2="212" y1="88" y2="112"></line>
+<line stroke="#94a3b8" stroke-width="1.5" x1="350" x2="328" y1="88" y2="112"></line>
+<line stroke="#94a3b8" stroke-width="1.5" x1="370" x2="394" y1="88" y2="112"></line>
+<line stroke="#94a3b8" stroke-width="1.5" x1="112" x2="86" y1="138" y2="163"></line>
+<line stroke="#94a3b8" stroke-width="1.5" x1="128" x2="156" y1="138" y2="163"></line>
+<!-- Labels for overlapping nodes -->
+<text fill="#be123c" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="60" y="40">f(2) מחושב 3 פעמים</text>
+<text fill="#047857" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="60" y="55">f(3) מחושב 2 פעמים</text>
+<text fill="#475569" font-family="Assistant" font-size="10" text-anchor="middle" x="480" y="40">DP פותר כל תת-</text>
+<text fill="#475569" font-family="Assistant" font-size="10" text-anchor="middle" x="480" y="55">בעיה פעם אחת</text>
+<text fill="#475569" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="480" y="70">O(n) במקום O(2ⁿ)</text>
+</svg>
+</div>
 
-  <div style="text-align:center; margin: 18px 0 8px;">
-    <svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;max-width:540px;">
-      <!-- Fibonacci recursion tree showing overlapping subproblems -->
-      <!-- Root: fib(5) -->
-      <circle cx="270" cy="25" r="18" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-      <text x="270" y="30" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#b45309">f(5)</text>
-
-      <!-- Level 1: fib(4), fib(3) -->
-      <circle cx="180" cy="75" r="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="180" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#1d4ed8">f(4)</text>
-      <circle cx="360" cy="75" r="18" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
-      <text x="360" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#047857">f(3)</text>
-
-      <!-- Level 2: fib(3), fib(2), fib(2), fib(1) -->
-      <circle cx="120" cy="125" r="16" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
-      <text x="120" y="130" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#047857">f(3)</text>
-      <circle cx="220" cy="125" r="16" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
-      <text x="220" y="130" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#be123c">f(2)</text>
-      <circle cx="320" cy="125" r="16" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
-      <text x="320" y="130" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#be123c">f(2)</text>
-      <circle cx="400" cy="125" r="14" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="400" y="129" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#475569">f(1)</text>
-
-      <!-- Level 3 (partial, just showing overlap) -->
-      <circle cx="80" cy="175" r="14" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
-      <text x="80" y="179" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#be123c">f(2)</text>
-      <circle cx="160" cy="175" r="13" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
-      <text x="160" y="179" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#475569">f(1)</text>
-
-      <!-- Edges -->
-      <line x1="258" y1="38" x2="192" y2="62" stroke="#94a3b8" stroke-width="1.5"/>
-      <line x1="282" y1="38" x2="348" y2="62" stroke="#94a3b8" stroke-width="1.5"/>
-      <line x1="170" y1="88" x2="128" y2="112" stroke="#94a3b8" stroke-width="1.5"/>
-      <line x1="190" y1="88" x2="212" y2="112" stroke="#94a3b8" stroke-width="1.5"/>
-      <line x1="350" y1="88" x2="328" y2="112" stroke="#94a3b8" stroke-width="1.5"/>
-      <line x1="370" y1="88" x2="394" y2="112" stroke="#94a3b8" stroke-width="1.5"/>
-      <line x1="112" y1="138" x2="86" y2="163" stroke="#94a3b8" stroke-width="1.5"/>
-      <line x1="128" y1="138" x2="156" y2="163" stroke="#94a3b8" stroke-width="1.5"/>
-
-      <!-- Labels for overlapping nodes -->
-      <text x="60" y="40" text-anchor="middle" font-family="Assistant" font-size="10" fill="#be123c" font-weight="700">f(2) מחושב 3 פעמים</text>
-      <text x="60" y="55" text-anchor="middle" font-family="Assistant" font-size="10" fill="#047857" font-weight="700">f(3) מחושב 2 פעמים</text>
-
-      <text x="480" y="40" text-anchor="middle" font-family="Assistant" font-size="10" fill="#475569">DP פותר כל תת-</text>
-      <text x="480" y="55" text-anchor="middle" font-family="Assistant" font-size="10" fill="#475569">בעיה פעם אחת</text>
-      <text x="480" y="70" text-anchor="middle" font-family="Assistant" font-size="10" fill="#475569" font-weight="700">O(n) במקום O(2ⁿ)</text>
-    </svg>
-  </div>
-
-  <p class="lead">
-    תכנות דינמי הוא <strong>שיטה</strong>, לא אלגוריתם. כשבעיה ניתנת לפירוק לתתי-בעיות שמתחפפות, DP בונה את הפתרון מהקטן לגדול תוך שמירת תוצאות ביניים בטבלה.
-    <strong>שני סימנים שבעיה מתאימה ל-DP:</strong> (1) מבנה אופטימלי — פתרון אופטימלי לבעיה מורכב מפתרונות אופטימליים לתת-בעיות; (2) תת-בעיות חופפות — אותה תת-בעיה נפתרת שוב ושוב.
-    זה הופך אלגוריתם רקורסיבי <em>אקספוננציאלי</em> לאלגוריתם דינמי <em>פולינומי</em>.
-  </p>
-
-  <div class="keypoint">
-    <strong>על המבחן:</strong> שאלת DP טיפוסית — נתון בעיה לא-מוכרת, צריך לגלות את הרקורסיה ולתאר את הטבלה. השלבים הסטנדרטיים הם תמיד אותם 5. תרגול עם knapsack ועם LCS חיוני.
-  </div>
-
-  <h2>חמשת השלבים של DP</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>תהליך עבודה — תמיד באותו סדר</div>
-    <div class="box-body">
-      <ol>
-        <li><strong>הגדר את תת-הבעיה:</strong> מה הפרמטרים שמייחדים תת-בעיה? נסמן <span class="term">OPT(i, j, ...)</span> את הפתרון האופטימלי לתת-הבעיה.</li>
-        <li><strong>כתוב נוסחת רקורסיה:</strong> כיצד <span class="term">OPT</span> מורכב מתת-בעיות קטנות יותר?</li>
-        <li><strong>הגדר תנאי קצה (base case):</strong> מה הערך של תת-הבעיה הכי קטנה?</li>
-        <li><strong>מלא את הטבלה bottom-up:</strong> בסדר שמבטיח שכשמחשבים <span class="term">OPT(i,j)</span>, כל התלויות שלו כבר חושבו.</li>
-        <li><strong>שחזר את הפתרון:</strong> לרוב הטבלה נותנת רק ערך אופטימלי — לשחזור הפתרון עצמו צריך טיול אחורה דרך הטבלה.</li>
-      </ol>
-    </div>
-  </div>
-
-  <h2>יישום 1 — מקדמים בינומיים \(C(n,k)\)</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>הבעיה</div>
-    <div class="box-body">
-      <p><strong>הגדרה:</strong> \(C(n, k)\) = מספר הדרכים לבחור \(k\) פריטים מתוך \(n\).</p>
-      <p><strong>נוסחה רקורסיבית:</strong> כל פריט בחירה — או נכלל או לא:</p>
+<div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> לקחת בעיה לא מוכרת, למצוא את הנוסחה הרקורסיבית ולתאר את הטבלה, לפי אותם חמישה שלבים. <bdi dir="ltr">knapsack</bdi> ו-<bdi dir="ltr">LCS</bdi> הם תרגול טוב.</div>
+<h2>חמשת השלבים של DP</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>תהליך עבודה — תמיד באותו סדר</span></div>
+<div class="kbox-b">
+<ol>
+<li><strong>הגדר את תת-הבעיה:</strong> מה הפרמטרים שמייחדים תת-בעיה? נסמן <span class="term">OPT(i, j, ...)</span> את הפתרון האופטימלי לתת-הבעיה.</li>
+<li><strong>כתוב נוסחת רקורסיה:</strong> כיצד <span class="term">OPT</span> מורכב מתת-בעיות קטנות יותר?</li>
+<li><strong>הגדר תנאי קצה (base case):</strong> מה הערך של תת-הבעיה הכי קטנה?</li>
+<li><strong>מלא את הטבלה bottom-up:</strong> בסדר שמבטיח שכשמחשבים <span class="term">OPT(i,j)</span>, כל התלויות שלו כבר חושבו.</li>
+<li><strong>שחזר את הפתרון:</strong> לרוב הטבלה נותנת רק ערך אופטימלי — לשחזור הפתרון עצמו צריך טיול אחורה דרך הטבלה.</li>
+</ol>
+</div>
+</div>
+<h2>יישום 1 — מקדמים בינומיים \(C(n,k)\)</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>הבעיה</span></div>
+<div class="kbox-b">
+<p><strong>הגדרה:</strong> \(C(n, k)\) = מספר הדרכים לבחור \(k\) פריטים מתוך \(n\).</p>
+<p><strong>נוסחה רקורסיבית:</strong> כל פריט בחירה — או נכלל או לא:</p>
       $$C(n, k) = C(n-1, k-1) + C(n-1, k)$$
       <p><strong>תנאי קצה:</strong> \(C(n, 0) = C(n, n) = 1\).</p>
-
-      <p><strong>אלגוריתם רקורסיבי נאיבי:</strong></p>
-      <pre style="margin-top:6px;"><code class="language-plaintext">C(n, k):
+<p><strong>אלגוריתם רקורסיבי נאיבי:</strong></p>
+<pre style="margin-top:6px;"><code class="language-plaintext">C(n, k):
     if k = 0 or k = n: return 1
     return C(n-1, k-1) + C(n-1, k)</code></pre>
-      <p>סיבוכיות: \(O(2^{n})\) — עץ רקורסיה גדל אקספוננציאלית.</p>
-
-      <p><strong>אלגוריתם DP:</strong></p>
-      <pre style="margin-top:6px;"><code class="language-plaintext">C-DP(n, k):
+<p>סיבוכיות: \(O(2^{n})\) — עץ רקורסיה גדל אקספוננציאלית.</p>
+<p><strong>אלגוריתם DP:</strong></p>
+<pre style="margin-top:6px;"><code class="language-plaintext">C-DP(n, k):
     for i = 0 to n:
         C[i, 0] = 1
         C[i, i] = 1
@@ -281,38 +260,34 @@
         for j = 1 to min(i-1, k):
             C[i, j] = C[i-1, j-1] + C[i-1, j]
     return C[n, k]</code></pre>
-      <p>סיבוכיות: \(O(n \cdot k)\) בזמן ובזיכרון. ניתן לשפר לזיכרון \(O(k)\) ע״י שמירת רק שורה קודמת.</p>
-    </div>
-  </div>
-
-  <h2>יישום 2 — סדרה חלקית משותפת ארוכה ביותר (LCS)</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>הבעיה</div>
-    <div class="box-body">
-      <p><strong>קלט:</strong> שתי מחרוזות \(X = x_{1}x_{2}...x_{m}\) ו-\(Y = y_{1}y_{2}...y_{n}\).</p>
-      <p><strong>פלט:</strong> הסדרה הארוכה ביותר שמופיעה כתת-סדרה (לא בהכרח רציפה) ב<em>שתי</em> המחרוזות.</p>
-      <p><strong>דוגמה:</strong> <span class="term">X = "ABCBDAB"</span>, <span class="term">Y = "BDCAB"</span>. LCS אפשרי: <span class="term">"BCAB"</span> או <span class="term">"BDAB"</span> — שניהם באורך 4.</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>נוסחת הרקורסיה</div>
-    <div class="box-body">
-      <p>נסמן \(L(i, j)\) = אורך LCS של \(x_{1}...x_{i}\) ו-\(y_{1}...y_{j}\).</p>
-      <p>שתי אפשרויות בהינתן הזוג \((x_{i}, y_{j})\):</p>
-      <ul>
-        <li><strong>אם \(x_{i} = y_{j}\):</strong> שני התווים שווים, נצרף אותם ל-LCS. \(L(i, j) = L(i-1, j-1) + 1\).</li>
-        <li><strong>אחרת:</strong> ה-LCS לא יכול לכלול גם \(x_{i}\) וגם \(y_{j}\) בו-זמנית. \(L(i, j) = \max (L(i-1, j), L(i, j-1))\).</li>
-      </ul>
-      <p><strong>תנאי קצה:</strong> \(L(0, j) = L(i, 0) = 0\) לכל \(i, j\).</p>
-    </div>
-  </div>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">LCS.txt</span>
-  </div>
+<p>סיבוכיות: \(O(n \cdot k)\) בזמן ובזיכרון. ניתן לשפר לזיכרון \(O(k)\) ע״י שמירת רק שורה קודמת.</p>
+</div>
+</div>
+<h2>יישום 2 — סדרה חלקית משותפת ארוכה ביותר (LCS)</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>הבעיה</span></div>
+<div class="kbox-b">
+<p><strong>קלט:</strong> שתי מחרוזות \(X = x_{1}x_{2}...x_{m}\) ו-\(Y = y_{1}y_{2}...y_{n}\).</p>
+<p><strong>פלט:</strong> הסדרה הארוכה ביותר שמופיעה כתת-סדרה (לא בהכרח רציפה) ב<em>שתי</em> המחרוזות.</p>
+<p><strong>דוגמה:</strong> <span class="term">X = "ABCBDAB"</span>, <span class="term">Y = "BDCAB"</span>. LCS אפשרי: <span class="term">"BCAB"</span> או <span class="term">"BDAB"</span> — שניהם באורך 4.</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>נוסחת הרקורסיה</span></div>
+<div class="kbox-b">
+<p>נסמן \(L(i, j)\) = אורך LCS של \(x_{1}...x_{i}\) ו-\(y_{1}...y_{j}\).</p>
+<p>שתי אפשרויות בהינתן הזוג \((x_{i}, y_{j})\):</p>
+<ul>
+<li><strong>אם \(x_{i} = y_{j}\):</strong> שני התווים שווים, נצרף אותם ל-LCS. \(L(i, j) = L(i-1, j-1) + 1\).</li>
+<li><strong>אחרת:</strong> ה-LCS לא יכול לכלול גם \(x_{i}\) וגם \(y_{j}\) בו-זמנית. \(L(i, j) = \max (L(i-1, j), L(i, j-1))\).</li>
+</ul>
+<p><strong>תנאי קצה:</strong> \(L(0, j) = L(i, 0) = 0\) לכל \(i, j\).</p>
+</div>
+</div>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">LCS.txt</span>
+</div>
 <pre><code class="language-plaintext">LCS-DP(X, Y):
     m = length(X), n = length(Y)
     for i = 0 to m: L[i, 0] = 0
@@ -327,46 +302,40 @@
 
 יעילות: O(m · n) בזמן ובזיכרון
 </code></pre>
-
-  <p><strong>שחזור ה-LCS עצמו:</strong> טיול אחורה מ-<span class="term">L[m, n]</span>: אם <span class="term">X[i] = Y[j]</span>, הוסף את התו לפתרון וזוז ל-\((i-1, j-1)\); אחרת זוז לאחד מ-\((i-1, j)\) או \((i, j-1)\) לפי הגדול.</p>
-
-  <h2>יישום 3 — בעיית התרמיל (Knapsack, 0/1)</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>הבעיה</div>
-    <div class="box-body">
-      <p><strong>קלט:</strong> \(n\) פריטים. לכל פריט \(i\) נפח \(v_{i}\) וערך \(a_{i}\). תרמיל בעל קיבולת \(W\).</p>
-      <p><strong>פלט:</strong> תת-קבוצה של פריטים בעלי נפח כולל \(\le W\) וערך כולל מקסימלי.</p>
-
-      <p><strong>שים לב:</strong> זו בעיה NP-קשה במקרה הכללי. ה-DP הזה הוא <em>פסאודו-פולינומי</em> — פולינומי בנפח \(W\), אבל W יכול להיות אקספוננציאלי בגודל הקלט.</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>נוסחת הרקורסיה</div>
-    <div class="box-body">
-      <p>נסמן <span class="term">OPT(i, w)</span> = ערך מקסימלי שאפשר להשיג עם \(i\) פריטים ראשונים ונפח לכל היותר \(w\).</p>
-      <p>שתי אפשרויות עבור פריט \(i\):</p>
-      <ul>
-        <li><strong>לא לוקחים</strong> את \(i\): <span class="term">OPT(i, w) = OPT(i-1, w)</span></li>
-        <li><strong>לוקחים</strong> את \(i\) (אם \(v_{i} \le w\)): <span class="term">OPT(i, w) = aᵢ + OPT(i-1, w - vᵢ)</span></li>
-      </ul>
-      <p>הנוסחה:</p>
-      $$OPT(i, w) = \begin{cases} OPT(i-1, w) & v_i > w \\ \max\{OPT(i-1, w), a_i + OPT(i-1, w - v_i)\} & v_i \leq w \end{cases}$$
+<p><strong>שחזור ה-LCS עצמו:</strong> טיול אחורה מ-<span class="term">L[m, n]</span>: אם <span class="term">X[i] = Y[j]</span>, הוסף את התו לפתרון וזוז ל-\((i-1, j-1)\); אחרת זוז לאחד מ-\((i-1, j)\) או \((i, j-1)\) לפי הגדול.</p>
+<h2>יישום 3 — בעיית התרמיל (Knapsack, 0/1)</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>הבעיה</span></div>
+<div class="kbox-b">
+<p><strong>קלט:</strong> \(n\) פריטים. לכל פריט \(i\) נפח \(v_{i}\) וערך \(a_{i}\). תרמיל בעל קיבולת \(W\).</p>
+<p><strong>פלט:</strong> תת-קבוצה של פריטים בעלי נפח כולל \(\le W\) וערך כולל מקסימלי.</p>
+<p><strong>שים לב:</strong> זו בעיה NP-קשה במקרה הכללי. ה-DP הזה הוא <em>פסאודו-פולינומי</em> — פולינומי בנפח \(W\), אבל W יכול להיות אקספוננציאלי בגודל הקלט.</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>נוסחת הרקורסיה</span></div>
+<div class="kbox-b">
+<p>נסמן <span class="term">OPT(i, w)</span> = ערך מקסימלי שאפשר להשיג עם \(i\) פריטים ראשונים ונפח לכל היותר \(w\).</p>
+<p>שתי אפשרויות עבור פריט \(i\):</p>
+<ul>
+<li><strong>לא לוקחים</strong> את \(i\): <span class="term">OPT(i, w) = OPT(i-1, w)</span></li>
+<li><strong>לוקחים</strong> את \(i\) (אם \(v_{i} \le w\)): <span class="term">OPT(i, w) = aᵢ + OPT(i-1, w - vᵢ)</span></li>
+</ul>
+<p>הנוסחה:</p>
+      $$OPT(i, w) = \begin{cases} OPT(i-1, w) &amp; v_i &gt; w \\ \max\{OPT(i-1, w), a_i + OPT(i-1, w - v_i)\} &amp; v_i \leq w \end{cases}$$
       <p><strong>תנאי קצה:</strong> <span class="term">OPT(0, w) = 0</span> לכל \(w\).</p>
-    </div>
-  </div>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">Knapsack-DP.txt</span>
-  </div>
+</div>
+</div>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">Knapsack-DP.txt</span>
+</div>
 <pre><code class="language-plaintext">KNAPSACK-DP(items, W):
     for w = 0 to W:
         OPT[0, w] = 0
     for i = 1 to n:
         for w = 0 to W:
-            if v[i] > w:
+            if v[i] &gt; w:
                 OPT[i, w] = OPT[i-1, w]
             else:
                 OPT[i, w] = max(OPT[i-1, w], a[i] + OPT[i-1, w - v[i]])
@@ -374,141 +343,120 @@
 
 יעילות: O(n · W) בזמן ובזיכרון
 </code></pre>
-
-  <h3>דוגמה מספרית — מילוי טבלת DP</h3>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>4 פריטים, תיק בנפח W=10</div>
-    <div class="box-body">
-      <table>
-        <tr><th>פריט i</th><th>נפח v</th><th>ערך a</th></tr>
-        <tr><td>1</td><td class="num">2</td><td class="num">3</td></tr>
-        <tr><td>2</td><td class="num">3</td><td class="num">4</td></tr>
-        <tr><td>3</td><td class="num">4</td><td class="num">5</td></tr>
-        <tr><td>4</td><td class="num">5</td><td class="num">6</td></tr>
-      </table>
-
-      <p><strong>טבלת OPT[i, w]:</strong></p>
-      <table style="font-size:9.5px;">
-        <tr><th>i \ w</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
-        <tr><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-        <tr><td><strong>1</strong></td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
-        <tr><td><strong>2</strong></td><td>0</td><td>0</td><td>3</td><td>4</td><td>4</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
-        <tr><td><strong>3</strong></td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td><td>8</td><td>9</td><td>9</td><td>12</td><td>12</td></tr>
-        <tr><td><strong>4</strong></td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td><td>8</td><td>9</td><td>10</td><td>12</td><td>13</td></tr>
-      </table>
-
-      <p style="margin-top:8px;"><strong>חישוב לדוגמה:</strong></p>
-      <ul>
-        <li><span class="term">OPT[2, 5] = max(OPT[1, 5], 4 + OPT[1, 2]) = max(3, 4 + 3) = 7</span> — לקחנו את פריט 2.</li>
-        <li><span class="term">OPT[4, 10] = max(OPT[3, 10], 6 + OPT[3, 5]) = max(12, 6 + 7) = 13</span> — לקחנו את פריט 4.</li>
-      </ul>
-
-      <p><strong>פתרון אופטימלי:</strong> <span class="term">OPT[4, 10] = 13</span></p>
-
-      <p><strong>שחזור הפריטים:</strong></p>
-      <ul>
-        <li>i=4, w=10: <span class="term">OPT[4,10]=13 ≠ OPT[3,10]=12</span> ← לקחנו את 4. \(w = 10 - 5 = 5\).</li>
-        <li>i=3, w=5: <span class="term">OPT[3,5]=7 = OPT[2,5]=7</span> → <em>לא</em> לקחנו את 3.</li>
-        <li>i=2, w=5: <span class="term">OPT[2,5]=7 ≠ OPT[1,5]=3</span> ← לקחנו את 2. \(w = 5 - 3 = 2\).</li>
-        <li>i=1, w=2: <span class="term">OPT[1,2]=3 ≠ OPT[0,2]=0</span> ← לקחנו את 1. \(w = 2 - 2 = 0\).</li>
-      </ul>
-
-      <p><strong>פריטים נבחרים:</strong> \(\{1, 2, 4\}\). סכום נפחים: \(2 + 3 + 5 = 10 \le W ✓\). סכום ערכים: \(3 + 4 + 6 = 13 ✓\).</p>
-    </div>
-  </div>
-
-  <h3>שחזור הפריטים שנבחרו</h3>
-
-  <pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">RECONSTRUCT(OPT, items, W):
+<h3>דוגמה מספרית — מילוי טבלת DP</h3>
+<div class="kbox example">
+<div class="kbox-h"><span>4 פריטים, תיק בנפח W=10</span></div>
+<div class="kbox-b">
+<table>
+<tr><th>פריט i</th><th>נפח v</th><th>ערך a</th></tr>
+<tr><td>1</td><td class="num">2</td><td class="num">3</td></tr>
+<tr><td>2</td><td class="num">3</td><td class="num">4</td></tr>
+<tr><td>3</td><td class="num">4</td><td class="num">5</td></tr>
+<tr><td>4</td><td class="num">5</td><td class="num">6</td></tr>
+</table>
+<p><strong>טבלת OPT[i, w]:</strong></p>
+<table style="font-size:9.5px;">
+<tr><th>i \ w</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td><strong>0</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><strong>1</strong></td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+<tr><td><strong>2</strong></td><td>0</td><td>0</td><td>3</td><td>4</td><td>4</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td><td>7</td></tr>
+<tr><td><strong>3</strong></td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td><td>8</td><td>9</td><td>9</td><td>12</td><td>12</td></tr>
+<tr><td><strong>4</strong></td><td>0</td><td>0</td><td>3</td><td>4</td><td>5</td><td>7</td><td>8</td><td>9</td><td>10</td><td>12</td><td>13</td></tr>
+</table>
+<p style="margin-top:8px;"><strong>חישוב לדוגמה:</strong></p>
+<ul>
+<li><span class="term">OPT[2, 5] = max(OPT[1, 5], 4 + OPT[1, 2]) = max(3, 4 + 3) = 7</span> — לקחנו את פריט 2.</li>
+<li><span class="term">OPT[4, 10] = max(OPT[3, 10], 6 + OPT[3, 5]) = max(12, 6 + 7) = 13</span> — לקחנו את פריט 4.</li>
+</ul>
+<p><strong>פתרון אופטימלי:</strong> <span class="term">OPT[4, 10] = 13</span></p>
+<p><strong>שחזור הפריטים:</strong></p>
+<ul>
+<li>i=4, w=10: <span class="term">OPT[4,10]=13 ≠ OPT[3,10]=12</span> ← לקחנו את 4. \(w = 10 - 5 = 5\).</li>
+<li>i=3, w=5: <span class="term">OPT[3,5]=7 = OPT[2,5]=7</span> → <em>לא</em> לקחנו את 3.</li>
+<li>i=2, w=5: <span class="term">OPT[2,5]=7 ≠ OPT[1,5]=3</span> ← לקחנו את 2. \(w = 5 - 3 = 2\).</li>
+<li>i=1, w=2: <span class="term">OPT[1,2]=3 ≠ OPT[0,2]=0</span> ← לקחנו את 1. \(w = 2 - 2 = 0\).</li>
+</ul>
+<p><strong>פריטים נבחרים:</strong> \(\{1, 2, 4\}\). סכום נפחים: \(2 + 3 + 5 = 10 \le W ✓\). סכום ערכים: \(3 + 4 + 6 = 13 ✓\).</p>
+</div>
+</div>
+<h3>שחזור הפריטים שנבחרו</h3>
+<pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">RECONSTRUCT(OPT, items, W):
     i = n
     w = W
     chosen = ∅
-    while i > 0 and w > 0:
+    while i &gt; 0 and w &gt; 0:
         if OPT[i, w] ≠ OPT[i-1, w]:
             chosen = chosen ∪ {i}
             w = w - v[i]
         i = i - 1
     return chosen
 </code></pre>
-
-  <h2>תרגיל מהפרקטיקה</h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל · תזמון קטעים ממושקלים</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">DP · weighted interval scheduling</span>
-          <p>נתונים \(n\) משימות. לכל משימה \(i\): זמן התחלה \(s_{i}\), זמן סיום \(f_{i}\), ורווח \(v_{i} &gt; 0\). שתי משימות נחשבות מתנגשות אם זמני הביצוע שלהן חופפים. מצא תת-קבוצה של משימות שאינן מתנגשות ובעלת רווח כולל מקסימלי.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">שלב 1 · הכנה</div>
-            <p>נמיין את המשימות לפי \(f_{i}\) בסדר עולה. נגדיר \(p(i)\) = המשימה הגדולה ביותר \(j &lt; i\) כך ש-\(f_{j} \le s_{i}\) (האחרונה שלא מתנגשת עם \(i\)).</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · רקורסיה</div>
-            <p>נגדיר <span class="term">OPT(i)</span> = הרווח המקסימלי מ-\(i\) המשימות הראשונות. אפשרויות עבור משימה \(i\):</p>
-            <ul>
-              <li><strong>לא לוקחים:</strong> <span class="term">OPT(i) = OPT(i-1)</span></li>
-              <li><strong>לוקחים:</strong> <span class="term">OPT(i) = vᵢ + OPT(p(i))</span></li>
-            </ul>
+<h2>תרגיל</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל · תזמון קטעים ממושקלים</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">DP · weighted interval scheduling</span>
+<p>נתונים \(n\) משימות. לכל משימה \(i\): זמן התחלה \(s_{i}\), זמן סיום \(f_{i}\), ורווח \(v_{i} &gt; 0\). שתי משימות נחשבות מתנגשות אם זמני הביצוע שלהן חופפים. מצא תת-קבוצה של משימות שאינן מתנגשות ובעלת רווח כולל מקסימלי.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">שלב 1 · הכנה</div>
+<p>נמיין את המשימות לפי \(f_{i}\) בסדר עולה. נגדיר \(p(i)\) = המשימה הגדולה ביותר \(j &lt; i\) כך ש-\(f_{j} \le s_{i}\) (האחרונה שלא מתנגשת עם \(i\)).</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 2 · רקורסיה</div>
+<p>נגדיר <span class="term">OPT(i)</span> = הרווח המקסימלי מ-\(i\) המשימות הראשונות. אפשרויות עבור משימה \(i\):</p>
+<ul>
+<li><strong>לא לוקחים:</strong> <span class="term">OPT(i) = OPT(i-1)</span></li>
+<li><strong>לוקחים:</strong> <span class="term">OPT(i) = vᵢ + OPT(p(i))</span></li>
+</ul>
             $$OPT(i) = \max\{OPT(i-1), \; v_i + OPT(p(i))\}$$
             <p>תנאי קצה: <span class="term">OPT(0) = 0</span>.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 3 · יעילות</div>
-            <p>מיון: \(O(n \log n)\). חישוב \(p(i)\): \(O(n \log n)\) בעזרת חיפוש בינארי. מילוי טבלה: \(O(n)\). סה״כ: \(O(n \log n)\).</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+<div class="step">
+<div class="step-label">שלב 3 · יעילות</div>
+<p>מיון: \(O(n \log n)\). חישוב \(p(i)\): \(O(n \log n)\) בעזרת חיפוש בינארי. מילוי טבלה: \(O(n)\). סה״כ: \(O(n \log n)\).</p>
+</div>
+<div class="final-answer">
             DP על <em>סדר זמני סיום</em> הופך בעיה NP-קשה לכאורה (תזמון) לאלגוריתם \(O(n \log n)\). הטריק: ממיינים לפי \(f\), ובכל שלב מחליטים "ליטול או לא" — בדומה ל-knapsack.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <h2>מתי DP מתאים ומתי לא</h2>
-
-  <div class="box warn">
-    <div class="box-head"><span class="icon">⚠</span>בחירת השיטה</div>
-    <div class="box-body">
-      <p><strong>סימנים ש-DP מתאים:</strong></p>
-      <ul>
-        <li>פתרון רקורסיבי טבעי, אבל אקספוננציאלי.</li>
-        <li>תת-בעיות חופפות (אותה תת-בעיה נקראת שוב ושוב).</li>
-        <li>תכונת "מבנה אופטימלי" — פתרון אופטימלי מורכב מפתרונות אופטימליים לתת-בעיות.</li>
-      </ul>
-      <p><strong>סימנים שצריך גישה אחרת:</strong></p>
-      <ul>
-        <li>אם חמדני עובד (וקל להוכיח שעובד) — חמדני זול יותר ב-זיכרון.</li>
-        <li>אם הבעיה NP-קשה ואין מבנה אופטימלי — DP פסאודו-פולינומי לא מספיק, צריך הקירוב.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2>מה לזכור למבחן</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>סיכום</div>
-    <div class="box-body">
-      <ul>
-        <li><strong>חמשת השלבים:</strong> הגדר תת-בעיה, רקורסיה, base, מילוי, שחזור.</li>
-        <li><strong>סימנים:</strong> תת-בעיות חופפות + מבנה אופטימלי.</li>
-        <li><strong>דוגמאות בקורס:</strong> מקדמים בינומיים \(O(nk)\), knapsack \(O(nW)\), interval scheduling \(O(n \log n)\).</li>
-        <li><strong>פסאודו-פולינומי:</strong> knapsack תלוי ב-\(W\), שגודלו בייצוג יכול להיות לוגריתמי.</li>
-        <li><strong>חיסכון בזיכרון:</strong> לעיתים אפשר לעבור מ-\(O(n^{2})\) ל-\(O(n)\) בזיכרון על-ידי שמירה של שורה קודמת בלבד.</li>
-      </ul>
-    </div>
-  </div>
+</div>
+</div>
+</div>
+<h2>מתי DP מתאים ומתי לא</h2>
+<div class="kbox warn">
+<div class="kbox-h"><span>בחירת השיטה</span></div>
+<div class="kbox-b">
+<p><strong>סימנים ש-DP מתאים:</strong></p>
+<ul>
+<li>פתרון רקורסיבי טבעי, אבל אקספוננציאלי.</li>
+<li>תת-בעיות חופפות (אותה תת-בעיה נקראת שוב ושוב).</li>
+<li>תכונת "מבנה אופטימלי" — פתרון אופטימלי מורכב מפתרונות אופטימליים לתת-בעיות.</li>
+</ul>
+<p><strong>סימנים שצריך גישה אחרת:</strong></p>
+<ul>
+<li>אם חמדני עובד (וקל להוכיח שעובד) — חמדני זול יותר ב-זיכרון.</li>
+<li>אם הבעיה NP-קשה ואין מבנה אופטימלי — DP פסאודו-פולינומי לא מספיק, צריך הקירוב.</li>
+</ul>
+</div>
+</div>
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>סיכום</span></div>
+<div class="kbox-b">
+<ul>
+<li><strong>חמשת השלבים:</strong> הגדר תת-בעיה, רקורסיה, base, מילוי, שחזור.</li>
+<li><strong>סימנים:</strong> תת-בעיות חופפות + מבנה אופטימלי.</li>
+<li><strong>דוגמאות בקורס:</strong> מקדמים בינומיים \(O(nk)\), knapsack \(O(nW)\), interval scheduling \(O(n \log n)\).</li>
+<li><strong>פסאודו-פולינומי:</strong> knapsack תלוי ב-\(W\), שגודלו בייצוג יכול להיות לוגריתמי.</li>
+<li><strong>חיסכון בזיכרון:</strong> לעיתים אפשר לעבור מ-\(O(n^{2})\) ל-\(O(n)\) בזיכרון על-ידי שמירה של שורה קודמת בלבד.</li>
+</ul>
+</div>
+</div>
 </main>
 </div>
 </body>

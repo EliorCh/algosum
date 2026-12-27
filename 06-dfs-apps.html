@@ -179,525 +179,441 @@
 
 <main>
 <span class="page-eyebrow">פרק 6 · סריקות גרף</span>
-  <h1 class="page-title">יישומי DFS</h1>
-  <p class="page-subtitle">בדיקת מעגלים, רכיבי קשירות חזקה, וגרף-העל — שלושה אלגוריתמים שבונים ישירות על DFS.</p>
+<h1 class="page-title">יישומי <bdi dir="ltr">DFS</bdi>: מעגלים, רכיבי קשירות חזקה וגשרים</h1>
+<p class="hook">מה אפשר לגלות על גרף אחרי סריקה אחת או שתיים לעומק.</p><p class="klead">בעזרת <bdi dir="ltr">DFS</bdi> בודקים אם יש בגרף <strong>מעגל</strong>, ומוצאים <strong>רכיבי קשירות חזקה</strong> (<bdi dir="ltr">SCC</bdi>): קבוצות שבהן אפשר להגיע מכל קודקוד לכל קודקוד. אם מכווצים כל רכיב לקודקוד אחד, מקבלים את <strong>גרף-העל</strong>, ואין בו מעגלים.</p>
+<div style="text-align:center; margin: 18px 0 8px;">
+<svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-hero6" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"></path>
+</marker>
+<marker id="arrow-hero6-back" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"></path>
+</marker>
+</defs>
+<!-- Two grouped SCCs to illustrate -->
+<!-- Group 1: cycle on left -->
+<ellipse cx="100" cy="70" fill="#fef9e7" opacity="0.6" rx="70" ry="50" stroke="#b45309" stroke-dasharray="4,3" stroke-width="1.5"></ellipse>
+<circle cx="70" cy="50" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="70" y="55">a</text>
+<circle cx="130" cy="50" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="130" y="55">b</text>
+<circle cx="100" cy="100" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="100" y="105">c</text>
+<!-- Cycle edges within group 1 -->
+<line marker-end="url(#arrow-hero6)" stroke="#475569" stroke-width="1.5" x1="84" x2="114" y1="56" y2="92"></line>
+<line marker-end="url(#arrow-hero6)" stroke="#475569" stroke-width="1.5" x1="116" x2="124" y1="92" y2="62"></line>
+<!-- Back edge that creates cycle -->
+<line marker-end="url(#arrow-hero6-back)" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2" x1="116" x2="86" y1="50" y2="50"></line>
+<!-- Group 2: cycle on right -->
+<ellipse cx="350" cy="70" fill="#ecfdf5" opacity="0.6" rx="70" ry="50" stroke="#047857" stroke-dasharray="4,3" stroke-width="1.5"></ellipse>
+<circle cx="320" cy="50" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="320" y="55">d</text>
+<circle cx="380" cy="50" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="380" y="55">e</text>
+<circle cx="350" cy="100" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="350" y="105">f</text>
+<line marker-end="url(#arrow-hero6)" stroke="#475569" stroke-width="1.5" x1="334" x2="364" y1="56" y2="92"></line>
+<line marker-end="url(#arrow-hero6)" stroke="#475569" stroke-width="1.5" x1="366" x2="374" y1="92" y2="62"></line>
+<line marker-end="url(#arrow-hero6-back)" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2" x1="366" x2="336" y1="50" y2="50"></line>
+<!-- Inter-SCC edge -->
+<line marker-end="url(#arrow-hero6)" stroke="#9333ea" stroke-width="2" x1="146" x2="304" y1="50" y2="50"></line>
+<!-- Labels -->
+<text fill="#b45309" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="100" y="22">SCC₁</text>
+<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="350" y="22">SCC₂</text>
+<text fill="#9333ea" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="225" y="40">קשת בין רק"חים</text>
+<text fill="#dc2626" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="240" y="135">קשתות Back — סימן למעגל</text>
+</svg>
+</div>
 
-  <div style="text-align:center; margin: 18px 0 8px;">
-    <svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;max-width:480px;">
-      <defs>
-        <marker id="arrow-hero6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-        </marker>
-        <marker id="arrow-hero6-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
-        </marker>
-      </defs>
-
-      <!-- Two grouped SCCs to illustrate -->
-      <!-- Group 1: cycle on left -->
-      <ellipse cx="100" cy="70" rx="70" ry="50" fill="#fef9e7" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
-      <circle cx="70" cy="50" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="70" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">a</text>
-      <circle cx="130" cy="50" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="130" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">b</text>
-      <circle cx="100" cy="100" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="100" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">c</text>
-      <!-- Cycle edges within group 1 -->
-      <line x1="84" y1="56" x2="114" y2="92" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-hero6)"/>
-      <line x1="116" y1="92" x2="124" y2="62" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-hero6)"/>
-      <!-- Back edge that creates cycle -->
-      <line x1="116" y1="50" x2="86" y2="50" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-hero6-back)"/>
-
-      <!-- Group 2: cycle on right -->
-      <ellipse cx="350" cy="70" rx="70" ry="50" fill="#ecfdf5" stroke="#047857" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
-      <circle cx="320" cy="50" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="320" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">d</text>
-      <circle cx="380" cy="50" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="380" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">e</text>
-      <circle cx="350" cy="100" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="350" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">f</text>
-      <line x1="334" y1="56" x2="364" y2="92" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-hero6)"/>
-      <line x1="366" y1="92" x2="374" y2="62" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-hero6)"/>
-      <line x1="366" y1="50" x2="336" y2="50" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-hero6-back)"/>
-
-      <!-- Inter-SCC edge -->
-      <line x1="146" y1="50" x2="304" y2="50" stroke="#9333ea" stroke-width="2" marker-end="url(#arrow-hero6)"/>
-
-      <!-- Labels -->
-      <text x="100" y="22" text-anchor="middle" font-family="Assistant" font-size="11" fill="#b45309" font-weight="700">SCC₁</text>
-      <text x="350" y="22" text-anchor="middle" font-family="Assistant" font-size="11" fill="#047857" font-weight="700">SCC₂</text>
-      <text x="225" y="40" text-anchor="middle" font-family="Assistant" font-size="10" fill="#9333ea" font-weight="700">קשת בין רק"חים</text>
-      <text x="240" y="135" text-anchor="middle" font-family="Assistant" font-size="10" fill="#dc2626" font-weight="700">קשתות Back — סימן למעגל</text>
-    </svg>
-  </div>
-
-  <p class="lead">
-    אחרי שהבנו <em>איך</em> DFS עובד (פרק 5), אפשר להוציא ממנו ערך עצום: לזהות מעגלים, לחלק גרף מכוון ל<strong>רכיבי קשירות חזקה</strong> (SCC), ולבנות "גרף-על" של רכיבים שתמיד DAG.
-    כל זה ב-\(\Theta (n+m)\). זה הקטע היפה ביותר בפרק הסריקה.
-  </p>
-
-  <div class="keypoint">
-    <strong>על המבחן:</strong> רכיבי קשירות חזקה (SCC) הם שאלת מבחן קלאסית. אלגוריתם Kosaraju (שני DFS) חוזר. שאלות "מה הסיבוכיות של בדיקת מעגל בגרף מכוון" — תמיד \(\Theta (n+m)\) דרך DFS.
-  </div>
-
-  <h2>יישום 1 — בדיקת מעגל בגרף</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הטענה והאלגוריתם</div>
-    <div class="box-body">
-      <p><strong>טענה:</strong> בגרף יש מעגל ⇔ DFS חושף לפחות קשת Back אחת.</p>
-      <p><strong>אלגוריתם:</strong> הרץ DFS על הגרף ובדוק אם נחשפה קשת Back כלשהי. אם כן — יש מעגל; אחרת — אין.</p>
-      <p><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הוכחה</div>
-    <div class="box-body">
-      <p><strong>כיוון 1 — קשת Back גוררת מעגל:</strong> נניח שיש קשת Back \((u,v)\). אז \(v\) אב קדמון של \(u\) בעץ DFS, כלומר יש מסלול \(v \to ... \to u\) דרך קשתות עץ. ביחד עם הקשת \((u,v)\) זה מעגל.</p>
-      <p><strong>כיוון 2 — מעגל גורר קשת Back:</strong> נניח שיש מעגל \(v_{1} \to v_{2} \to ... \to v_{k} \to v_{1}\). בריצת DFS, נסתכל על הקודקוד הראשון שמתגלה במעגל — נניח \(v_{i}\). מעקרון המסלול הלבן: כיוון שכל שאר קודקודי המעגל לבנים בעת הגילוי שלו, הם יהיו צאצאים של \(v_{i}\) בעץ DFS. בפרט הקודקוד \(v_{i-1}\) שיש לו קשת ל-\(v_{i}\): זו קשת Back. ∎</p>
-    </div>
-  </div>
-
-  <h2>יישום 2 — רכיבי קשירות חזקה (SCC)</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הגדרות</div>
-    <div class="box-body">
-      <p><strong>קשירות חזקה:</strong> שני קודקודים \(u, v\) בגרף מכוון נקראים <em>קשירים-חזק</em> אם קיים מסלול מ-\(u\) ל-\(v\) וגם מ-\(v\) ל-\(u\).</p>
-      <p><strong>רכיב קשירות חזקה (SCC):</strong> תת-קבוצה מקסימלית של קודקודים שכל זוג בהם קשירים-חזק.</p>
-      <p><strong>גרף-העל</strong> <span class="term">G^SCC</span>: גרף שצמתיו הם רכיבי הקשירות החזקה של \(G\), וקשתות בין רכיבים אם״ם יש קשת בין קודקוד שלהם ב-\(G\). <strong>טענה חשובה:</strong> <span class="term">G^SCC</span> תמיד DAG.</p>
-    </div>
-  </div>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>דוגמה — גרף עם 3 רק"חים וגרף-העל שלו</div>
-    <div class="box-body">
-
-      <div style="text-align:center; margin: 12px 0;">
-        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-          <defs>
-            <marker id="arrow-scc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-            </marker>
-          </defs>
-
-          <!-- LEFT SIDE: Original graph G with 6 vertices and 3 SCCs -->
-          <text x="120" y="20" text-anchor="middle" font-family="Assistant" font-size="13" font-weight="700" fill="#374151">הגרף G</text>
-
-          <!-- SCC1: {a, b} - top-left -->
-          <ellipse cx="80" cy="80" rx="60" ry="35" fill="#fef9e7" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,2"/>
-          <circle cx="50" cy="80" r="18" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="50" y="86" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">a</text>
-          <circle cx="110" cy="80" r="18" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="110" y="86" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">b</text>
-          <text x="80" y="135" text-anchor="middle" font-family="Assistant" font-size="11" fill="#b45309" font-weight="700">SCC₁</text>
-
-          <!-- SCC2: {c, d, e} - middle -->
-          <ellipse cx="170" cy="200" rx="80" ry="40" fill="#ecfdf5" stroke="#047857" stroke-width="1.5" stroke-dasharray="4,2"/>
-          <circle cx="120" cy="200" r="18" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="120" y="206" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">c</text>
-          <circle cx="170" cy="200" r="18" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="170" y="206" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">d</text>
-          <circle cx="220" cy="200" r="18" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="220" y="206" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">e</text>
-          <text x="170" y="255" text-anchor="middle" font-family="Assistant" font-size="11" fill="#047857" font-weight="700">SCC₂</text>
-
-          <!-- SCC3: {f} - top-right -->
-          <ellipse cx="260" cy="80" rx="35" ry="32" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,2"/>
-          <circle cx="260" cy="80" r="18" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="260" y="86" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">f</text>
-          <text x="260" y="130" text-anchor="middle" font-family="Assistant" font-size="11" fill="#1d4ed8" font-weight="700">SCC₃</text>
-
-          <!-- Edges in SCC1 (a-b cycle) -->
-          <path d="M 65 70 Q 80 60 95 70" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arrow-scc)"/>
-          <path d="M 95 90 Q 80 100 65 90" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arrow-scc)"/>
-
-          <!-- Edges in SCC2 (c→d→e→c cycle) -->
-          <line x1="138" y1="200" x2="152" y2="200" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-scc)"/>
-          <line x1="188" y1="200" x2="202" y2="200" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-scc)"/>
-          <path d="M 210 185 Q 170 165 130 185" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#arrow-scc)"/>
-
-          <!-- Inter-SCC edges -->
-          <!-- b → d -->
-          <line x1="110" y1="98" x2="160" y2="184" stroke="#be123c" stroke-width="2" marker-end="url(#arrow-scc)"/>
-          <!-- e → f -->
-          <line x1="232" y1="190" x2="252" y2="98" stroke="#be123c" stroke-width="2" marker-end="url(#arrow-scc)"/>
-          <!-- b → f (top) -->
-          <line x1="128" y1="80" x2="242" y2="80" stroke="#be123c" stroke-width="2" marker-end="url(#arrow-scc)"/>
-
-          <!-- Divider line -->
-          <line x1="350" y1="20" x2="350" y2="260" stroke="#e7e5e0" stroke-width="2"/>
-
-          <!-- RIGHT SIDE: Super-graph G^SCC -->
-          <text x="480" y="20" text-anchor="middle" font-family="Assistant" font-size="13" font-weight="700" fill="#374151">גרף-העל G^SCC</text>
-
-          <circle cx="420" cy="90" r="28" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-          <text x="420" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#b45309">SCC₁</text>
-
-          <circle cx="480" cy="200" r="28" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
-          <text x="480" y="206" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#047857">SCC₂</text>
-
-          <circle cx="540" cy="90" r="28" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
-          <text x="540" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#1d4ed8">SCC₃</text>
-
-          <!-- Super-edges -->
-          <line x1="445" y1="105" x2="465" y2="180" stroke="#be123c" stroke-width="2.5" marker-end="url(#arrow-scc)"/>
-          <line x1="498" y1="180" x2="525" y2="110" stroke="#be123c" stroke-width="2.5" marker-end="url(#arrow-scc)"/>
-          <line x1="448" y1="90" x2="512" y2="90" stroke="#be123c" stroke-width="2.5" marker-end="url(#arrow-scc)"/>
-        </svg>
-      </div>
-
-      <p><strong>הגרף המקורי:</strong> 6 קודקודים, 9 קשתות. הקשתות הצבעוניות (אדומות) בין רק"חים שונים, הקשתות האפורות בתוך רק"חים.</p>
-      <ul>
-        <li><strong>SCC₁ = {a, b}:</strong> מעגל \(a \to b \to a\)</li>
-        <li><strong>SCC₂ = {c, d, e}:</strong> מעגל \(c \to d \to e \to c\)</li>
-        <li><strong>SCC₃ = {f}:</strong> קודקוד בודד (אין מעגל)</li>
-      </ul>
-      <p><strong>גרף-העל</strong> מכיל 3 קודקודים (אחד לכל רק"ח) ו-3 קשתות (b→d מ-SCC₁ ל-SCC₂; e→f מ-SCC₂ ל-SCC₃; b→f מ-SCC₁ ל-SCC₃). <strong>אין מעגלים בגרף-העל</strong> — תכונה כללית של <span class="term">G^SCC</span>.</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>אלגוריתם Kosaraju (שני DFS)</div>
-    <div class="box-body">
-      <ol>
-        <li>הרץ DFS על \(G\). שמור את הקודקודים בסטאק לפי <em>סדר הסיום</em> (האחרון שמסיים — מעל הסטאק).</li>
-        <li>בנה את הגרף ההפוך \(G\hat{}T\) (היפוך כל הקשתות).</li>
-        <li>הרץ DFS על \(G\hat{}T\), אבל עבור על הקודקודים <strong>לפי הסטאק</strong> (החל מהמסיים-האחרון). כל עץ DFS שמתקבל = SCC נפרד.</li>
-      </ol>
-      <p><strong>סיבוכיות:</strong> \(\Theta (n+m)\) — שני DFS + בניית \(G\hat{}T\).</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>למה זה עובד?</div>
-    <div class="box-body">
-      <p><strong>הטענה המרכזית:</strong> הקודקוד \(v\) עם זמן הסיום המקסימלי ב-DFS על \(G\) שייך ל-SCC שהוא "מקור" בגרף-העל (אין לו קשתות נכנסות מ-SCC אחרים).</p>
-      <p><strong>אינטואיציה:</strong> כשהופכים את הקשתות, ה-SCC שהוא מקור הופך לבור — נורא קל למצוא אותו, כי DFS שמתחיל מהקודקוד עם \(f\) הגבוה ביותר לא יוכל לצאת מה-SCC הזה (כל הקשתות שלו ב-\(G\hat{}T\) פנימיות).</p>
-      <p>אחרי שזיהינו SCC אחד, מסירים אותו ועוברים לקודקוד הבא ברשימה — שיש לו את ה-\(f\) הגבוה ביותר מבין הנותרים. וכן הלאה.</p>
-    </div>
-  </div>
-
-  <h2>יישום 3 — גשרים בגרף לא-מכוון</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הגדרה</div>
-    <div class="box-body">
-      <p><strong>גשר</strong> (Bridge): קשת בגרף לא-מכוון שהסרתה <em>מנתקת</em> את הגרף (יוצרת רכיב קשירות נוסף).</p>
-      <p><strong>אלגוריתם:</strong> הרץ DFS על הגרף. קשת \(\{u,v\}\) (כאשר \(u\) הוא אבא של \(v\) בעץ) היא גשר ⇔ אין קשת Back מ-\(v\) או צאצאיו לאחור מעבר ל-\(u\).</p>
-      <p>פורמלית: ל-\(\{u,v\}\) להיות גשר, נדרש <span class="term">low[v] = d[v]</span>, כאשר <span class="term">low[v]</span> הוא הזמן המינימלי שאפשר להגיע אליו מ-\(v\) דרך תת-העץ + קשת Back אחת בכל היותר.</p>
-      <p><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</p>
-    </div>
-  </div>
-
-  <h2>יישום 3 — מיון טופולוגי דרך DFS</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>אלטרנטיבה לאלגוריתם של פרק 4</div>
-    <div class="box-body">
-      <p>בפרק 4 בנינו מיון טופולוגי דרך "איתור מקור והסרה" (Kahn). יש דרך שנייה דרך DFS:</p>
-      <ol>
-        <li>הרץ DFS על הגרף, רושם את <span class="term">f[v]</span> לכל קודקוד.</li>
-        <li>החזר את הקודקודים <strong>בסדר יורד</strong> של <span class="term">f[v]</span> (הגדול קודם).</li>
-      </ol>
-      <p><strong>סיבוכיות:</strong> \(\Theta (n+m)\) (DFS + מיון לפי \(f\), אבל המיון אינו צריך להיות אקטיבי — אפשר פשוט להוסיף קודקוד לראש רשימה ברגע שהוא הופך שחור).</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>למה זה עובד?</div>
-    <div class="box-body">
-      <p><strong>טענה:</strong> בגרף DAG, אם \((u,v) \in E\) אז <span class="term">f[u] &gt; f[v]</span>.</p>
-      <p><strong>הוכחה:</strong> כשהקשת \((u,v)\) נסרקת מ-\(u\), יש שלוש אפשרויות לצבע של \(v\):</p>
-      <ul>
-        <li>\(v\) לבן ← נכנסים אליו רקורסיבית, \(v\) מסיים לפני \(u\) (קינון). <span class="term">f[v] &lt; f[u]</span>. ✓</li>
-        <li>\(v\) אפור ← קשת Back, כלומר יש מעגל. סתירה ל-DAG.</li>
-        <li>\(v\) שחור ← \(v\) כבר סיים, <span class="term">f[v] &lt; d[u] &lt; f[u]</span>. ✓</li>
-      </ul>
-      <p>בכל מקרה תקף (לא Back), <span class="term">f[u] &gt; f[v]</span>. לכן סידור לפי \(f\) יורד הוא מיון טופולוגי. ∎</p>
-    </div>
-  </div>
-
-  <h2>תרגיל מהפרקטיקה</h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 1 · practice3 שאלה 1 — מעגל בגרף לא-מכוון ב-O(n)</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">DFS · O(n) algorithm</span>
-          <p>יהי \(G\) גרף לא-מכוון עם \(n\) קודקודים. כתוב אלגוריתם הבודק האם קיים מעגל ב-\(G\), ביעילות \(O(n)\) (לא \(O(n+m)\)!). הוכח את נכונות האלגוריתם.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">שלב 1 · התובנה</div>
-            <p><strong>טענה:</strong> בגרף לא-מכוון, אם \(m \ge n\) אז יש מעגל.</p>
-            <p><strong>הוכחה:</strong> עץ עם \(n\) קודקודים יש בו בדיוק \(n-1\) קשתות. אם הגרף קשיר ויש בו לפחות \(n\) קשתות, יש בו לפחות קשת אחת "מיותרת" שיוצרת מעגל. אם הגרף לא קשיר, יש לפחות אחד מהרכיבים שעובד עם פחות מ-(גודלו−1) קשתות, אז סך הקשתות &lt; n−1, וזה סתירה ל-m ≥ n.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · האלגוריתם</div>
-            <pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">DETECT-CYCLE(G):
+<div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> להריץ את <bdi dir="ltr">Kosaraju</bdi>, שמבצע <bdi dir="ltr">DFS</bdi> פעמיים, ולהסביר למה גם הוא וגם בדיקת מעגל רצים בזמן לינארי במספר הקודקודים והקשתות.</div>
+<h2>יישום 1 — בדיקת מעגל בגרף</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הטענה והאלגוריתם</span></div>
+<div class="kbox-b">
+<p><strong>טענה:</strong> בגרף יש מעגל ⇔ DFS חושף לפחות קשת Back אחת.</p>
+<p><strong>אלגוריתם:</strong> הרץ DFS על הגרף ובדוק אם נחשפה קשת Back כלשהי. אם כן — יש מעגל; אחרת — אין.</p>
+<p><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>הוכחה</span></div>
+<div class="kbox-b">
+<p><strong>כיוון 1 — קשת Back גוררת מעגל:</strong> נניח שיש קשת Back \((u,v)\). אז \(v\) אב קדמון של \(u\) בעץ DFS, כלומר יש מסלול \(v \to ... \to u\) דרך קשתות עץ. ביחד עם הקשת \((u,v)\) זה מעגל.</p>
+<p><strong>כיוון 2 — מעגל גורר קשת Back:</strong> נניח שיש מעגל \(v_{1} \to v_{2} \to ... \to v_{k} \to v_{1}\). בריצת DFS, נסתכל על הקודקוד הראשון שמתגלה במעגל — נניח \(v_{i}\). מעקרון המסלול הלבן: כיוון שכל שאר קודקודי המעגל לבנים בעת הגילוי שלו, הם יהיו צאצאים של \(v_{i}\) בעץ DFS. בפרט הקודקוד \(v_{i-1}\) שיש לו קשת ל-\(v_{i}\): זו קשת Back. ∎</p>
+</div>
+</div>
+<h2>יישום 2 — רכיבי קשירות חזקה (SCC)</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>הגדרות</span></div>
+<div class="kbox-b">
+<p><strong>קשירות חזקה:</strong> שני קודקודים \(u, v\) בגרף מכוון נקראים <em>קשירים-חזק</em> אם קיים מסלול מ-\(u\) ל-\(v\) וגם מ-\(v\) ל-\(u\).</p>
+<p><strong>רכיב קשירות חזקה (SCC):</strong> תת-קבוצה מקסימלית של קודקודים שכל זוג בהם קשירים-חזק.</p>
+<p><strong>גרף-העל</strong> <span class="term">G^SCC</span>: גרף שצמתיו הם רכיבי הקשירות החזקה של \(G\), וקשתות בין רכיבים אם״ם יש קשת בין קודקוד שלהם ב-\(G\). <strong>טענה חשובה:</strong> <span class="term">G^SCC</span> תמיד DAG.</p>
+</div>
+</div>
+<div class="kbox example">
+<div class="kbox-h"><span>דוגמה — גרף עם 3 רק"חים וגרף-העל שלו</span></div>
+<div class="kbox-b">
+<div style="text-align:center; margin: 12px 0;">
+<svg style="max-width:100%;height:auto;" viewbox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-scc" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"></path>
+</marker>
+</defs>
+<!-- LEFT SIDE: Original graph G with 6 vertices and 3 SCCs -->
+<text fill="#374151" font-family="Assistant" font-size="13" font-weight="700" text-anchor="middle" x="120" y="20">הגרף G</text>
+<!-- SCC1: {a, b} - top-left -->
+<ellipse cx="80" cy="80" fill="#fef9e7" rx="60" ry="35" stroke="#b45309" stroke-dasharray="4,2" stroke-width="1.5"></ellipse>
+<circle cx="50" cy="80" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="50" y="86">a</text>
+<circle cx="110" cy="80" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="110" y="86">b</text>
+<text fill="#b45309" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="80" y="135">SCC₁</text>
+<!-- SCC2: {c, d, e} - middle -->
+<ellipse cx="170" cy="200" fill="#ecfdf5" rx="80" ry="40" stroke="#047857" stroke-dasharray="4,2" stroke-width="1.5"></ellipse>
+<circle cx="120" cy="200" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="120" y="206">c</text>
+<circle cx="170" cy="200" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="170" y="206">d</text>
+<circle cx="220" cy="200" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="206">e</text>
+<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="170" y="255">SCC₂</text>
+<!-- SCC3: {f} - top-right -->
+<ellipse cx="260" cy="80" fill="#eff6ff" rx="35" ry="32" stroke="#1d4ed8" stroke-dasharray="4,2" stroke-width="1.5"></ellipse>
+<circle cx="260" cy="80" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="260" y="86">f</text>
+<text fill="#1d4ed8" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="260" y="130">SCC₃</text>
+<!-- Edges in SCC1 (a-b cycle) -->
+<path d="M 65 70 Q 80 60 95 70" fill="none" marker-end="url(#arrow-scc)" stroke="#475569" stroke-width="1.8"></path>
+<path d="M 95 90 Q 80 100 65 90" fill="none" marker-end="url(#arrow-scc)" stroke="#475569" stroke-width="1.8"></path>
+<!-- Edges in SCC2 (c→d→e→c cycle) -->
+<line marker-end="url(#arrow-scc)" stroke="#475569" stroke-width="1.8" x1="138" x2="152" y1="200" y2="200"></line>
+<line marker-end="url(#arrow-scc)" stroke="#475569" stroke-width="1.8" x1="188" x2="202" y1="200" y2="200"></line>
+<path d="M 210 185 Q 170 165 130 185" fill="none" marker-end="url(#arrow-scc)" stroke="#475569" stroke-width="1.8"></path>
+<!-- Inter-SCC edges -->
+<!-- b → d -->
+<line marker-end="url(#arrow-scc)" stroke="#be123c" stroke-width="2" x1="110" x2="160" y1="98" y2="184"></line>
+<!-- e → f -->
+<line marker-end="url(#arrow-scc)" stroke="#be123c" stroke-width="2" x1="232" x2="252" y1="190" y2="98"></line>
+<!-- b → f (top) -->
+<line marker-end="url(#arrow-scc)" stroke="#be123c" stroke-width="2" x1="128" x2="242" y1="80" y2="80"></line>
+<!-- Divider line -->
+<line stroke="#e7e5e0" stroke-width="2" x1="350" x2="350" y1="20" y2="260"></line>
+<!-- RIGHT SIDE: Super-graph G^SCC -->
+<text fill="#374151" font-family="Assistant" font-size="13" font-weight="700" text-anchor="middle" x="480" y="20">גרף-העל G^SCC</text>
+<circle cx="420" cy="90" fill="#fef9e7" r="28" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="420" y="96">SCC₁</text>
+<circle cx="480" cy="200" fill="#ecfdf5" r="28" stroke="#047857" stroke-width="2.5"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="480" y="206">SCC₂</text>
+<circle cx="540" cy="90" fill="#eff6ff" r="28" stroke="#1d4ed8" stroke-width="2.5"></circle>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="540" y="96">SCC₃</text>
+<!-- Super-edges -->
+<line marker-end="url(#arrow-scc)" stroke="#be123c" stroke-width="2.5" x1="445" x2="465" y1="105" y2="180"></line>
+<line marker-end="url(#arrow-scc)" stroke="#be123c" stroke-width="2.5" x1="498" x2="525" y1="180" y2="110"></line>
+<line marker-end="url(#arrow-scc)" stroke="#be123c" stroke-width="2.5" x1="448" x2="512" y1="90" y2="90"></line>
+</svg>
+</div>
+<p><strong>הגרף המקורי:</strong> 6 קודקודים, 9 קשתות. הקשתות הצבעוניות (אדומות) בין רק"חים שונים, הקשתות האפורות בתוך רק"חים.</p>
+<ul>
+<li><strong>SCC₁ = {a, b}:</strong> מעגל \(a \to b \to a\)</li>
+<li><strong>SCC₂ = {c, d, e}:</strong> מעגל \(c \to d \to e \to c\)</li>
+<li><strong>SCC₃ = {f}:</strong> קודקוד בודד (אין מעגל)</li>
+</ul>
+<p><strong>גרף-העל</strong> מכיל 3 קודקודים (אחד לכל רק"ח) ו-3 קשתות (b→d מ-SCC₁ ל-SCC₂; e→f מ-SCC₂ ל-SCC₃; b→f מ-SCC₁ ל-SCC₃). <strong>אין מעגלים בגרף-העל</strong> — תכונה כללית של <span class="term">G^SCC</span>.</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>אלגוריתם Kosaraju (שני DFS)</span></div>
+<div class="kbox-b">
+<ol>
+<li>הרץ DFS על \(G\). שמור את הקודקודים בסטאק לפי <em>סדר הסיום</em> (האחרון שמסיים — מעל הסטאק).</li>
+<li>בנה את הגרף ההפוך \(G\hat{}T\) (היפוך כל הקשתות).</li>
+<li>הרץ DFS על \(G\hat{}T\), אבל עבור על הקודקודים <strong>לפי הסטאק</strong> (החל מהמסיים-האחרון). כל עץ DFS שמתקבל = SCC נפרד.</li>
+</ol>
+<p><strong>סיבוכיות:</strong> \(\Theta (n+m)\) — שני DFS + בניית \(G\hat{}T\).</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>למה זה עובד?</span></div>
+<div class="kbox-b">
+<p><strong>הטענה המרכזית:</strong> הקודקוד \(v\) עם זמן הסיום המקסימלי ב-DFS על \(G\) שייך ל-SCC שהוא "מקור" בגרף-העל (אין לו קשתות נכנסות מ-SCC אחרים).</p>
+<p><strong>אינטואיציה:</strong> כשהופכים את הקשתות, ה-SCC שהוא מקור הופך לבור — נורא קל למצוא אותו, כי DFS שמתחיל מהקודקוד עם \(f\) הגבוה ביותר לא יוכל לצאת מה-SCC הזה (כל הקשתות שלו ב-\(G\hat{}T\) פנימיות).</p>
+<p>אחרי שזיהינו SCC אחד, מסירים אותו ועוברים לקודקוד הבא ברשימה — שיש לו את ה-\(f\) הגבוה ביותר מבין הנותרים. וכן הלאה.</p>
+</div>
+</div>
+<h2>יישום 3 — גשרים בגרף לא-מכוון</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>הגדרה</span></div>
+<div class="kbox-b">
+<p><strong>גשר</strong> (Bridge): קשת בגרף לא-מכוון שהסרתה <em>מנתקת</em> את הגרף (יוצרת רכיב קשירות נוסף).</p>
+<p><strong>אלגוריתם:</strong> הרץ DFS על הגרף. קשת \(\{u,v\}\) (כאשר \(u\) הוא אבא של \(v\) בעץ) היא גשר ⇔ אין קשת Back מ-\(v\) או צאצאיו לאחור מעבר ל-\(u\).</p>
+<p>פורמלית: ל-\(\{u,v\}\) להיות גשר, נדרש <span class="term">low[v] = d[v]</span>, כאשר <span class="term">low[v]</span> הוא הזמן המינימלי שאפשר להגיע אליו מ-\(v\) דרך תת-העץ + קשת Back אחת בכל היותר.</p>
+<p><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</p>
+</div>
+</div>
+<h2>יישום 3 — מיון טופולוגי דרך DFS</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>אלטרנטיבה לאלגוריתם של פרק 4</span></div>
+<div class="kbox-b">
+<p>בפרק 4 בנינו מיון טופולוגי דרך "איתור מקור והסרה" (Kahn). יש דרך שנייה דרך DFS:</p>
+<ol>
+<li>הרץ DFS על הגרף, רושם את <span class="term">f[v]</span> לכל קודקוד.</li>
+<li>החזר את הקודקודים <strong>בסדר יורד</strong> של <span class="term">f[v]</span> (הגדול קודם).</li>
+</ol>
+<p><strong>סיבוכיות:</strong> \(\Theta (n+m)\) (DFS + מיון לפי \(f\), אבל המיון אינו צריך להיות אקטיבי — אפשר פשוט להוסיף קודקוד לראש רשימה ברגע שהוא הופך שחור).</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>למה זה עובד?</span></div>
+<div class="kbox-b">
+<p><strong>טענה:</strong> בגרף DAG, אם \((u,v) \in E\) אז <span class="term">f[u] &gt; f[v]</span>.</p>
+<p><strong>הוכחה:</strong> כשהקשת \((u,v)\) נסרקת מ-\(u\), יש שלוש אפשרויות לצבע של \(v\):</p>
+<ul>
+<li>\(v\) לבן ← נכנסים אליו רקורסיבית, \(v\) מסיים לפני \(u\) (קינון). <span class="term">f[v] &lt; f[u]</span>. ✓</li>
+<li>\(v\) אפור ← קשת Back, כלומר יש מעגל. סתירה ל-DAG.</li>
+<li>\(v\) שחור ← \(v\) כבר סיים, <span class="term">f[v] &lt; d[u] &lt; f[u]</span>. ✓</li>
+</ul>
+<p>בכל מקרה תקף (לא Back), <span class="term">f[u] &gt; f[v]</span>. לכן סידור לפי \(f\) יורד הוא מיון טופולוגי. ∎</p>
+</div>
+</div>
+<h2>תרגיל</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1 · מעגל בגרף לא-מכוון ב-O(n)</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">DFS · O(n) algorithm</span>
+<p>יהי \(G\) גרף לא-מכוון עם \(n\) קודקודים. כתוב אלגוריתם הבודק האם קיים מעגל ב-\(G\), ביעילות \(O(n)\) (לא \(O(n+m)\)!). הוכח את נכונות האלגוריתם.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">שלב 1 · התובנה</div>
+<p><strong>טענה:</strong> בגרף לא-מכוון, אם \(m \ge n\) אז יש מעגל.</p>
+<p><strong>הוכחה:</strong> עץ עם \(n\) קודקודים יש בו בדיוק \(n-1\) קשתות. אם הגרף קשיר ויש בו לפחות \(n\) קשתות, יש בו לפחות קשת אחת "מיותרת" שיוצרת מעגל. אם הגרף לא קשיר, יש לפחות אחד מהרכיבים שעובד עם פחות מ-(גודלו−1) קשתות, אז סך הקשתות &lt; n−1, וזה סתירה ל-m ≥ n.</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 2 · האלגוריתם</div>
+<pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">DETECT-CYCLE(G):
     if |E| ≥ |V|:
         return "יש מעגל"
     else:
         # |E| ≤ n-1, אז הרצת DFS עולה O(n+m) = O(n)
         run DFS, look for back edge
         return result</code></pre>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 3 · סיבוכיות</div>
-            <p>בדיקת \(|E| \ge |V|\) ב-\(O(1)\) (בהנחה ש-|E| ידוע). אם הענף השני: \(m \le n-1\) ולכן DFS ב-\(O(n+m) = O(n)\).</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+<div class="step">
+<div class="step-label">שלב 3 · סיבוכיות</div>
+<p>בדיקת \(|E| \ge |V|\) ב-\(O(1)\) (בהנחה ש-|E| ידוע). אם הענף השני: \(m \le n-1\) ולכן DFS ב-\(O(n+m) = O(n)\).</p>
+</div>
+<div class="final-answer">
             הטריק: לא ידעו שאפשר לחסוך זמן כש-m גדול, כי ברגע ש-\(m \ge n\) בטוח יש מעגל בגרף לא-מכוון.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 2 · practice3 שאלה 2 — וריאציות באלגוריתמי DFS</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">DFS · counterexamples</span>
-          <p><strong>(א)</strong> נשנה את אלגוריתם המיון הטופולוגי המבוסס DFS כך: במקום להחזיר את הקודקודים לפי סדר <em>סיום</em> (יורד), נחזיר אותם לפי סדר <em>גילוי</em>. האם האלגוריתם יעבוד נכון?</p>
-          <p><strong>(ב)</strong> נשנה את אלגוריתם Kosaraju למציאת SCC כך: במקום להריץ את ה-DFS השני על \(G\hat{}T\) בסדר סיום הפוך, נריץ אותו על \(G\) המקורי בסדר סיום (לא הפוך). האם זה יעבוד?</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף א — לא יעבוד</div>
-            <p><strong>דוגמה נגדית:</strong> גרף מכוון עם 3 קודקודים \(\{1, 2, 3\}\) והקשת \((3, 2)\).</p>
-            <p>נריץ DFS לפי סדר לקסיקוגרפי: \(1\) ראשון (אין שכנים, מסיים מיד), \(2\) שני (אין יוצאים, מסיים), \(3\) שלישי (יוצא ל-\(2\) שכבר שחור, מסיים).</p>
-            <p><strong>סדר גילוי:</strong> 1, 2, 3.</p>
-            <p>אבל בגרף יש קשת \((3, 2)\) — סדר תקף חייב \(3\) לפני \(2\). הסדר 1,2,3 שגוי! ✗</p>
-            <p><strong>למה זה לא עובד:</strong> זמן גילוי לא מבטיח שכל ההורים-הקדמונים-בעץ-DFS כבר נגלו. רק זמן <em>סיום</em> מבטיח שכל הצאצאים סיימו.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב — לא יעבוד</div>
-            <p><strong>דוגמה נגדית:</strong> גרף מכוון עם 3 קודקודים \(\{1, 2, 3\}\), קשתות \((1, 2), (3, 2)\). שני רכיבי קשירות חזקה: \(\{1, 3\}\) כל אחד בנפרד (כי אין דרך לחזור אליהם), ו-\(\{2\}\).</p>
-            <p>אם DFS ראשון מתחיל מ-\(2\): סדר גילוי 2,1,3 (לפי הסדר הלקסיקוגרפי בתחילה אחרי 2). אבל 2 אין לו שכנים. אז סדר סיום: \(2, 1, 3\).</p>
-            <p>DFS שני על \(G\) בסדר סיום: התחל מ-\(2\), אין שכן יוצא, ולא נגיע אף פעם מ-\(2\) ל-\(1\) או \(3\). כל אחד מ-\(1, 3\) נסרק לחוד.</p>
-            <p>נקבל 3 רכיבים (תקין). אבל בגרף שבו <em>יש</em> מסלולים בין רק"חים שונים, השיטה יכולה לאחד שני רק"חים שונים לעץ DFS אחד. דוגמה: גרף עם 3 קודקודים וקשתות \((1,2), (2,3)\) — שלושה רק"חים נפרדים, אבל DFS שני על G המקורי לפי סדר סיום (1,2,3 — סיום: 3,2,1) יחזיר עץ אחד שמכיל את כל השלושה.</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2 · וריאציות באלגוריתמי DFS</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">DFS · counterexamples</span>
+<p><strong>(א)</strong> נשנה את אלגוריתם המיון הטופולוגי המבוסס DFS כך: במקום להחזיר את הקודקודים לפי סדר <em>סיום</em> (יורד), נחזיר אותם לפי סדר <em>גילוי</em>. האם האלגוריתם יעבוד נכון?</p>
+<p><strong>(ב)</strong> נשנה את אלגוריתם Kosaraju למציאת SCC כך: במקום להריץ את ה-DFS השני על \(G\hat{}T\) בסדר סיום הפוך, נריץ אותו על \(G\) המקורי בסדר סיום (לא הפוך). האם זה יעבוד?</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף א — לא יעבוד</div>
+<p><strong>דוגמה נגדית:</strong> גרף מכוון עם 3 קודקודים \(\{1, 2, 3\}\) והקשת \((3, 2)\).</p>
+<p>נריץ DFS לפי סדר לקסיקוגרפי: \(1\) ראשון (אין שכנים, מסיים מיד), \(2\) שני (אין יוצאים, מסיים), \(3\) שלישי (יוצא ל-\(2\) שכבר שחור, מסיים).</p>
+<p><strong>סדר גילוי:</strong> 1, 2, 3.</p>
+<p>אבל בגרף יש קשת \((3, 2)\) — סדר תקף חייב \(3\) לפני \(2\). הסדר 1,2,3 שגוי! ✗</p>
+<p><strong>למה זה לא עובד:</strong> זמן גילוי לא מבטיח שכל ההורים-הקדמונים-בעץ-DFS כבר נגלו. רק זמן <em>סיום</em> מבטיח שכל הצאצאים סיימו.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב — לא יעבוד</div>
+<p><strong>דוגמה נגדית:</strong> גרף מכוון עם 3 קודקודים \(\{1, 2, 3\}\), קשתות \((1, 2), (3, 2)\). שני רכיבי קשירות חזקה: \(\{1, 3\}\) כל אחד בנפרד (כי אין דרך לחזור אליהם), ו-\(\{2\}\).</p>
+<p>אם DFS ראשון מתחיל מ-\(2\): סדר גילוי 2,1,3 (לפי הסדר הלקסיקוגרפי בתחילה אחרי 2). אבל 2 אין לו שכנים. אז סדר סיום: \(2, 1, 3\).</p>
+<p>DFS שני על \(G\) בסדר סיום: התחל מ-\(2\), אין שכן יוצא, ולא נגיע אף פעם מ-\(2\) ל-\(1\) או \(3\). כל אחד מ-\(1, 3\) נסרק לחוד.</p>
+<p>נקבל 3 רכיבים (תקין). אבל בגרף שבו <em>יש</em> מסלולים בין רק"חים שונים, השיטה יכולה לאחד שני רק"חים שונים לעץ DFS אחד. דוגמה: גרף עם 3 קודקודים וקשתות \((1,2), (2,3)\) — שלושה רק"חים נפרדים, אבל DFS שני על G המקורי לפי סדר סיום (1,2,3 — סיום: 3,2,1) יחזיר עץ אחד שמכיל את כל השלושה.</p>
+</div>
+<div class="final-answer">
             שתי השינויים שוברים את האלגוריתם. (א) סדר גילוי לא מספיק כדי לכבד את כל הקשתות; (ב) הסדר ההפוך וההפיכה של הגרף שניהם חיוניים ל-Kosaraju.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 3 · practice3 שאלה 4 — מסלול המילטון ↔ מיון טופולוגי יחיד</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">DAG · uniqueness · Hamilton path</span>
-          <p><strong>הגדרה:</strong> מסלול המילטון בגרף הוא מסלול המבקר בכל קודקוד פעם אחת בדיוק.</p>
-          <p><strong>(א)</strong> הוכח: אם בגרף מכוון אציקלי קיים מסלול המילטון, אז למיון הטופולוגי יש סידור אחד ויחיד.</p>
-          <p><strong>(ב)</strong> אם ידוע שלגרף יש מיון טופולוגי יחיד — האם בהכרח קיים מסלול המילטון?</p>
-          <p><strong>(ג)</strong> תאר אלגוריתם יעיל למציאת מסלול המילטון ב-DAG (או החזרת "אין").</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף א — מסלול המילטון גורר מיון יחיד</div>
-            <p>נניח קיים מסלול המילטון \((v_{1}, v_{2}, ..., v_{n})\). אז יש קשת \((v_{i}, v_{i+1})\) לכל \(1 \le i \le n-1\). נראה שכל סידור אחר אינו תקף.</p>
-            <p>תהי \(L\) תמורה השונה מהמסלול. בהכרח קיים זוג \(v_{i}, v_{j}\) כך ש-\(i &lt; j\) אבל ב-\(L\) \(v_{j}\) מופיע <em>לפני</em> \(v_{i}\).</p>
-            <p>בגרף קיים המסלול \((v_{i} \to v_{i+1} \to ... \to v_{j})\). מהמשפט שהוכחנו בפרק 4 — בכל מיון טופולוגי \(v_{i}\) חייב להופיע לפני \(v_{j}\). סתירה. ✓</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב — מיון יחיד גורר מסלול המילטון</div>
-            <p><strong>גם כן נכון.</strong> נראה זאת. נניח המיון היחיד הוא \((v_{1}, ..., v_{n})\).</p>
-            <p>נסתכל על אלגוריתם המיון הטופולוגי שלמדנו (איתור מקור והסרה). מהיחידות נובע שבכל רגע יש <em>בדיוק מקור אחד</em> בתור. אילו היו שניים, היה אפשר להחליף את סדרם ולקבל מיון שונה.</p>
-            <p>בזמן ש-\(v_{i-1}\) בתור (כמקור יחיד), \(v_{i}\) עוד לא הופך למקור. הוא הופך למקור רק אחרי הסרת \(v_{i-1}\) מהגרף. זאת אומרת שהדרגת הכניסה של \(v_{i}\) ירדה ב-1 ברגע הסרת \(v_{i-1}\). כלומר, יש קשת \((v_{i-1}, v_{i})\) בגרף!</p>
-            <p>זה נכון לכל \(i\), אז המסלול \((v_{1}, v_{2}, ..., v_{n})\) קיים — והוא מסלול המילטון. ✓</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ג — האלגוריתם</div>
-            <p>מהסעיפים הקודמים: מסלול המילטון קיים ⇔ המיון יחיד ⇔ בכל רגע יש מקור יחיד באלגוריתם המיון.</p>
-            <p><strong>אלגוריתם:</strong></p>
-            <ol>
-              <li>הרץ אלגוריתם מיון טופולוגי (לא DFS — האלגוריתם של פרק 4 עם הסרת מקור).</li>
-              <li>בכל שלב, בדוק שיש <em>בדיוק מקור אחד</em> בתור. אם יש 2 או יותר — החזר "אין מסלול המילטון".</li>
-              <li>אם המיון הסתיים בהצלחה — החזר את הסידור כמסלול המילטון.</li>
-            </ol>
-            <p><strong>סיבוכיות:</strong> \(\Theta (n+m)\) — כמו מיון רגיל.</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 3 · מסלול המילטון ↔ מיון טופולוגי יחיד</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">DAG · uniqueness · Hamilton path</span>
+<p><strong>הגדרה:</strong> מסלול המילטון בגרף הוא מסלול המבקר בכל קודקוד פעם אחת בדיוק.</p>
+<p><strong>(א)</strong> הוכח: אם בגרף מכוון אציקלי קיים מסלול המילטון, אז למיון הטופולוגי יש סידור אחד ויחיד.</p>
+<p><strong>(ב)</strong> אם ידוע שלגרף יש מיון טופולוגי יחיד — האם בהכרח קיים מסלול המילטון?</p>
+<p><strong>(ג)</strong> תאר אלגוריתם יעיל למציאת מסלול המילטון ב-DAG (או החזרת "אין").</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף א — מסלול המילטון גורר מיון יחיד</div>
+<p>נניח קיים מסלול המילטון \((v_{1}, v_{2}, ..., v_{n})\). אז יש קשת \((v_{i}, v_{i+1})\) לכל \(1 \le i \le n-1\). נראה שכל סידור אחר אינו תקף.</p>
+<p>תהי \(L\) תמורה השונה מהמסלול. בהכרח קיים זוג \(v_{i}, v_{j}\) כך ש-\(i &lt; j\) אבל ב-\(L\) \(v_{j}\) מופיע <em>לפני</em> \(v_{i}\).</p>
+<p>בגרף קיים המסלול \((v_{i} \to v_{i+1} \to ... \to v_{j})\). מהמשפט שהוכחנו בפרק 4 — בכל מיון טופולוגי \(v_{i}\) חייב להופיע לפני \(v_{j}\). סתירה. ✓</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב — מיון יחיד גורר מסלול המילטון</div>
+<p><strong>גם כן נכון.</strong> נראה זאת. נניח המיון היחיד הוא \((v_{1}, ..., v_{n})\).</p>
+<p>נסתכל על אלגוריתם המיון הטופולוגי שלמדנו (איתור מקור והסרה). מהיחידות נובע שבכל רגע יש <em>בדיוק מקור אחד</em> בתור. אילו היו שניים, היה אפשר להחליף את סדרם ולקבל מיון שונה.</p>
+<p>בזמן ש-\(v_{i-1}\) בתור (כמקור יחיד), \(v_{i}\) עוד לא הופך למקור. הוא הופך למקור רק אחרי הסרת \(v_{i-1}\) מהגרף. זאת אומרת שהדרגת הכניסה של \(v_{i}\) ירדה ב-1 ברגע הסרת \(v_{i-1}\). כלומר, יש קשת \((v_{i-1}, v_{i})\) בגרף!</p>
+<p>זה נכון לכל \(i\), אז המסלול \((v_{1}, v_{2}, ..., v_{n})\) קיים — והוא מסלול המילטון. ✓</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג — האלגוריתם</div>
+<p>מהסעיפים הקודמים: מסלול המילטון קיים ⇔ המיון יחיד ⇔ בכל רגע יש מקור יחיד באלגוריתם המיון.</p>
+<p><strong>אלגוריתם:</strong></p>
+<ol>
+<li>הרץ אלגוריתם מיון טופולוגי (לא DFS — האלגוריתם של פרק 4 עם הסרת מקור).</li>
+<li>בכל שלב, בדוק שיש <em>בדיוק מקור אחד</em> בתור. אם יש 2 או יותר — החזר "אין מסלול המילטון".</li>
+<li>אם המיון הסתיים בהצלחה — החזר את הסידור כמסלול המילטון.</li>
+</ol>
+<p><strong>סיבוכיות:</strong> \(\Theta (n+m)\) — כמו מיון רגיל.</p>
+</div>
+<div class="final-answer">
             ב-DAG, מסלול המילטון ↔ מיון יחיד ↔ "מקור יחיד תמיד" בעת הריצה. שלוש טענות שקולות. אלגוריתם המיון הופך לבדיקה ישירה.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 4 · practice1 שאלה 4 — תכונת מסלולים ו-SCC</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">SCC · path structure</span>
-          <p>יהי \(G = (V, E)\) גרף מכוון.</p>
-          <p><strong>(א)</strong> הוכח: לכל מסלול בגרף, ולכל שלושה קודקודים \(u, v, w\) שמופיעים על המסלול בסדר \(u \to ... \to v \to ... \to w\):</p>
-          <p style="margin-right:20px;">אם \(u, v\) ברק"חים שונים, אז \(w\) ברק"ח שונה מ-\(u\).</p>
-          <p><strong>(ב)</strong> הסק: בכל גרף מכוון, ולכל רק"ח \(C\), ולכל זוג קודקודים \(u, v \in C\), קיים מסלול מ-\(u\) ל-\(v\) שעובר <em>רק דרך קודקודי \(C\)</em>.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף א · הוכחה בשלילה</div>
-            <p>נניח בשלילה: \(u \to ... \to v \to ... \to w\), \(u, v\) ברק"חים שונים, אבל \(u, w\) באותו רק"ח. אז קיים מסלול \(w \to ... \to u\) (כי \(u, w\) קשירים-חזק).</p>
-
-            <p><strong>בנייה של סתירה:</strong> נראה שגם \(u \to ... \to v\) וגם \(v \to ... \to u\), מה שיסתור את ההנחה ש-\(u, v\) ברק"חים שונים.</p>
-            <ul>
-              <li>\(u \to ... \to v\) — קיים, חלק מהמסלול המקורי. ✓</li>
-              <li>\(v \to ... \to u\) — נראה: יש \(v \to ... \to w\) (חלק מהמסלול), ויש \(w \to ... \to u\) (כי \(u,w\) ברק"ח אחד). שרשור: \(v \to ... \to w \to ... \to u\). ✓</li>
-            </ul>
-            <p>אז \(u, v\) קשירים-חזק — סתירה. ∎</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב · רק"ח "סגור על עצמו"</div>
-            <p>יהיו \(u, v \in C\). כיוון ש-\(u, v\) קשירים-חזק, יש מסלול \(P\) מ-\(u\) ל-\(v\). נניח בשלילה ש-\(P\) עובר דרך קודקוד \(w \notin C\).</p>
-
-            <p>אז \(u \to ... \to w \to ... \to v\). מסעיף א: \(u, w\) ברק"חים שונים, ולכן \(v\) ברק"ח שונה מ-\(u\). אבל הנחנו \(u, v \in C\) — סתירה. ∎</p>
-
-            <p><strong>הסקה כללית:</strong> רק"ח הוא תת-גרף "סגור" — כל המסלולים בין קודקודים שלו עוברים בתוכו בלבד. זה מצדיק להגדיר את רק"חים כתת-גרפים <em>שלמים</em> ולא רק כקבוצות קודקודים.</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 4 · תכונת מסלולים ו-SCC</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">SCC · path structure</span>
+<p>יהי \(G = (V, E)\) גרף מכוון.</p>
+<p><strong>(א)</strong> הוכח: לכל מסלול בגרף, ולכל שלושה קודקודים \(u, v, w\) שמופיעים על המסלול בסדר \(u \to ... \to v \to ... \to w\):</p>
+<p style="margin-right:20px;">אם \(u, v\) ברק"חים שונים, אז \(w\) ברק"ח שונה מ-\(u\).</p>
+<p><strong>(ב)</strong> הסק: בכל גרף מכוון, ולכל רק"ח \(C\), ולכל זוג קודקודים \(u, v \in C\), קיים מסלול מ-\(u\) ל-\(v\) שעובר <em>רק דרך קודקודי \(C\)</em>.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף א · הוכחה בשלילה</div>
+<p>נניח בשלילה: \(u \to ... \to v \to ... \to w\), \(u, v\) ברק"חים שונים, אבל \(u, w\) באותו רק"ח. אז קיים מסלול \(w \to ... \to u\) (כי \(u, w\) קשירים-חזק).</p>
+<p><strong>בנייה של סתירה:</strong> נראה שגם \(u \to ... \to v\) וגם \(v \to ... \to u\), מה שיסתור את ההנחה ש-\(u, v\) ברק"חים שונים.</p>
+<ul>
+<li>\(u \to ... \to v\) — קיים, חלק מהמסלול המקורי. ✓</li>
+<li>\(v \to ... \to u\) — נראה: יש \(v \to ... \to w\) (חלק מהמסלול), ויש \(w \to ... \to u\) (כי \(u,w\) ברק"ח אחד). שרשור: \(v \to ... \to w \to ... \to u\). ✓</li>
+</ul>
+<p>אז \(u, v\) קשירים-חזק — סתירה. ∎</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב · רק"ח "סגור על עצמו"</div>
+<p>יהיו \(u, v \in C\). כיוון ש-\(u, v\) קשירים-חזק, יש מסלול \(P\) מ-\(u\) ל-\(v\). נניח בשלילה ש-\(P\) עובר דרך קודקוד \(w \notin C\).</p>
+<p>אז \(u \to ... \to w \to ... \to v\). מסעיף א: \(u, w\) ברק"חים שונים, ולכן \(v\) ברק"ח שונה מ-\(u\). אבל הנחנו \(u, v \in C\) — סתירה. ∎</p>
+<p><strong>הסקה כללית:</strong> רק"ח הוא תת-גרף "סגור" — כל המסלולים בין קודקודים שלו עוברים בתוכו בלבד. זה מצדיק להגדיר את רק"חים כתת-גרפים <em>שלמים</em> ולא רק כקבוצות קודקודים.</p>
+</div>
+<div class="final-answer">
             תכונה חזקה: רק"ח הוא תת-גרף סגור. זאת התובנה שמאחורי גרף-העל — אפשר "להחליק" כל רק"ח לקודקוד בודד בלי לאבד מידע על מסלולים בגרף המקורי.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 5 · practice3 שאלה 3 — בניית גרף-העל בזמן ליניארי</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">SCC graph · linear-time construction</span>
-          <p>כתוב אלגוריתם המקבל גרף מכוון \(G = (V, E)\) ומחזיר את גרף-העל <span class="term">G^SCC</span>.</p>
-          <p><strong>דרישות:</strong></p>
-          <ol>
-            <li>זמן ריצה \(\Theta (n+m)\).</li>
-            <li>בגרף הפלט אין לולאות עצמיות וקשתות כפולות בין אותו זוג רק"חים.</li>
-          </ol>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">גישה — מיון ע״י Bucket Sort</div>
-            <ol>
-              <li>הרץ Kosaraju ל-SCC. מקבל <span class="term">Root[v]</span> = נציג הרק"ח של \(v\).</li>
-              <li>צור "מערך קשתות" ריק. לכל קשת \((u, v) \in E\): אם <span class="term">Root[u] ≠ Root[v]</span>, הוסף למערך את הזוג <span class="term">(Root[u], Root[v])</span>.</li>
-              <li><strong>מיון לקסיקוגרפי</strong> של מערך הקשתות ע״י Bucket-Sort כפול: ראשית לפי <span class="term">Root[u]</span>, ואחר לפי <span class="term">Root[v]</span>. כל מיון \(O(n+m)\) (שמות הנציגים בין 1 ל-\(n\)).</li>
-              <li>צור גרף חדש \(G̃\) עם קודקודים = נציגי הרק"חים. עבור על המערך הממוין והוסף קשת רק אם היא שונה מקודמתה (כך נמנעות כפילויות).</li>
-            </ol>
-            <p><strong>סיבוכיות:</strong> Kosaraju ב-\(\Theta (n+m)\), יצירת מערך ב-\(\Theta (m)\), מיון ב-\(\Theta (n+m)\) (לא \(\Theta (m \log m)\) בזכות Bucket-Sort!), מילוי \(G̃\) ב-\(\Theta (m)\). סה״כ \(\Theta (n+m)\). ✓</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 5 · בניית גרף-העל בזמן ליניארי</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">SCC graph · linear-time construction</span>
+<p>כתוב אלגוריתם המקבל גרף מכוון \(G = (V, E)\) ומחזיר את גרף-העל <span class="term">G^SCC</span>.</p>
+<p><strong>דרישות:</strong></p>
+<ol>
+<li>זמן ריצה \(\Theta (n+m)\).</li>
+<li>בגרף הפלט אין לולאות עצמיות וקשתות כפולות בין אותו זוג רק"חים.</li>
+</ol>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">גישה — מיון ע״י Bucket Sort</div>
+<ol>
+<li>הרץ Kosaraju ל-SCC. מקבל <span class="term">Root[v]</span> = נציג הרק"ח של \(v\).</li>
+<li>צור "מערך קשתות" ריק. לכל קשת \((u, v) \in E\): אם <span class="term">Root[u] ≠ Root[v]</span>, הוסף למערך את הזוג <span class="term">(Root[u], Root[v])</span>.</li>
+<li><strong>מיון לקסיקוגרפי</strong> של מערך הקשתות ע״י Bucket-Sort כפול: ראשית לפי <span class="term">Root[u]</span>, ואחר לפי <span class="term">Root[v]</span>. כל מיון \(O(n+m)\) (שמות הנציגים בין 1 ל-\(n\)).</li>
+<li>צור גרף חדש \(G̃\) עם קודקודים = נציגי הרק"חים. עבור על המערך הממוין והוסף קשת רק אם היא שונה מקודמתה (כך נמנעות כפילויות).</li>
+</ol>
+<p><strong>סיבוכיות:</strong> Kosaraju ב-\(\Theta (n+m)\), יצירת מערך ב-\(\Theta (m)\), מיון ב-\(\Theta (n+m)\) (לא \(\Theta (m \log m)\) בזכות Bucket-Sort!), מילוי \(G̃\) ב-\(\Theta (m)\). סה״כ \(\Theta (n+m)\). ✓</p>
+</div>
+<div class="final-answer">
             הטריק לעמידה בדרישת הליניאריות הוא <strong>Bucket Sort</strong> במקום מיון השוואתי. כיוון ששמות הנציגים בטווח \([1, n]\), אפשר למיין ב-\(O(n+m)\) במקום \(O(m \log m)\).
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 6 · practice3 שאלה 5 — קישוריות חצי-חזקה</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">SCC + Hamilton path · combined</span>
-          <p>גרף מכוון \(G\) נקרא <strong>חצי-קשיר היטב</strong> אם לכל זוג קודקודים \(u, v\) קיים מסלול מ-\(u\) ל-\(v\) או מ-\(v\) ל-\(u\) (או שניהם).</p>
-          <p>כתוב אלגוריתם יעיל הבודק אם גרף הוא חצי-קשיר היטב. הוכח נכונות.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">האלגוריתם</div>
-            <ol>
-              <li>בנה את גרף-העל <span class="term">G^SCC</span> (תרגיל 5, \(\Theta (n+m)\)).</li>
-              <li>בדוק אם ל-<span class="term">G^SCC</span> יש <em>מיון טופולוגי יחיד</em> (תרגיל 3 שראינו: שקול למסלול המילטון, \(\Theta (n+m)\)).</li>
-              <li>אם כן — \(G\) חצי-קשיר היטב. אחרת — לא.</li>
-            </ol>
-            <p><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</p>
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 6 · קישוריות חצי-חזקה</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">SCC + Hamilton path · combined</span>
+<p>גרף מכוון \(G\) נקרא <strong>חצי-קשיר היטב</strong> אם לכל זוג קודקודים \(u, v\) קיים מסלול מ-\(u\) ל-\(v\) או מ-\(v\) ל-\(u\) (או שניהם).</p>
+<p>כתוב אלגוריתם יעיל הבודק אם גרף הוא חצי-קשיר היטב. הוכח נכונות.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">האלגוריתם</div>
+<ol>
+<li>בנה את גרף-העל <span class="term">G^SCC</span> (תרגיל 5, \(\Theta (n+m)\)).</li>
+<li>בדוק אם ל-<span class="term">G^SCC</span> יש <em>מיון טופולוגי יחיד</em> (תרגיל 3 שראינו: שקול למסלול המילטון, \(\Theta (n+m)\)).</li>
+<li>אם כן — \(G\) חצי-קשיר היטב. אחרת — לא.</li>
+</ol>
+<p><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</p>
+</div>
+<div class="step">
+<div class="step-label">הוכחת נכונות — כיוון 1: מיון יחיד גורר חצי-קשירות</div>
+<p>נניח של-<span class="term">G^SCC</span> יש מיון טופולוגי יחיד, כלומר יש מסלול המילטון \(C_{1} \to C_{2} \to ... \to C_{k}\).</p>
+<p>יהיו \(u, v\) קודקודים ב-\(G\). שני מקרים:</p>
+<ul>
+<li><strong>I:</strong> \(u, v\) באותו רק"ח. אז יש מסלול מ-\(u\) ל-\(v\) ולהיפך. ✓</li>
+<li><strong>II:</strong> \(u \in C_{i}, v \in C_{j}\), בה״כ \(i &lt; j\). אז יש מסלול במסלול המילטון \(C_{i} \to C_{i+1} \to ... \to C_{j}\). בתוך כל רק"ח אפשר לעבור בין כל זוג, וביניהם דרך הקשתות שמחברות. אז יש מסלול \(u \to ... \to v\). ✓</li>
+</ul>
+</div>
+<div class="step">
+<div class="step-label">הוכחת נכונות — כיוון 2: חצי-קשירות גוררת מיון יחיד</div>
+<p>נניח של-<span class="term">G^SCC</span> אין מיון יחיד, אז יש שני מיונים שונים. קיים זוג \(C_{i}, C_{j}\) כך ש-\(C_{i}\) לפני \(C_{j}\) במיון אחד, ו-\(C_{j}\) לפני \(C_{i}\) במיון השני.</p>
+<p>במיון טופולוגי, אם יש קשת \(C_{i} \to C_{j}\) אז \(C_{i}\) חייב להופיע לפני \(C_{j}\). אז משני המיונים נובע: <em>אין</em> קשת \(C_{i} \to C_{j}\) ו<em>אין</em> קשת \(C_{j} \to C_{i}\) ב-<span class="term">G^SCC</span>.</p>
+<p>מכאן: אין מסלול ב-\(G\) מאף קודקוד ב-\(C_{i}\) לאף קודקוד ב-\(C_{j}\), וגם לא בכיוון ההפוך. אז \(G\) <em>לא</em> חצי-קשיר היטב. ✓</p>
+</div>
+<div class="final-answer">
+<strong>תוצאה אלגנטית:</strong> חצי-קישוריות בגרף מכוון ⇔ מיון יחיד בגרף-העל ⇔ מסלול המילטון בגרף-העל. שלוש טענות שקולות. הכל מתבצע ב-\(\Theta (n+m)\).
           </div>
+</div></details>
 
-          <div class="step">
-            <div class="step-label">הוכחת נכונות — כיוון 1: מיון יחיד גורר חצי-קשירות</div>
-            <p>נניח של-<span class="term">G^SCC</span> יש מיון טופולוגי יחיד, כלומר יש מסלול המילטון \(C_{1} \to C_{2} \to ... \to C_{k}\).</p>
-            <p>יהיו \(u, v\) קודקודים ב-\(G\). שני מקרים:</p>
-            <ul>
-              <li><strong>I:</strong> \(u, v\) באותו רק"ח. אז יש מסלול מ-\(u\) ל-\(v\) ולהיפך. ✓</li>
-              <li><strong>II:</strong> \(u \in C_{i}, v \in C_{j}\), בה״כ \(i &lt; j\). אז יש מסלול במסלול המילטון \(C_{i} \to C_{i+1} \to ... \to C_{j}\). בתוך כל רק"ח אפשר לעבור בין כל זוג, וביניהם דרך הקשתות שמחברות. אז יש מסלול \(u \to ... \to v\). ✓</li>
-            </ul>
-          </div>
-
-          <div class="step">
-            <div class="step-label">הוכחת נכונות — כיוון 2: חצי-קשירות גוררת מיון יחיד</div>
-            <p>נניח של-<span class="term">G^SCC</span> אין מיון יחיד, אז יש שני מיונים שונים. קיים זוג \(C_{i}, C_{j}\) כך ש-\(C_{i}\) לפני \(C_{j}\) במיון אחד, ו-\(C_{j}\) לפני \(C_{i}\) במיון השני.</p>
-            <p>במיון טופולוגי, אם יש קשת \(C_{i} \to C_{j}\) אז \(C_{i}\) חייב להופיע לפני \(C_{j}\). אז משני המיונים נובע: <em>אין</em> קשת \(C_{i} \to C_{j}\) ו<em>אין</em> קשת \(C_{j} \to C_{i}\) ב-<span class="term">G^SCC</span>.</p>
-            <p>מכאן: אין מסלול ב-\(G\) מאף קודקוד ב-\(C_{i}\) לאף קודקוד ב-\(C_{j}\), וגם לא בכיוון ההפוך. אז \(G\) <em>לא</em> חצי-קשיר היטב. ✓</p>
-          </div>
-
-          <div class="final-answer">
-            <strong>תוצאה אלגנטית:</strong> חצי-קישוריות בגרף מכוון ⇔ מיון יחיד בגרף-העל ⇔ מסלול המילטון בגרף-העל. שלוש טענות שקולות. הכל מתבצע ב-\(\Theta (n+m)\).
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <h2>מה לזכור למבחן</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>שלושה אלגוריתמים</div>
-    <div class="box-body">
-      <ol>
-        <li><strong>זיהוי מעגל</strong> — DFS + חיפוש קשת Back. \(\Theta (n+m)\).</li>
-        <li><strong>SCC ב-Kosaraju</strong> — שני DFS + סדר סיום. \(\Theta (n+m)\).</li>
-        <li><strong>גשרים בגרף לא-מכוון</strong> — DFS עם <span class="term">low[v]</span>. \(\Theta (n+m)\).</li>
-      </ol>
-      <p><strong>כל יישומי DFS:</strong> סיבוכיות \(\Theta (n+m)\). כל פעם שאתה רואה בעיה על גרף עם תיוג זמני (לפני/אחרי, סדר) — חשוד ב-DFS.</p>
-    </div>
-  </div>
+</div>
+</div>
+</div>
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>שלושה אלגוריתמים</span></div>
+<div class="kbox-b">
+<ol>
+<li><strong>זיהוי מעגל</strong> — DFS + חיפוש קשת Back. \(\Theta (n+m)\).</li>
+<li><strong>SCC ב-Kosaraju</strong> — שני DFS + סדר סיום. \(\Theta (n+m)\).</li>
+<li><strong>גשרים בגרף לא-מכוון</strong> — DFS עם <span class="term">low[v]</span>. \(\Theta (n+m)\).</li>
+</ol>
+<p><strong>כל יישומי DFS:</strong> סיבוכיות \(\Theta (n+m)\). כל פעם שאתה רואה בעיה על גרף עם תיוג זמני (לפני/אחרי, סדר) — חשוד ב-DFS.</p>
+</div>
+</div>
 </main>
 </div>
 </body>

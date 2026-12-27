@@ -179,260 +179,207 @@
 
 <main>
 <span class="page-eyebrow">פרק 12 · אופטימיזציה ברשתות</span>
-  <h1 class="page-title">זרימה ברשתות</h1>
-  <p class="page-subtitle">בעיית הזרימה המקסימלית, אלגוריתם Ford-Fulkerson, וגרף השיירית.</p>
+<h1 class="page-title">זרימה ברשתות: <bdi dir="ltr">Ford-Fulkerson</bdi> וחתך מינימלי</h1>
+<p class="hook">כמה אפשר להעביר ברשת של צינורות, ומה עוצר אותנו מלהעביר יותר.</p><p class="klead">ב<strong>רשת זרימה</strong> לכל קשת יש <strong>קיבולת</strong>. <strong>הגרף השיורי</strong> מראה כמה עוד אפשר להזרים בכל קשת, וגם כמה אפשר לבטל. <strong><bdi dir="ltr">Ford-Fulkerson</bdi></strong> מוסיף זרימה כל עוד יש מסלול בגרף הזה. בסוף הזרימה המקסימלית שווה ל<strong>חתך המינימלי</strong>.</p>
+<div style="text-align:center; margin: 18px 0 8px;">
+<svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-hero12" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"></path>
+</marker>
+</defs>
+<!-- Flow network: s, two paths, t -->
+<circle cx="50" cy="70" fill="#fef9e7" r="22" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="50" y="76">s</text>
+<circle cx="180" cy="30" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="180" y="36">a</text>
+<circle cx="180" cy="110" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="180" y="116">b</text>
+<circle cx="310" cy="30" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="310" y="36">c</text>
+<circle cx="310" cy="110" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="310" y="116">d</text>
+<circle cx="430" cy="70" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2.5"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="430" y="76">t</text>
+<!-- Flow edges with values -->
+<line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="3" x1="70" x2="162" y1="58" y2="38"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="110" y="42">10/10</text>
+<line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="2.5" x1="70" x2="162" y1="82" y2="102"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="110" y="107">7/8</text>
+<line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="3" x1="198" x2="292" y1="30" y2="30"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="245" y="22">10/12</text>
+<line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="2.5" x1="198" x2="292" y1="110" y2="110"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="245" y="126">7/7</text>
+<line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="3" x1="328" x2="412" y1="38" y2="58"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="370" y="42">10/15</text>
+<line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="2.5" x1="328" x2="412" y1="102" y2="82"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="370" y="107">7/9</text>
+<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="240" y="75">|f| = 17</text>
+</svg>
+</div>
 
-  <div style="text-align:center; margin: 18px 0 8px;">
-    <svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;max-width:480px;">
-      <defs>
-        <marker id="arrow-hero12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
-        </marker>
-      </defs>
-      <!-- Flow network: s, two paths, t -->
-      <circle cx="50" cy="70" r="22" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-      <text x="50" y="76" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700" fill="#b45309">s</text>
-
-      <circle cx="180" cy="30" r="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="180" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">a</text>
-      <circle cx="180" cy="110" r="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="180" y="116" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">b</text>
-
-      <circle cx="310" cy="30" r="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="310" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">c</text>
-      <circle cx="310" cy="110" r="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="310" y="116" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">d</text>
-
-      <circle cx="430" cy="70" r="22" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
-      <text x="430" y="76" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700" fill="#047857">t</text>
-
-      <!-- Flow edges with values -->
-      <line x1="70" y1="58" x2="162" y2="38" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrow-hero12)"/>
-      <text x="110" y="42" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d4ed8">10/10</text>
-
-      <line x1="70" y1="82" x2="162" y2="102" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-hero12)"/>
-      <text x="110" y="107" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d4ed8">7/8</text>
-
-      <line x1="198" y1="30" x2="292" y2="30" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrow-hero12)"/>
-      <text x="245" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d4ed8">10/12</text>
-
-      <line x1="198" y1="110" x2="292" y2="110" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-hero12)"/>
-      <text x="245" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d4ed8">7/7</text>
-
-      <line x1="328" y1="38" x2="412" y2="58" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrow-hero12)"/>
-      <text x="370" y="42" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d4ed8">10/15</text>
-
-      <line x1="328" y1="102" x2="412" y2="82" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-hero12)"/>
-      <text x="370" y="107" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d4ed8">7/9</text>
-
-      <text x="240" y="75" text-anchor="middle" font-family="Assistant" font-size="11" fill="#047857" font-weight="700">|f| = 17</text>
-    </svg>
-  </div>
-
-  <p class="lead">
-    זה הפרק האחרון של הקורס. הבעיה: בהינתן רשת של צינורות עם קיבולות, כמה מים אפשר להעביר ממקור \(s\) לבור \(t\)?
-    <strong>המבט החדש:</strong> המסלולים ברשת מתנגשים על קשתות, ועלינו לאזן ביניהם. המפתח לכל מה שעובד פה הוא <strong>הגרף השיורי</strong> — צילום של "מה עוד אפשר להזרים".
-    <strong>התוצאה המרכזית:</strong> זרימה מקסימלית = חתך מינימלי (משפט max-flow min-cut). שתי בעיות שונות לחלוטין, אותה תשובה.
-  </p>
-
-  <div class="keypoint">
-    <strong>על המבחן:</strong> שאלה 1 — חישוב זרימה מקסימלית על רשת קטנה ידנית (4-6 קודקודים). שאלה 2 — שימוש במשפט max-flow min-cut להפרכת טענה או הוכחה. בעיות "התאמה מקסימלית בגרף דו-צדדי" כיישום של זרימה.
-  </div>
-
-  <h2>הגדרת הבעיה</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>רשת זרימה</div>
-    <div class="box-body">
-      <p><strong>רשת זרימה</strong>: גרף מכוון \(G = (V, E)\) עם:</p>
-      <ul>
-        <li><strong>פונקציית קיבול</strong> \(c: E \to \mathbb{R}^{+}\) (קיבול כל קשת חיובי).</li>
-        <li>שני קודקודים מיוחדים: <strong>מקור</strong> \(s\) ו<strong>בור</strong> \(t\).</li>
-      </ul>
-
-      <p><strong>פונקציית זרימה</strong> \(f: E \to \mathbb{R}^{+}\) חוקית אם מקיימת:</p>
-      <ol>
-        <li><strong>חוק הקיבול:</strong> \(0 \le f(e) \le c(e)\) לכל קשת.</li>
-        <li><strong>שימור זרימה:</strong> לכל \(v \neq s, t\): כמות הזרימה הנכנסת = כמות היוצאת.</li>
-      </ol>
-
-      <p><strong>ערך הזרימה</strong> \(|f| =\) זרימה יוצאת מ-\(s\) פחות זרימה נכנסת ל-\(s\).</p>
-      <p><strong>בעיית הזרימה המקסימלית:</strong> מצא פונקציית זרימה \(f\) שמקסמת את \(|f|\).</p>
-    </div>
-  </div>
-
-  <div class="box warn">
-    <div class="box-head"><span class="icon">⚠</span>הנחה טכנית — אין קשתות אנטי-מקבילות</div>
-    <div class="box-body">
-      <p>בהגדרה הסטנדרטית של רשת זרימה דורשים שלא יהיו <strong>קשתות אנטי-מקבילות</strong> — כלומר אסור שגם \((u,v)\) וגם \((v,u)\) יהיו ב-\(E\) בו-זמנית. הסיבה: זה מסבך את הגדרת הגרף השיורי (כי קשת אחורית של \((u,v)\) תהיה במקום שיש בו כבר קשת קדמית).</p>
-      <p><strong>פתרון:</strong> אם הגרף מכיל זוג אנטי-מקבילי, מוסיפים קודקוד-ביניים \(u'\) ומחליפים \((v,u)\) ב-\((v,u')\) ו-\((u',u)\) עם אותו קיבול. עכשיו הגרף לא מכיל אנטי-מקבילים, אבל ה-max-flow נשמר.</p>
-    </div>
-  </div>
-
-  <h2>הגרף השיורי</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>דוגמה: רשת זרימה עם זרימה חוקית</div>
-    <div class="box-body">
-      <p>נתבונן ברשת קטנה עם 4 קודקודים \(s, a, b, t\) ונראה זרימה חוקית של 12 יחידות:</p>
-
-      <div style="text-align:center; margin: 12px 0;">
-        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-          <defs>
-            <marker id="arrow-f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-            </marker>
-          </defs>
-
-          <!-- s -->
-          <circle cx="60" cy="110" r="28" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-          <text x="60" y="117" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#b45309">s</text>
-
-          <!-- a (top) -->
-          <circle cx="240" cy="50" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="240" y="57" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">a</text>
-
-          <!-- b (bottom) -->
-          <circle cx="240" cy="170" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="240" y="177" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">b</text>
-
-          <!-- t -->
-          <circle cx="420" cy="110" r="28" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
-          <text x="420" y="117" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#047857">t</text>
-
-          <!-- Edges with f/c labels -->
-          <!-- s→a -->
-          <line x1="84" y1="96" x2="218" y2="62" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-f1)"/>
-          <text x="145" y="68" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#1d4ed8">8/10</text>
-
-          <!-- s→b -->
-          <line x1="84" y1="125" x2="218" y2="158" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-f1)"/>
-          <text x="145" y="170" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#1d4ed8">4/5</text>
-
-          <!-- a→b -->
-          <line x1="240" y1="76" x2="240" y2="144" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow-f1)"/>
-          <text x="252" y="115" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#475569">0/15</text>
-
-          <!-- a→t -->
-          <line x1="262" y1="62" x2="396" y2="96" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-f1)"/>
-          <text x="328" y="68" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#1d4ed8">8/10</text>
-
-          <!-- b→t -->
-          <line x1="262" y1="158" x2="396" y2="125" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-f1)"/>
-          <text x="328" y="170" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#1d4ed8">4/10</text>
-        </svg>
-      </div>
-
-      <p><strong>הפורמט בכל קשת:</strong> \(f(e) / c(e)\) — זרימה נוכחית / קיבול.</p>
-      <ul>
-        <li><strong>שימור זרימה</strong> ב-\(a\): נכנס 8, יוצא 8+0=8. ✓</li>
-        <li><strong>שימור זרימה</strong> ב-\(b\): נכנס 4+0=4, יוצא 4. ✓</li>
-        <li><strong>ערך הזרימה</strong>: יוצא מ-\(s\): \(8+4 = 12\). נכנס ל-\(t\): \(8+4 = 12\). ✓</li>
-      </ul>
-      <p><strong>זאת לא הזרימה המקסימלית!</strong> נראה בהמשך איך לשפר באמצעות הגרף השיורי.</p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הגדרה</div>
-    <div class="box-body">
-      <p>בהינתן רשת \(G\) וזרימה \(f\), ה<strong>גרף השיורי</strong> <span class="term">G_f</span> מתאר "כמה עוד אפשר להזרים":</p>
-      <ul>
-        <li>אם \(f(u,v) &lt; c(u,v)\): יש קשת קדמית \((u,v)\) ב-<span class="term">G_f</span> עם קיבול <em>שיורי</em> \(c(u,v) - f(u,v)\).</li>
-        <li>אם \(f(u,v) &gt; 0\): יש קשת אחורית \((v,u)\) ב-<span class="term">G_f</span> עם קיבול \(f(u,v)\) — "אפשר לבטל זרימה קיימת".</li>
-      </ul>
-      <p><strong>נקודה מהותית:</strong> הקשתות האחוריות לא מופיעות ב-\(G\) המקורי! הן מציינות אפשרות לחזור בנו ממה שכבר הזרמנו. זה הטריק שעושה את כל ההבדל.</p>
-    </div>
-  </div>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>דוגמה: הגרף השיורי של הזרימה הקודמת</div>
-    <div class="box-body">
-      <p>נסתכל על אותה רשת מהדוגמה הקודמת. בגרף השיורי <span class="term">G_f</span> נוצרות קשתות חדשות:</p>
-
-      <div style="text-align:center; margin: 12px 0;">
-        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-          <defs>
-            <marker id="arrow-resid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-            </marker>
-            <marker id="arrow-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
-            </marker>
-            <marker id="arrow-aug" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#047857"/>
-            </marker>
-          </defs>
-
-          <circle cx="60" cy="110" r="28" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-          <text x="60" y="117" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#b45309">s</text>
-          <circle cx="240" cy="50" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="240" y="57" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">a</text>
-          <circle cx="240" cy="170" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="240" y="177" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">b</text>
-          <circle cx="420" cy="110" r="28" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
-          <text x="420" y="117" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#047857">t</text>
-
-          <!-- Forward residual: s→a (cap 10-8=2) -->
-          <line x1="78" y1="92" x2="216" y2="60" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow-resid)"/>
-          <text x="138" y="64" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#475569">2</text>
-
-          <!-- Backward residual: a→s (cap 8) RED -->
-          <line x1="222" y1="74" x2="84" y2="106" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-back)"/>
-          <text x="158" y="100" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#dc2626">8</text>
-
-          <!-- Forward s→b (cap 5-4=1) -->
-          <line x1="78" y1="128" x2="216" y2="160" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow-resid)"/>
-          <text x="138" y="160" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#475569">1</text>
-
-          <!-- Backward b→s (cap 4) RED -->
-          <line x1="222" y1="146" x2="84" y2="114" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-back)"/>
-          <text x="158" y="135" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#dc2626">4</text>
-
-          <!-- a→b forward (cap 15-0=15) -->
-          <line x1="240" y1="76" x2="240" y2="144" stroke="#047857" stroke-width="3" marker-end="url(#arrow-aug)"/>
-          <text x="252" y="115" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#047857">15</text>
-
-          <!-- a→t forward (cap 2) and backward t→a (cap 8) -->
-          <line x1="256" y1="58" x2="394" y2="98" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow-resid)"/>
-          <text x="328" y="62" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#475569">2</text>
-          <line x1="398" y1="118" x2="262" y2="74" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-back)"/>
-          <text x="332" y="100" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#dc2626">8</text>
-
-          <!-- b→t forward (cap 6) and backward t→b (cap 4) -->
-          <line x1="256" y1="162" x2="394" y2="122" stroke="#047857" stroke-width="3" marker-end="url(#arrow-aug)"/>
-          <text x="328" y="172" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#047857">6</text>
-          <line x1="398" y1="102" x2="262" y2="146" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-back)"/>
-          <text x="332" y="140" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#dc2626">4</text>
-        </svg>
-      </div>
-
-      <p><strong>הסבר הקווים:</strong></p>
-      <ul>
-        <li><strong>אפור דק:</strong> קשתות קדמיות עם קיבול שיורי קטן (כמעט רוויות)</li>
-        <li><strong>ירוק עבה:</strong> קשתות קדמיות עם קיבול שיורי גדול — יש איפה לזרום</li>
-        <li><strong>אדום מקווקו:</strong> קשתות אחוריות חדשות שלא קיימות ב-\(G\) המקורי — מאפשרות "ביטול" זרימה קיימת</li>
-      </ul>
-
-      <p><strong>מסלול משפר!</strong> בגרף השיורי קיים מסלול \(s \to b \to a \to ... \to t\)? לא במקרה זה. אבל יש מסלול \(s \to a \to b \to t\) דרך הקשת הירוקה \((a,b)\)! קיבול שיורי מינימלי: \(\min (2, 15, 6) = 2\). נגדיל את הזרימה ב-2 יחידות, ונקבל \(|f| = 14\).</p>
-    </div>
-  </div>
-
-  <h2>אלגוריתם Ford-Fulkerson</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הרעיון</div>
-    <div class="box-body">
-      <p>נתחיל מזרימה אפסית. כל עוד יש <strong>מסלול משפר</strong> (augmenting path) מ-\(s\) ל-\(t\) בגרף השיורי, נגדיל את הזרימה לאורך המסלול.</p>
-      <p>הגדלה: לאורך המסלול המשפר, יש קיבול שיורי מינימלי \(b\). נוסיף \(b\) לכל קשת קדמית במסלול ונחסיר \(b\) מכל קשת אחורית.</p>
-      <p>כשאין יותר מסלול משפר ← סיימנו, הזרימה מקסימלית.</p>
-    </div>
-  </div>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">FordFulkerson.txt</span>
-  </div>
+<div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> לחשב ביד זרימה מקסימלית ברשת קטנה, להשתמש במשפט <bdi dir="ltr">max-flow min-cut</bdi> כדי להוכיח או להפריך טענה, ולפתור התאמה מקסימלית בגרף דו-צדדי בעזרת זרימה.</div>
+<h2>הגדרת הבעיה</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>רשת זרימה</span></div>
+<div class="kbox-b">
+<p><strong>רשת זרימה</strong>: גרף מכוון \(G = (V, E)\) עם:</p>
+<ul>
+<li><strong>פונקציית קיבול</strong> \(c: E \to \mathbb{R}^{+}\) (קיבול כל קשת חיובי).</li>
+<li>שני קודקודים מיוחדים: <strong>מקור</strong> \(s\) ו<strong>בור</strong> \(t\).</li>
+</ul>
+<p><strong>פונקציית זרימה</strong> \(f: E \to \mathbb{R}^{+}\) חוקית אם מקיימת:</p>
+<ol>
+<li><strong>חוק הקיבול:</strong> \(0 \le f(e) \le c(e)\) לכל קשת.</li>
+<li><strong>שימור זרימה:</strong> לכל \(v \neq s, t\): כמות הזרימה הנכנסת = כמות היוצאת.</li>
+</ol>
+<p><strong>ערך הזרימה</strong> \(|f| =\) זרימה יוצאת מ-\(s\) פחות זרימה נכנסת ל-\(s\).</p>
+<p><strong>בעיית הזרימה המקסימלית:</strong> מצא פונקציית זרימה \(f\) שמקסמת את \(|f|\).</p>
+</div>
+</div>
+<div class="kbox warn">
+<div class="kbox-h"><span>הנחה טכנית — אין קשתות אנטי-מקבילות</span></div>
+<div class="kbox-b">
+<p>בהגדרה הסטנדרטית של רשת זרימה דורשים שלא יהיו <strong>קשתות אנטי-מקבילות</strong> — כלומר אסור שגם \((u,v)\) וגם \((v,u)\) יהיו ב-\(E\) בו-זמנית. הסיבה: זה מסבך את הגדרת הגרף השיורי (כי קשת אחורית של \((u,v)\) תהיה במקום שיש בו כבר קשת קדמית).</p>
+<p><strong>פתרון:</strong> אם הגרף מכיל זוג אנטי-מקבילי, מוסיפים קודקוד-ביניים \(u'\) ומחליפים \((v,u)\) ב-\((v,u')\) ו-\((u',u)\) עם אותו קיבול. עכשיו הגרף לא מכיל אנטי-מקבילים, אבל ה-max-flow נשמר.</p>
+</div>
+</div>
+<h2>הגרף השיורי</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>דוגמה: רשת זרימה עם זרימה חוקית</span></div>
+<div class="kbox-b">
+<p>נתבונן ברשת קטנה עם 4 קודקודים \(s, a, b, t\) ונראה זרימה חוקית של 12 יחידות:</p>
+<div style="text-align:center; margin: 12px 0;">
+<svg style="max-width:100%;height:auto;" viewbox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-f1" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"></path>
+</marker>
+</defs>
+<!-- s -->
+<circle cx="60" cy="110" fill="#fef9e7" r="28" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="117">s</text>
+<!-- a (top) -->
+<circle cx="240" cy="50" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="57">a</text>
+<!-- b (bottom) -->
+<circle cx="240" cy="170" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="177">b</text>
+<!-- t -->
+<circle cx="420" cy="110" fill="#ecfdf5" r="28" stroke="#047857" stroke-width="2.5"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="420" y="117">t</text>
+<!-- Edges with f/c labels -->
+<!-- s→a -->
+<line marker-end="url(#arrow-f1)" stroke="#1d4ed8" stroke-width="2.5" x1="84" x2="218" y1="96" y2="62"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="145" y="68">8/10</text>
+<!-- s→b -->
+<line marker-end="url(#arrow-f1)" stroke="#1d4ed8" stroke-width="2.5" x1="84" x2="218" y1="125" y2="158"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="145" y="170">4/5</text>
+<!-- a→b -->
+<line marker-end="url(#arrow-f1)" stroke="#94a3b8" stroke-width="2" x1="240" x2="240" y1="76" y2="144"></line>
+<text fill="#475569" font-family="JetBrains Mono" font-size="12" font-weight="700" x="252" y="115">0/15</text>
+<!-- a→t -->
+<line marker-end="url(#arrow-f1)" stroke="#1d4ed8" stroke-width="2.5" x1="262" x2="396" y1="62" y2="96"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="328" y="68">8/10</text>
+<!-- b→t -->
+<line marker-end="url(#arrow-f1)" stroke="#1d4ed8" stroke-width="2.5" x1="262" x2="396" y1="158" y2="125"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="328" y="170">4/10</text>
+</svg>
+</div>
+<p><strong>הפורמט בכל קשת:</strong> \(f(e) / c(e)\) — זרימה נוכחית / קיבול.</p>
+<ul>
+<li><strong>שימור זרימה</strong> ב-\(a\): נכנס 8, יוצא 8+0=8. ✓</li>
+<li><strong>שימור זרימה</strong> ב-\(b\): נכנס 4+0=4, יוצא 4. ✓</li>
+<li><strong>ערך הזרימה</strong>: יוצא מ-\(s\): \(8+4 = 12\). נכנס ל-\(t\): \(8+4 = 12\). ✓</li>
+</ul>
+<p><strong>זאת לא הזרימה המקסימלית!</strong> נראה בהמשך איך לשפר באמצעות הגרף השיורי.</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>הגדרה</span></div>
+<div class="kbox-b">
+<p>בהינתן רשת \(G\) וזרימה \(f\), ה<strong>גרף השיורי</strong> <span class="term">G_f</span> מתאר "כמה עוד אפשר להזרים":</p>
+<ul>
+<li>אם \(f(u,v) &lt; c(u,v)\): יש קשת קדמית \((u,v)\) ב-<span class="term">G_f</span> עם קיבול <em>שיורי</em> \(c(u,v) - f(u,v)\).</li>
+<li>אם \(f(u,v) &gt; 0\): יש קשת אחורית \((v,u)\) ב-<span class="term">G_f</span> עם קיבול \(f(u,v)\) — "אפשר לבטל זרימה קיימת".</li>
+</ul>
+<p><strong>נקודה מהותית:</strong> הקשתות האחוריות לא מופיעות ב-\(G\) המקורי! הן מציינות אפשרות לחזור בנו ממה שכבר הזרמנו. זה הטריק שעושה את כל ההבדל.</p>
+</div>
+</div>
+<div class="kbox example">
+<div class="kbox-h"><span>דוגמה: הגרף השיורי של הזרימה הקודמת</span></div>
+<div class="kbox-b">
+<p>נסתכל על אותה רשת מהדוגמה הקודמת. בגרף השיורי <span class="term">G_f</span> נוצרות קשתות חדשות:</p>
+<div style="text-align:center; margin: 12px 0;">
+<svg style="max-width:100%;height:auto;" viewbox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-resid" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"></path>
+</marker>
+<marker id="arrow-back" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"></path>
+</marker>
+<marker id="arrow-aug" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#047857"></path>
+</marker>
+</defs>
+<circle cx="60" cy="110" fill="#fef9e7" r="28" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="117">s</text>
+<circle cx="240" cy="50" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="57">a</text>
+<circle cx="240" cy="170" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="177">b</text>
+<circle cx="420" cy="110" fill="#ecfdf5" r="28" stroke="#047857" stroke-width="2.5"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="420" y="117">t</text>
+<!-- Forward residual: s→a (cap 10-8=2) -->
+<line marker-end="url(#arrow-resid)" stroke="#94a3b8" stroke-width="2" x1="78" x2="216" y1="92" y2="60"></line>
+<text fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700" x="138" y="64">2</text>
+<!-- Backward residual: a→s (cap 8) RED -->
+<line marker-end="url(#arrow-back)" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="2" x1="222" x2="84" y1="74" y2="106"></line>
+<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="158" y="100">8</text>
+<!-- Forward s→b (cap 5-4=1) -->
+<line marker-end="url(#arrow-resid)" stroke="#94a3b8" stroke-width="2" x1="78" x2="216" y1="128" y2="160"></line>
+<text fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700" x="138" y="160">1</text>
+<!-- Backward b→s (cap 4) RED -->
+<line marker-end="url(#arrow-back)" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="2" x1="222" x2="84" y1="146" y2="114"></line>
+<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="158" y="135">4</text>
+<!-- a→b forward (cap 15-0=15) -->
+<line marker-end="url(#arrow-aug)" stroke="#047857" stroke-width="3" x1="240" x2="240" y1="76" y2="144"></line>
+<text fill="#047857" font-family="JetBrains Mono" font-size="11" font-weight="700" x="252" y="115">15</text>
+<!-- a→t forward (cap 2) and backward t→a (cap 8) -->
+<line marker-end="url(#arrow-resid)" stroke="#94a3b8" stroke-width="2" x1="256" x2="394" y1="58" y2="98"></line>
+<text fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700" x="328" y="62">2</text>
+<line marker-end="url(#arrow-back)" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="2" x1="398" x2="262" y1="118" y2="74"></line>
+<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="332" y="100">8</text>
+<!-- b→t forward (cap 6) and backward t→b (cap 4) -->
+<line marker-end="url(#arrow-aug)" stroke="#047857" stroke-width="3" x1="256" x2="394" y1="162" y2="122"></line>
+<text fill="#047857" font-family="JetBrains Mono" font-size="11" font-weight="700" x="328" y="172">6</text>
+<line marker-end="url(#arrow-back)" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="2" x1="398" x2="262" y1="102" y2="146"></line>
+<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="332" y="140">4</text>
+</svg>
+</div>
+<p><strong>הסבר הקווים:</strong></p>
+<ul>
+<li><strong>אפור דק:</strong> קשתות קדמיות עם קיבול שיורי קטן (כמעט רוויות)</li>
+<li><strong>ירוק עבה:</strong> קשתות קדמיות עם קיבול שיורי גדול — יש איפה לזרום</li>
+<li><strong>אדום מקווקו:</strong> קשתות אחוריות חדשות שלא קיימות ב-\(G\) המקורי — מאפשרות "ביטול" זרימה קיימת</li>
+</ul>
+<p><strong>מסלול משפר!</strong> בגרף השיורי קיים מסלול \(s \to b \to a \to ... \to t\)? לא במקרה זה. אבל יש מסלול \(s \to a \to b \to t\) דרך הקשת הירוקה \((a,b)\)! קיבול שיורי מינימלי: \(\min (2, 15, 6) = 2\). נגדיל את הזרימה ב-2 יחידות, ונקבל \(|f| = 14\).</p>
+</div>
+</div>
+<h2>אלגוריתם Ford-Fulkerson</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הרעיון</span></div>
+<div class="kbox-b">
+<p>נתחיל מזרימה אפסית. כל עוד יש <strong>מסלול משפר</strong> (augmenting path) מ-\(s\) ל-\(t\) בגרף השיורי, נגדיל את הזרימה לאורך המסלול.</p>
+<p>הגדלה: לאורך המסלול המשפר, יש קיבול שיורי מינימלי \(b\). נוסיף \(b\) לכל קשת קדמית במסלול ונחסיר \(b\) מכל קשת אחורית.</p>
+<p>כשאין יותר מסלול משפר ← סיימנו, הזרימה מקסימלית.</p>
+</div>
+</div>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">FordFulkerson.txt</span>
+</div>
 <pre><code class="language-plaintext">FORD-FULKERSON(G, c, s, t):
     f = 0  (initialize all edges to 0)
     while there exists augmenting path P from s to t in G_f:
@@ -443,242 +390,207 @@
         update G_f
     return f
 </code></pre>
-
-  <p><strong>איך מוצאים מסלול משפר?</strong> BFS על הגרף השיורי. כל קודקוד נגיש מ-\(s\) דרך קשתות עם קיבול שיורי \(&gt; 0\) — אם \(t\) נגיש, יש מסלול.</p>
-
-  <h2>משפט max-flow min-cut</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הגדרת חתך ברשת זרימה</div>
-    <div class="box-body">
-      <p><strong>חתך s-t</strong>: חלוקה של \(V\) לשתי קבוצות \(S, T\) כך ש-\(s \in S\) ו-\(t \in T\).</p>
-      <p><strong>קיבול החתך:</strong> סכום הקיבולות של הקשתות שיוצאות מ-\(S\) ל-\(T\):</p>
+<p><strong>איך מוצאים מסלול משפר?</strong> BFS על הגרף השיורי. כל קודקוד נגיש מ-\(s\) דרך קשתות עם קיבול שיורי \(&gt; 0\) — אם \(t\) נגיש, יש מסלול.</p>
+<h2>משפט max-flow min-cut</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>הגדרת חתך ברשת זרימה</span></div>
+<div class="kbox-b">
+<p><strong>חתך s-t</strong>: חלוקה של \(V\) לשתי קבוצות \(S, T\) כך ש-\(s \in S\) ו-\(t \in T\).</p>
+<p><strong>קיבול החתך:</strong> סכום הקיבולות של הקשתות שיוצאות מ-\(S\) ל-\(T\):</p>
       $$c(S,T) = \sum_{u \in S, v \in T, (u,v) \in E} c(u,v)$$
       <p><strong>חתך מינימלי:</strong> חתך \((S,T)\) שעבורו \(c(S,T)\) מינימלי.</p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>המשפט המרכזי</div>
-    <div class="box-body">
-      <p><strong>שלוש טענות שקולות עבור זרימה \(f\):</strong></p>
-      <ol>
-        <li>\(f\) זרימה מקסימלית.</li>
-        <li>אין מסלול משפר ב-<span class="term">G_f</span>.</li>
-        <li>קיים חתך \((S, T)\) כך ש-\(|f| = c(S, T)\).</li>
-      </ol>
-      <p>במילים: <strong>ערך הזרימה המקסימלית = קיבול החתך המינימלי</strong>.</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>נכונות והוכחה (סקיצה)</div>
-    <div class="box-body">
-      <p><strong>1 גורר 2:</strong> אם \(f\) מקסימלית, לא יכולה להיות שיפור אפשרי, אז אין מסלול משפר.</p>
-      <p><strong>2 גורר 3:</strong> אם אין מסלול משפר ב-<span class="term">G_f</span>, נסמן <span class="term">S = {v : v נגיש מ-s ב-G_f}</span>. אז \(t \notin S\) (אחרת היה מסלול). נחשיב את \((S, V\setminus S)\) חתך. כל קשת \((u, v)\) עם \(u \in S, v \notin S\) חייבת להיות <em>רוויה</em> (\(f(u,v) = c(u,v)\)) אחרת היה אפשר להמשיך ל-\(v\). לכן \(|f| = c(S, V\setminus S)\).</p>
-      <p><strong>3 גורר 1:</strong> כל זרימה חסומה ע״י כל חתך (זרם דרך החתך = ערך הזרימה). אם \(|f| = c(S,T)\) והחתך הזה מינימלי, הזרימה מקסימלית. ∎</p>
-    </div>
-  </div>
-
-  <h2>סיבוכיות Ford-Fulkerson</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>ארבע הקושיות של Ford-Fulkerson</div>
-    <div class="box-body">
-      <p>ההרצאה מציבה ארבע שאלות תיאורטיות שכל ניתוח של FF צריך לענות עליהן:</p>
-      <ol>
-        <li><strong>האם כל ריצה עוצרת?</strong> אם הקיבולות שלמים — כן. כל איטרציה מוסיפה לפחות 1 לזרימה, ומהקיבול חסום. אם הקיבולות רציונליים — אפשר להכפיל במכנה משותף ולחזור לשלמים. אם הקיבולות אי-רציונליים — <em>אפשר שלא יעצור!</em></li>
-        <li><strong>אם הריצה עוצרת, האם היא מוצאת זרימה מקסימלית?</strong> כן — זאת בדיוק טענה "2 גורר 1" של max-flow min-cut: אם אין מסלול משפר אז הזרימה מקסימלית.</li>
-        <li><strong>כמה איטרציות יידרשו?</strong> תלוי בגודל הזרימה המקסימלית. גבול עליון: \(O(|f^*|)\), כי כל איטרציה מוסיפה לפחות 1.</li>
-        <li><strong>האם יש דוגמה רעה?</strong> כן. גרף עם 4 קודקודים וקיבולות M, M, 1, M, M (כאשר M גדול): עם בחירה גרועה של מסלולים משפרים, האלגוריתם יעבור 2M איטרציות בלי צורך. זאת הסיבה ל-Edmonds-Karp.</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="box warn">
-    <div class="box-head"><span class="icon">⚠</span>תלות בקיבולות</div>
-    <div class="box-body">
-      <p><strong>סיבוכיות גרועה:</strong> <span class="term">O(|E| · max-flow)</span>. במילים: בכל איטרציה מוצאים מסלול ב-\(O(|E|)\), ומספר האיטרציות חסום ב-max-flow.</p>
-      <p>אם הקיבולות גדולות (אקספוננציאליות בגודל הקלט) — האלגוריתם פסאודו-פולינומי.</p>
-      <p><strong>פתרון: אלגוריתם Edmonds-Karp.</strong> כש-Ford-Fulkerson משתמש ב-BFS למציאת מסלול משפר (קצר ביותר במספר קשתות), הסיבוכיות הופכת \(O(|V| \cdot |E|^{2})\) — לחלוטין פולינומית.</p>
-    </div>
-  </div>
-
-  <h2>אלגוריתם Edmonds-Karp — Ford-Fulkerson עם BFS</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הרעיון</div>
-    <div class="box-body">
-      <p>Edmonds-Karp הוא בדיוק Ford-Fulkerson עם <strong>אבחנה אחת חיונית</strong>: בכל איטרציה בוחרים את המסלול המשפר ה<em>קצר ביותר</em> (במספר קשתות). זאת אומרת — משתמשים ב-BFS במקום DFS למציאת המסלול בגרף השיורי.</p>
-      <p><strong>השינוי הקטן הזה משנה את הסיבוכיות באופן דרמטי</strong> — מ-<span class="term">O(|E| · max-flow)</span> (פסאודו-פולינומי) ל-\(O(|V| \cdot |E|^{2})\) (פולינומי לחלוטין).</p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>טענת הסיבוכיות</div>
-    <div class="box-body">
-      <p><strong>טענה:</strong> בריצת Edmonds-Karp, מספר האיטרציות חסום ע״י \(O(|V| \cdot |E|)\).</p>
-      <p><strong>למה \(O(|V|\cdot |E|^{2})\) סה״כ?</strong> כל איטרציה: BFS ב-\(O(|V| + |E|) = O(|E|)\). מספר איטרציות: \(O(|V|\cdot |E|)\). סה״כ: \(O(|V|\cdot |E|^{2})\).</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>אינטואיציה להוכחת חסם האיטרציות</div>
-    <div class="box-body">
-      <p>שני שלבי הטיעון:</p>
-      <ol>
-        <li><strong>מרחקים גדלים מונוטונית:</strong> אם נסמן \(\delta \_f(s, v)\) = המרחק בגרף השיורי <span class="term">G_f</span> מ-\(s\) ל-\(v\) (מספר קשתות), אז \(\delta \_f(s, v)\) לא יורד במהלך הריצה (יכול רק לעלות או להישאר).</li>
-        <li><strong>קשת קריטית נסתמת ≤ |V|/2 פעמים:</strong> קשת \((u, v)\) נקראת "קריטית" באיטרציה אם היא הקשת בעלת הקיבול השיורי המינימלי במסלול המשפר. בכל פעם שקשת הופכת קריטית, \(\delta \_f(s, u)\) גדל ב-2 לפחות עד שהיא הופכת קריטית שוב.</li>
-      </ol>
-      <p>מהאמור: כל קשת קריטית לכל היותר \(|V|/2\) פעמים. יש \(|E|\) קשתות. סה״כ \(O(|V|\cdot |E|)\) איטרציות. ∎</p>
-    </div>
-  </div>
-
-  <h2>תרגיל מהפרקטיקה</h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל · מציאת חתך מינימלי על-ידי Max-Flow</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">flow · using the theorem</span>
-          <p>נתונה רשת זרימה \(G\) עם 4 קודקודים: \(s, a, b, t\). קיבולות:</p>
-          <ul>
-            <li>\(c(s,a) = 10, c(s,b) = 5\)</li>
-            <li>\(c(a,b) = 15, c(a,t) = 10\)</li>
-            <li>\(c(b,t) = 10\)</li>
-          </ul>
-          <p>מצא את הזרימה המקסימלית והוכח שהיא מקסימלית.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">שלב 1 · הרצת Ford-Fulkerson</div>
-            <p><strong>איטרציה 1:</strong> מסלול משפר \(s \to a \to t\) בקיבול שיורי \(\min (10, 10) = 10\). עדכון: \(f(s,a)=10, f(a,t)=10\). ערך: 10.</p>
-            <p><strong>איטרציה 2:</strong> מסלול משפר \(s \to b \to t\) בקיבול שיורי \(\min (5, 10) = 5\). עדכון: \(f(s,b)=5, f(b,t)=5\). ערך: 15.</p>
-            <p><strong>איטרציה 3:</strong> ב-<span class="term">G_f</span> אין יותר מסלול מ-\(s\) ל-\(t\) (הקשתות מ-\(s\) רוויות, אין דרך לעקוף). האלגוריתם עוצר.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · זיהוי החתך המינימלי</div>
-            <p>נגדיר <span class="term">S = {v : v נגיש מ-s ב-G_f}</span>. כיוון שכל הקשתות מ-\(s\) רוויות (\(f=c\)), אין קשת קדמית מ-\(s\) ב-<span class="term">G_f</span>. אז \(S = \{s\}\).</p>
-            <p><strong>החתך:</strong> \((S, V\setminus S) = (\{s\}, \{a, b, t\})\). קיבולו: \(c(s,a) + c(s,b) = 10 + 5 = 15\).</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 3 · הוכחה</div>
-            <p>\(|f| = 15 = c(S, T)\). מטענה "3 גורר 1" של max-flow min-cut: \(f\) זרימה מקסימלית. ∎</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>המשפט המרכזי</span></div>
+<div class="kbox-b">
+<p><strong>שלוש טענות שקולות עבור זרימה \(f\):</strong></p>
+<ol>
+<li>\(f\) זרימה מקסימלית.</li>
+<li>אין מסלול משפר ב-<span class="term">G_f</span>.</li>
+<li>קיים חתך \((S, T)\) כך ש-\(|f| = c(S, T)\).</li>
+</ol>
+<p>במילים: <strong>ערך הזרימה המקסימלית = קיבול החתך המינימלי</strong>.</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>נכונות והוכחה (סקיצה)</span></div>
+<div class="kbox-b">
+<p><strong>1 גורר 2:</strong> אם \(f\) מקסימלית, לא יכולה להיות שיפור אפשרי, אז אין מסלול משפר.</p>
+<p><strong>2 גורר 3:</strong> אם אין מסלול משפר ב-<span class="term">G_f</span>, נסמן <span class="term">S = {v : v נגיש מ-s ב-G_f}</span>. אז \(t \notin S\) (אחרת היה מסלול). נחשיב את \((S, V\setminus S)\) חתך. כל קשת \((u, v)\) עם \(u \in S, v \notin S\) חייבת להיות <em>רוויה</em> (\(f(u,v) = c(u,v)\)) אחרת היה אפשר להמשיך ל-\(v\). לכן \(|f| = c(S, V\setminus S)\).</p>
+<p><strong>3 גורר 1:</strong> כל זרימה חסומה ע״י כל חתך (זרם דרך החתך = ערך הזרימה). אם \(|f| = c(S,T)\) והחתך הזה מינימלי, הזרימה מקסימלית. ∎</p>
+</div>
+</div>
+<h2>סיבוכיות Ford-Fulkerson</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>ארבע הקושיות של Ford-Fulkerson</span></div>
+<div class="kbox-b">
+<p>יש ארבע שאלות תיאורטיות שכל ניתוח של FF צריך לענות עליהן:</p>
+<ol>
+<li><strong>האם כל ריצה עוצרת?</strong> אם הקיבולות שלמים — כן. כל איטרציה מוסיפה לפחות 1 לזרימה, ומהקיבול חסום. אם הקיבולות רציונליים — אפשר להכפיל במכנה משותף ולחזור לשלמים. אם הקיבולות אי-רציונליים — <em>אפשר שלא יעצור!</em></li>
+<li><strong>אם הריצה עוצרת, האם היא מוצאת זרימה מקסימלית?</strong> כן — זאת בדיוק טענה "2 גורר 1" של max-flow min-cut: אם אין מסלול משפר אז הזרימה מקסימלית.</li>
+<li><strong>כמה איטרציות יידרשו?</strong> תלוי בגודל הזרימה המקסימלית. גבול עליון: \(O(|f^*|)\), כי כל איטרציה מוסיפה לפחות 1.</li>
+<li><strong>האם יש דוגמה רעה?</strong> כן. גרף עם 4 קודקודים וקיבולות M, M, 1, M, M (כאשר M גדול): עם בחירה גרועה של מסלולים משפרים, האלגוריתם יעבור 2M איטרציות בלי צורך. זאת הסיבה ל-Edmonds-Karp.</li>
+</ol>
+</div>
+</div>
+<div class="kbox warn">
+<div class="kbox-h"><span>תלות בקיבולות</span></div>
+<div class="kbox-b">
+<p><strong>סיבוכיות גרועה:</strong> <span class="term">O(|E| · max-flow)</span>. במילים: בכל איטרציה מוצאים מסלול ב-\(O(|E|)\), ומספר האיטרציות חסום ב-max-flow.</p>
+<p>אם הקיבולות גדולות (אקספוננציאליות בגודל הקלט) — האלגוריתם פסאודו-פולינומי.</p>
+<p><strong>פתרון: אלגוריתם Edmonds-Karp.</strong> כש-Ford-Fulkerson משתמש ב-BFS למציאת מסלול משפר (קצר ביותר במספר קשתות), הסיבוכיות הופכת \(O(|V| \cdot |E|^{2})\) — לחלוטין פולינומית.</p>
+</div>
+</div>
+<h2>אלגוריתם Edmonds-Karp — Ford-Fulkerson עם BFS</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הרעיון</span></div>
+<div class="kbox-b">
+<p>Edmonds-Karp הוא בדיוק Ford-Fulkerson עם <strong>אבחנה אחת חיונית</strong>: בכל איטרציה בוחרים את המסלול המשפר ה<em>קצר ביותר</em> (במספר קשתות). זאת אומרת — משתמשים ב-BFS במקום DFS למציאת המסלול בגרף השיורי.</p>
+<p><strong>השינוי הקטן הזה משנה את הסיבוכיות באופן דרמטי</strong> — מ-<span class="term">O(|E| · max-flow)</span> (פסאודו-פולינומי) ל-\(O(|V| \cdot |E|^{2})\) (פולינומי לחלוטין).</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>טענת הסיבוכיות</span></div>
+<div class="kbox-b">
+<p><strong>טענה:</strong> בריצת Edmonds-Karp, מספר האיטרציות חסום ע״י \(O(|V| \cdot |E|)\).</p>
+<p><strong>למה \(O(|V|\cdot |E|^{2})\) סה״כ?</strong> כל איטרציה: BFS ב-\(O(|V| + |E|) = O(|E|)\). מספר איטרציות: \(O(|V|\cdot |E|)\). סה״כ: \(O(|V|\cdot |E|^{2})\).</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>אינטואיציה להוכחת חסם האיטרציות</span></div>
+<div class="kbox-b">
+<p>שני שלבי הטיעון:</p>
+<ol>
+<li><strong>מרחקים גדלים מונוטונית:</strong> אם נסמן \(\delta \_f(s, v)\) = המרחק בגרף השיורי <span class="term">G_f</span> מ-\(s\) ל-\(v\) (מספר קשתות), אז \(\delta \_f(s, v)\) לא יורד במהלך הריצה (יכול רק לעלות או להישאר).</li>
+<li><strong>קשת קריטית נסתמת ≤ |V|/2 פעמים:</strong> קשת \((u, v)\) נקראת "קריטית" באיטרציה אם היא הקשת בעלת הקיבול השיורי המינימלי במסלול המשפר. בכל פעם שקשת הופכת קריטית, \(\delta \_f(s, u)\) גדל ב-2 לפחות עד שהיא הופכת קריטית שוב.</li>
+</ol>
+<p>מהאמור: כל קשת קריטית לכל היותר \(|V|/2\) פעמים. יש \(|E|\) קשתות. סה״כ \(O(|V|\cdot |E|)\) איטרציות. ∎</p>
+</div>
+</div>
+<h2>תרגיל</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל · מציאת חתך מינימלי על-ידי Max-Flow</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">flow · using the theorem</span>
+<p>נתונה רשת זרימה \(G\) עם 4 קודקודים: \(s, a, b, t\). קיבולות:</p>
+<ul>
+<li>\(c(s,a) = 10, c(s,b) = 5\)</li>
+<li>\(c(a,b) = 15, c(a,t) = 10\)</li>
+<li>\(c(b,t) = 10\)</li>
+</ul>
+<p>מצא את הזרימה המקסימלית והוכח שהיא מקסימלית.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">שלב 1 · הרצת Ford-Fulkerson</div>
+<p><strong>איטרציה 1:</strong> מסלול משפר \(s \to a \to t\) בקיבול שיורי \(\min (10, 10) = 10\). עדכון: \(f(s,a)=10, f(a,t)=10\). ערך: 10.</p>
+<p><strong>איטרציה 2:</strong> מסלול משפר \(s \to b \to t\) בקיבול שיורי \(\min (5, 10) = 5\). עדכון: \(f(s,b)=5, f(b,t)=5\). ערך: 15.</p>
+<p><strong>איטרציה 3:</strong> ב-<span class="term">G_f</span> אין יותר מסלול מ-\(s\) ל-\(t\) (הקשתות מ-\(s\) רוויות, אין דרך לעקוף). האלגוריתם עוצר.</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 2 · זיהוי החתך המינימלי</div>
+<p>נגדיר <span class="term">S = {v : v נגיש מ-s ב-G_f}</span>. כיוון שכל הקשתות מ-\(s\) רוויות (\(f=c\)), אין קשת קדמית מ-\(s\) ב-<span class="term">G_f</span>. אז \(S = \{s\}\).</p>
+<p><strong>החתך:</strong> \((S, V\setminus S) = (\{s\}, \{a, b, t\})\). קיבולו: \(c(s,a) + c(s,b) = 10 + 5 = 15\).</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 3 · הוכחה</div>
+<p>\(|f| = 15 = c(S, T)\). מטענה "3 גורר 1" של max-flow min-cut: \(f\) זרימה מקסימלית. ∎</p>
+</div>
+<div class="final-answer">
             זרימה מקסימלית: 15. החתך המינימלי: \((\{s\}, \{a, b, t\})\) בקיבול 15. שני הערכים שווים — אישור למשפט.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <h2>שימוש: התאמה מקסימלית בגרף דו-צדדי</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>דוגמה ויזואלית — שיבוץ סטודנטים לחדרים</div>
-    <div class="box-body">
-      <p>3 סטודנטים \(A, B, C\) ו-3 חדרים \(1, 2, 3\). כל סטודנט מסכים לרק חלק מהחדרים. נחפש שיבוץ מקסימלי.</p>
-
-      <div style="text-align:center; margin: 12px 0;">
-        <svg viewBox="0 0 540 240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-          <defs>
-            <marker id="arrow-bp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-            </marker>
-          </defs>
-
-          <!-- s (source) -->
-          <circle cx="50" cy="120" r="24" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-          <text x="50" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#b45309">s</text>
-
-          <!-- Students (left side) -->
-          <circle cx="190" cy="60" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="190" y="66" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">A</text>
-          <circle cx="190" cy="120" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="190" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">B</text>
-          <circle cx="190" cy="180" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="190" y="186" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">C</text>
-
-          <!-- Rooms (right side) -->
-          <circle cx="370" cy="60" r="22" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
-          <text x="370" y="66" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">1</text>
-          <circle cx="370" cy="120" r="22" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
-          <text x="370" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">2</text>
-          <circle cx="370" cy="180" r="22" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
-          <text x="370" y="186" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">3</text>
-
-          <!-- t (sink) -->
-          <circle cx="510" cy="120" r="24" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-          <text x="510" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#b45309">t</text>
-
-          <!-- s→students (all cap 1) -->
-          <line x1="70" y1="108" x2="170" y2="68" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-bp)"/>
-          <line x1="74" y1="120" x2="168" y2="120" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-bp)"/>
-          <line x1="70" y1="132" x2="170" y2="172" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-bp)"/>
-
-          <!-- preferences (capacity 1) — solid lines for actual matching, dashed for available -->
-          <!-- A prefers 1, 2 -->
-          <line x1="212" y1="60" x2="348" y2="60" stroke="#047857" stroke-width="3" marker-end="url(#arrow-bp)"/>
-          <line x1="212" y1="68" x2="350" y2="112" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
-          <!-- B prefers 2, 3 -->
-          <line x1="212" y1="120" x2="350" y2="120" stroke="#047857" stroke-width="3" marker-end="url(#arrow-bp)"/>
-          <line x1="212" y1="132" x2="350" y2="172" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
-          <!-- C prefers 1, 3 -->
-          <line x1="212" y1="172" x2="350" y2="68" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
-          <line x1="212" y1="180" x2="348" y2="180" stroke="#047857" stroke-width="3" marker-end="url(#arrow-bp)"/>
-
-          <!-- rooms→t (cap 1) -->
-          <line x1="392" y1="68" x2="490" y2="108" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-bp)"/>
-          <line x1="392" y1="120" x2="486" y2="120" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-bp)"/>
-          <line x1="392" y1="172" x2="490" y2="132" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-bp)"/>
-
-          <text x="265" y="220" text-anchor="middle" font-family="Assistant" font-size="11" fill="#475569">ירוק: התאמה נבחרת · אפור מקווקו: אפשרות פתוחה</text>
-        </svg>
-      </div>
-
-      <p><strong>תוצאה:</strong> זרימה מקסימלית = 3 = התאמה מושלמת. הסטודנטים שובצו ל-A→1, B→2, C→3. כל הקיבולות מ-\(s\) ול-\(t\) רוויות, כך שאי-אפשר לשפר.</p>
-    </div>
-  </div>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>מ-מתאמ ל-זרימה</div>
-    <div class="box-body">
-      <p>נתון גרף דו-צדדי \(G = (L \cup R, E)\). <strong>התאמה</strong> (matching): תת-קבוצה של קשתות שאין שתיים שחולקות קודקוד.</p>
-      <p><strong>אלגוריתם:</strong> בנה רשת זרימה \(G'\):</p>
-      <ul>
-        <li>הוסף מקור \(s\) וקשתות \(s \to \ell\) בקיבול 1 לכל \(\ell \in L\).</li>
-        <li>שמור על הקשתות בין \(L\) ו-\(R\), כיוון לפי \(L \to R\) בקיבול 1.</li>
-        <li>הוסף בור \(t\) וקשתות \(r \to t\) בקיבול 1 לכל \(r \in R\).</li>
-      </ul>
-      <p>הרץ Ford-Fulkerson על \(G'\). הזרימה המקסימלית = גודל ההתאמה המקסימלית.</p>
-      <p>סיבוכיות: \(O(V \cdot E)\) כי הזרימה המקסימלית חסומה על-ידי \(|L|\).</p>
-    </div>
-  </div>
-
-  <h2>מה לזכור למבחן</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>סיכום זרימה</div>
-    <div class="box-body">
-      <ul>
-        <li><strong>בעיה:</strong> זרימה \(f\) חוקית (קיבול + שימור) שמקסמת \(|f|\).</li>
-        <li><strong>גרף שיורי <span class="term">G_f</span>:</strong> מתאר "כמה עוד אפשר להזרים" + "מה אפשר לבטל".</li>
-        <li><strong>Ford-Fulkerson:</strong> שיפור איטרטיבי דרך מסלולים משפרים. <span class="term">O(|E|·max-flow)</span> פסאודו-פולינומי.</li>
-        <li><strong>Edmonds-Karp:</strong> Ford-Fulkerson עם BFS. \(O(|V|\cdot |E|^{2})\) פולינומי.</li>
-        <li><strong>max-flow min-cut:</strong> זרימה מקסימלית = קיבול חתך מינימלי. שלוש טענות שקולות.</li>
-        <li><strong>שימוש:</strong> התאמה מקסימלית בגרף דו-צדדי. כל בעיה של "הזרמה" מסוג כלשהו ← נמדל כרשת.</li>
-      </ul>
-    </div>
-  </div>
+</div>
+</div>
+</div>
+<h2>שימוש: התאמה מקסימלית בגרף דו-צדדי</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>דוגמה ויזואלית — שיבוץ סטודנטים לחדרים</span></div>
+<div class="kbox-b">
+<p>3 סטודנטים \(A, B, C\) ו-3 חדרים \(1, 2, 3\). כל סטודנט מסכים לרק חלק מהחדרים. נחפש שיבוץ מקסימלי.</p>
+<div style="text-align:center; margin: 12px 0;">
+<svg style="max-width:100%;height:auto;" viewbox="0 0 540 240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-bp" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"></path>
+</marker>
+</defs>
+<!-- s (source) -->
+<circle cx="50" cy="120" fill="#fef9e7" r="24" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="50" y="126">s</text>
+<!-- Students (left side) -->
+<circle cx="190" cy="60" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="190" y="66">A</text>
+<circle cx="190" cy="120" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="190" y="126">B</text>
+<circle cx="190" cy="180" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="190" y="186">C</text>
+<!-- Rooms (right side) -->
+<circle cx="370" cy="60" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="66">1</text>
+<circle cx="370" cy="120" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="126">2</text>
+<circle cx="370" cy="180" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="186">3</text>
+<!-- t (sink) -->
+<circle cx="510" cy="120" fill="#fef9e7" r="24" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="510" y="126">t</text>
+<!-- s→students (all cap 1) -->
+<line marker-end="url(#arrow-bp)" stroke="#475569" stroke-width="1.8" x1="70" x2="170" y1="108" y2="68"></line>
+<line marker-end="url(#arrow-bp)" stroke="#475569" stroke-width="1.8" x1="74" x2="168" y1="120" y2="120"></line>
+<line marker-end="url(#arrow-bp)" stroke="#475569" stroke-width="1.8" x1="70" x2="170" y1="132" y2="172"></line>
+<!-- preferences (capacity 1) — solid lines for actual matching, dashed for available -->
+<!-- A prefers 1, 2 -->
+<line marker-end="url(#arrow-bp)" stroke="#047857" stroke-width="3" x1="212" x2="348" y1="60" y2="60"></line>
+<line stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.5" x1="212" x2="350" y1="68" y2="112"></line>
+<!-- B prefers 2, 3 -->
+<line marker-end="url(#arrow-bp)" stroke="#047857" stroke-width="3" x1="212" x2="350" y1="120" y2="120"></line>
+<line stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.5" x1="212" x2="350" y1="132" y2="172"></line>
+<!-- C prefers 1, 3 -->
+<line stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.5" x1="212" x2="350" y1="172" y2="68"></line>
+<line marker-end="url(#arrow-bp)" stroke="#047857" stroke-width="3" x1="212" x2="348" y1="180" y2="180"></line>
+<!-- rooms→t (cap 1) -->
+<line marker-end="url(#arrow-bp)" stroke="#475569" stroke-width="1.8" x1="392" x2="490" y1="68" y2="108"></line>
+<line marker-end="url(#arrow-bp)" stroke="#475569" stroke-width="1.8" x1="392" x2="486" y1="120" y2="120"></line>
+<line marker-end="url(#arrow-bp)" stroke="#475569" stroke-width="1.8" x1="392" x2="490" y1="172" y2="132"></line>
+<text fill="#475569" font-family="Assistant" font-size="11" text-anchor="middle" x="265" y="220">ירוק: התאמה נבחרת · אפור מקווקו: אפשרות פתוחה</text>
+</svg>
+</div>
+<p><strong>תוצאה:</strong> זרימה מקסימלית = 3 = התאמה מושלמת. הסטודנטים שובצו ל-A→1, B→2, C→3. כל הקיבולות מ-\(s\) ול-\(t\) רוויות, כך שאי-אפשר לשפר.</p>
+</div>
+</div>
+<div class="kbox example">
+<div class="kbox-h"><span>מ-מתאמ ל-זרימה</span></div>
+<div class="kbox-b">
+<p>נתון גרף דו-צדדי \(G = (L \cup R, E)\). <strong>התאמה</strong> (matching): תת-קבוצה של קשתות שאין שתיים שחולקות קודקוד.</p>
+<p><strong>אלגוריתם:</strong> בנה רשת זרימה \(G'\):</p>
+<ul>
+<li>הוסף מקור \(s\) וקשתות \(s \to \ell\) בקיבול 1 לכל \(\ell \in L\).</li>
+<li>שמור על הקשתות בין \(L\) ו-\(R\), כיוון לפי \(L \to R\) בקיבול 1.</li>
+<li>הוסף בור \(t\) וקשתות \(r \to t\) בקיבול 1 לכל \(r \in R\).</li>
+</ul>
+<p>הרץ Ford-Fulkerson על \(G'\). הזרימה המקסימלית = גודל ההתאמה המקסימלית.</p>
+<p>סיבוכיות: \(O(V \cdot E)\) כי הזרימה המקסימלית חסומה על-ידי \(|L|\).</p>
+</div>
+</div>
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>סיכום זרימה</span></div>
+<div class="kbox-b">
+<ul>
+<li><strong>בעיה:</strong> זרימה \(f\) חוקית (קיבול + שימור) שמקסמת \(|f|\).</li>
+<li><strong>גרף שיורי <span class="term">G_f</span>:</strong> מתאר "כמה עוד אפשר להזרים" + "מה אפשר לבטל".</li>
+<li><strong>Ford-Fulkerson:</strong> שיפור איטרטיבי דרך מסלולים משפרים. <span class="term">O(|E|·max-flow)</span> פסאודו-פולינומי.</li>
+<li><strong>Edmonds-Karp:</strong> Ford-Fulkerson עם BFS. \(O(|V|\cdot |E|^{2})\) פולינומי.</li>
+<li><strong>max-flow min-cut:</strong> זרימה מקסימלית = קיבול חתך מינימלי. שלוש טענות שקולות.</li>
+<li><strong>שימוש:</strong> התאמה מקסימלית בגרף דו-צדדי. כל בעיה של "הזרמה" מסוג כלשהו ← נמדל כרשת.</li>
+</ul>
+</div>
+</div>
 </main>
 </div>
 </body>

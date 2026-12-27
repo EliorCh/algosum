@@ -179,82 +179,64 @@
 
 <main>
 <span class="page-eyebrow">פרק 5 · סריקות גרף</span>
-  <h1 class="page-title">חיפוש לעומק<br>· DFS ·</h1>
-  <p class="page-subtitle">האלגוריתם הראשון מבין שני אלגוריתמי הסריקה. תזמוני גילוי וסיום, סיווג קשתות, ועצי DFS.</p>
+<h1 class="page-title">חיפוש לעומק (<bdi dir="ltr">DFS</bdi>)</h1>
+<p class="hook">הולכים הכי עמוק שאפשר, וחוזרים צעד אחורה רק כשנתקעים.</p><p class="klead"><strong><bdi dir="ltr">DFS</bdi></strong> סורק גרף ונותן לכל קודקוד שני זמנים: <strong>זמן גילוי</strong> ו<strong>זמן סיום</strong>. הקשתות שדרכן גילינו קודקודים יוצרות <strong>עץ <bdi dir="ltr">DFS</bdi></strong>. לפי הזמנים מסווגים כל קשת אחרת: אחורה, קדימה או חוצה.</p>
+<div style="text-align:center; margin: 18px 0 8px;">
+<svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-hero5" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"></path>
+</marker>
+</defs>
+<!-- DFS Tree visualization with edge colors showing classifications -->
+<!-- Root -->
+<circle cx="240" cy="25" fill="#fef9e7" r="18" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="30">a</text>
+<!-- Children -->
+<circle cx="140" cy="80" fill="#eff6ff" r="16" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="140" y="85">b</text>
+<circle cx="340" cy="80" fill="#eff6ff" r="16" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="340" y="85">d</text>
+<circle cx="90" cy="120" fill="#eff6ff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="90" y="124">c</text>
+<circle cx="190" cy="120" fill="#eff6ff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="190" y="124">e</text>
+<circle cx="290" cy="120" fill="#eff6ff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="290" y="124">f</text>
+<circle cx="390" cy="120" fill="#eff6ff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="390" y="124">g</text>
+<!-- Tree edges (blue solid) -->
+<line stroke="#1d4ed8" stroke-width="2.5" x1="228" x2="152" y1="38" y2="68"></line>
+<line stroke="#1d4ed8" stroke-width="2.5" x1="252" x2="328" y1="38" y2="68"></line>
+<line stroke="#1d4ed8" stroke-width="2.5" x1="130" x2="98" y1="93" y2="109"></line>
+<line stroke="#1d4ed8" stroke-width="2.5" x1="150" x2="182" y1="93" y2="109"></line>
+<line stroke="#1d4ed8" stroke-width="2.5" x1="330" x2="298" y1="93" y2="109"></line>
+<line stroke="#1d4ed8" stroke-width="2.5" x1="350" x2="382" y1="93" y2="109"></line>
+<!-- Back edge (red dashed) -->
+<path d="M 188 116 Q 165 95 142 80" fill="none" marker-end="url(#arrow-hero5)" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2"></path>
+<text fill="#dc2626" font-family="JetBrains Mono" font-size="9" font-weight="700" x="200" y="93">B</text>
+<!-- Cross edge (purple dashed) -->
+<line marker-end="url(#arrow-hero5)" stroke="#9333ea" stroke-dasharray="4,3" stroke-width="2" x1="304" x2="376" y1="120" y2="120"></line>
+<text fill="#9333ea" font-family="JetBrains Mono" font-size="9" font-weight="700" x="338" y="115">C</text>
+<text fill="#1d4ed8" font-family="Assistant" font-size="10" font-weight="700" x="60" y="30">— Tree</text>
+<text fill="#dc2626" font-family="Assistant" font-size="10" font-weight="700" x="60" y="45">- - Back</text>
+<text fill="#9333ea" font-family="Assistant" font-size="10" font-weight="700" x="60" y="60">- - Cross</text>
+</svg>
+</div>
 
-  <div style="text-align:center; margin: 18px 0 8px;">
-    <svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;max-width:480px;">
-      <defs>
-        <marker id="arrow-hero5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
-        </marker>
-      </defs>
-      <!-- DFS Tree visualization with edge colors showing classifications -->
-      <!-- Root -->
-      <circle cx="240" cy="25" r="18" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-      <text x="240" y="30" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#b45309">a</text>
-
-      <!-- Children -->
-      <circle cx="140" cy="80" r="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="140" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">b</text>
-      <circle cx="340" cy="80" r="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="340" y="85" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">d</text>
-
-      <circle cx="90" cy="120" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="90" y="124" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700">c</text>
-      <circle cx="190" cy="120" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="190" y="124" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700">e</text>
-      <circle cx="290" cy="120" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="290" y="124" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700">f</text>
-      <circle cx="390" cy="120" r="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="390" y="124" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700">g</text>
-
-      <!-- Tree edges (blue solid) -->
-      <line x1="228" y1="38" x2="152" y2="68" stroke="#1d4ed8" stroke-width="2.5"/>
-      <line x1="252" y1="38" x2="328" y2="68" stroke="#1d4ed8" stroke-width="2.5"/>
-      <line x1="130" y1="93" x2="98" y2="109" stroke="#1d4ed8" stroke-width="2.5"/>
-      <line x1="150" y1="93" x2="182" y2="109" stroke="#1d4ed8" stroke-width="2.5"/>
-      <line x1="330" y1="93" x2="298" y2="109" stroke="#1d4ed8" stroke-width="2.5"/>
-      <line x1="350" y1="93" x2="382" y2="109" stroke="#1d4ed8" stroke-width="2.5"/>
-
-      <!-- Back edge (red dashed) -->
-      <path d="M 188 116 Q 165 95 142 80" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" fill="none" marker-end="url(#arrow-hero5)"/>
-      <text x="200" y="93" font-family="JetBrains Mono" font-size="9" fill="#dc2626" font-weight="700">B</text>
-
-      <!-- Cross edge (purple dashed) -->
-      <line x1="304" y1="120" x2="376" y2="120" stroke="#9333ea" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-hero5)"/>
-      <text x="338" y="115" font-family="JetBrains Mono" font-size="9" fill="#9333ea" font-weight="700">C</text>
-
-      <text x="60" y="30" font-family="Assistant" font-size="10" fill="#1d4ed8" font-weight="700">— Tree</text>
-      <text x="60" y="45" font-family="Assistant" font-size="10" fill="#dc2626" font-weight="700">- - Back</text>
-      <text x="60" y="60" font-family="Assistant" font-size="10" fill="#9333ea" font-weight="700">- - Cross</text>
-    </svg>
-  </div>
-
-  <p class="lead">
-    DFS הוא אלגוריתם שמטייל בגרף לפי כלל פשוט: <strong>לך כל עוד יש לאן ללכת, ורק כשנתקעת — חזור צעד אחורה.</strong>
-    המבנה הזה יוצר <em>עץ DFS</em>, שני מספרים על כל קודקוד (זמן גילוי וזמן סיום), ומאפשר ליישם בעיות מורכבות כמו זיהוי מעגלים ורכיבי קשירות חזקה (פרק 6).
-    כל ההתנהגות נשלטת על-ידי שני עקרונות תיאורטיים: <strong>עקרון הקינון</strong> ו<strong>עקרון המסלול הלבן</strong>.
-  </p>
-
-  <div class="keypoint">
-    <strong>על המבחן:</strong> צפה לשאלה אחת לפחות שדורשת לסווג קשתות בעץ DFS (tree/back/forward/cross), ולחשב <span class="term">d[v]</span> ו-<span class="term">f[v]</span> בריצה. אלה שאלות תרגול-קלאסיות.
-  </div>
-
-  <h2>האלגוריתם</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הרעיון בקצרה</div>
-    <div class="box-body">
-      <p>נסמן כל קודקוד בצבע: לבן (טרם נסרק), אפור (בסריקה כעת), שחור (סריקה הסתיימה). בכל פעם שאנחנו מגלים קודקוד לבן, נכנסים אליו רקורסיבית — שזה אומר שעולים על כל השכנים שלו לפני שחוזרים. בסוף, סורקים אותו ל"שחור".</p>
-      <p>בכל קודקוד שומרים שני זמנים: <span class="term">d[v]</span> (זמן הגילוי — נהיה אפור) ו-<span class="term">f[v]</span> (זמן הסיום — נהיה שחור).</p>
-    </div>
-  </div>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">DFS.txt</span>
-  </div>
+<div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> להריץ <bdi dir="ltr">DFS</bdi> ביד, לחשב לכל קודקוד את זמן הגילוי ואת זמן הסיום, ולסווג כל קשת: <bdi dir="ltr">tree, back, forward</bdi> או <bdi dir="ltr">cross</bdi>.</div>
+<h2>האלגוריתם</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הרעיון בקצרה</span></div>
+<div class="kbox-b">
+<p>נסמן כל קודקוד בצבע: לבן (טרם נסרק), אפור (בסריקה כעת), שחור (סריקה הסתיימה). בכל פעם שאנחנו מגלים קודקוד לבן, נכנסים אליו רקורסיבית — שזה אומר שעולים על כל השכנים שלו לפני שחוזרים. בסוף, סורקים אותו ל"שחור".</p>
+<p>בכל קודקוד שומרים שני זמנים: <span class="term">d[v]</span> (זמן הגילוי — נהיה אפור) ו-<span class="term">f[v]</span> (זמן הסיום — נהיה שחור).</p>
+</div>
+</div>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">DFS.txt</span>
+</div>
 <pre><code class="language-plaintext">DFS(Graph G):
     time = 0
     for each u in V:
@@ -278,402 +260,341 @@ VISIT(u):
 
 יעילות: Θ(n + m)
 </code></pre>
-
-  <h2>שני עקרונות תיאורטיים</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>עקרון הקינון (Parenthesis Theorem)</div>
-    <div class="box-body">
-      <p>לכל זוג קודקודים \(u, v\) מתקיים בדיוק <strong>אחד</strong> משלושת המקרים:</p>
-      <ol>
-        <li><strong>קינון:</strong> אחד מבני התוכן <span class="term">[d[u], f[u]]</span> או <span class="term">[d[v], f[v]]</span> מכיל לחלוטין את השני. אז אחד הוא צאצא של השני בעץ DFS.</li>
-        <li><strong>זרים:</strong> שני המרווחים זרים. אז אף אחד לא צאצא של השני.</li>
-        <li><strong>חיתוך חלקי</strong> — לא יכול לקרות. זוהי הטענה המעניינת.</li>
-      </ol>
-      <p>במילים אחרות: המרווחים \([d, f]\) מתנהגים כמו סוגריים — קינון או זרים, לעולם לא "(("יוצאים חוץ"))".</p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>עקרון המסלול הלבן (White Path Theorem)</div>
-    <div class="box-body">
-      <p>\(v\) הוא צאצא של \(u\) בעץ DFS <strong>אם״ם</strong> ברגע שבו \(u\) הופך אפור (<span class="term">d[u]</span>), קיים מסלול מ-\(u\) ל-\(v\) שעובר רק דרך קודקודים <em>לבנים</em>.</p>
-      <p><strong>למה זה חזק:</strong> זה משפט "אם״ם" — מאפשר להוכיח שתי טענות שונות: (1) אם יש מסלול לבן, אז יש צאצא; (2) אם הוא צאצא, אז היה מסלול לבן ברגע ההוא.</p>
-    </div>
-  </div>
-
-  <h2>סיווג קשתות בגרף מכוון</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>ארבעה סוגי קשתות</div>
-    <div class="box-body">
-      <p>כשמריצים DFS על גרף מכוון, כל קשת \((u,v)\in E\) נופלת לאחת מארבע קטגוריות לפי הצבע של \(v\) בזמן שאנחנו "מסתכלים" עליה מ-\(u\):</p>
-      <ol>
-        <li><strong>Tree edge (קשת עץ):</strong> \(v\) לבן. נכנסים אליו ב-VISIT, ומסמנים את הקשת כחלק מעץ ה-DFS. <em>סימן זיהוי: <span class="term">p[v] = u</span>.</em></li>
-        <li><strong>Back edge (קשת לאחור):</strong> \(v\) אפור. כלומר \(v\) הוא <em>אב קדמון</em> של \(u\) בעץ DFS, ועדיין בסטאק. <em>סימן זיהוי: <span class="term">d[v] &lt; d[u] &lt; f[u] &lt; f[v]</span> (v מכיל את u).</em></li>
-        <li><strong>Forward edge (קשת קדימה):</strong> \(v\) שחור, ו-\(v\) הוא צאצא של \(u\). <em>סימן זיהוי: <span class="term">d[u] &lt; d[v] &lt; f[v] &lt; f[u]</span> וגם \(v\) לא תינוק של \(u\) בעץ.</em></li>
-        <li><strong>Cross edge (קשת חוצה):</strong> \(v\) שחור, ו-\(v\) <em>לא</em> צאצא של \(u\). <em>סימן זיהוי: <span class="term">f[v] &lt; d[u]</span>.</em></li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>דוגמה — סיווג קשתות</div>
-    <div class="box-body">
-      <p>גרף מכוון עם 4 קודקודים: קשתות \(a\to b, b\to c, c\to a, b\to d, d\to a\).</p>
-      <p>נריץ DFS מ-\(a\), סדר שכנים: \(a\to b\to c\to a\to ...\to d\).</p>
-
-      <table>
-        <tr><th>קודקוד</th><th>d</th><th>f</th></tr>
-        <tr><td>a</td><td class="num">1</td><td class="num">8</td></tr>
-        <tr><td>b</td><td class="num">2</td><td class="num">7</td></tr>
-        <tr><td>c</td><td class="num">3</td><td class="num">4</td></tr>
-        <tr><td>d</td><td class="num">5</td><td class="num">6</td></tr>
-      </table>
-
-      <p><strong>סיווג הקשתות:</strong></p>
-      <ul>
-        <li>\(a\to b\): \(b\) לבן בעת הגילוי ← <strong>Tree</strong></li>
-        <li>\(b\to c\): \(c\) לבן ← <strong>Tree</strong></li>
-        <li>\(c\to a\): \(a\) אפור (עדיין בסטאק) ← <strong>Back</strong></li>
-        <li>\(b\to d\): \(d\) לבן ← <strong>Tree</strong></li>
-        <li>\(d\to a\): \(a\) אפור ← <strong>Back</strong></li>
-      </ul>
-
-      <p><strong>טענה חשובה:</strong> בגרף מכוון יש מעגל ⇔ DFS חושף לפחות קשת Back אחת. זה היסוד לאלגוריתם זיהוי מעגלים בפרק 6.</p>
-    </div>
-  </div>
-
-  <h2>דוגמת הרצה מפורטת — DFS על גרף מכוון</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>גרף ל-trace</div>
-    <div class="box-body">
-      <p>גרף עם 6 קודקודים \(\{a, b, c, d, e, f\}\) וקשתות מכוונות:</p>
-
-      <div style="text-align:center; margin: 12px 0;">
-        <svg viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-          <defs>
-            <marker id="arrow-dfs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-            </marker>
-          </defs>
-          <!-- Top row: a, b, e -->
-          <circle cx="80" cy="60" r="26" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
-          <text x="80" y="66" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#1d4ed8">a</text>
-          <text x="80" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#047857" font-weight="700">1/12</text>
-
-          <circle cx="240" cy="60" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="240" y="66" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">b</text>
-          <text x="240" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#047857" font-weight="700">2/7</text>
-
-          <circle cx="400" cy="60" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="400" y="66" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">e</text>
-          <text x="400" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#047857" font-weight="700">3/6</text>
-
-          <!-- Bottom row: c, d, f -->
-          <circle cx="80" cy="190" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="80" y="196" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">c</text>
-          <text x="80" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#047857" font-weight="700">9/10</text>
-
-          <circle cx="240" cy="190" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="240" y="196" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">d</text>
-          <text x="240" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#047857" font-weight="700">8/11</text>
-
-          <circle cx="400" cy="190" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="400" y="196" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">f</text>
-          <text x="400" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="12" fill="#047857" font-weight="700">4/5</text>
-
-          <!-- Edges -->
-          <!-- a→b -->
-          <line x1="106" y1="60" x2="214" y2="60" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-dfs)"/>
-          <text x="160" y="48" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1d4ed8">T</text>
-
-          <!-- b→e -->
-          <line x1="266" y1="60" x2="374" y2="60" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-dfs)"/>
-          <text x="320" y="48" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1d4ed8">T</text>
-
-          <!-- e→f -->
-          <line x1="400" y1="86" x2="400" y2="164" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-dfs)"/>
-          <text x="412" y="125" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1d4ed8">T</text>
-
-          <!-- f→b (back) -->
-          <path d="M 380 175 Q 270 180 245 86" stroke="#dc2626" stroke-width="2.5" fill="none" marker-end="url(#arrow-dfs)"/>
-          <text x="330" y="175" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#dc2626" font-weight="700">B</text>
-
-          <!-- a→d (tree) -->
-          <line x1="100" y1="80" x2="220" y2="172" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-dfs)"/>
-          <text x="155" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1d4ed8">T</text>
-
-          <!-- d→c (tree) -->
-          <line x1="214" y1="190" x2="106" y2="190" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-dfs)"/>
-          <text x="160" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1d4ed8">T</text>
-
-          <!-- d→f (cross) -->
-          <line x1="266" y1="190" x2="374" y2="190" stroke="#9333ea" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arrow-dfs)"/>
-          <text x="320" y="208" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#9333ea" font-weight="700">C</text>
-
-          <!-- a→e (forward) -->
-          <path d="M 102 42 Q 240 5 378 42" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5,3" fill="none" marker-end="url(#arrow-dfs)"/>
-          <text x="240" y="13" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#ea580c" font-weight="700">F</text>
-        </svg>
-      </div>
-
-      <p><strong>קשתות:</strong> \(a\to b, a\to d, a\to e, b\to e, e\to f, f\to b, d\to c, d\to f\)</p>
-      <p><strong>סדר הסריקה:</strong> מ-\(a\), ב-DFS לפי סדר אלפבתי של שכנים.</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>ניתוח הריצה (d[v]/f[v])</div>
-    <div class="box-body">
-      <table>
-        <tr><th>קודקוד</th><th>d[v]</th><th>f[v]</th></tr>
-        <tr><td>a</td><td class="num">1</td><td class="num">12</td></tr>
-        <tr><td>b</td><td class="num">2</td><td class="num">7</td></tr>
-        <tr><td>e</td><td class="num">3</td><td class="num">6</td></tr>
-        <tr><td>f</td><td class="num">4</td><td class="num">5</td></tr>
-        <tr><td>d</td><td class="num">8</td><td class="num">11</td></tr>
-        <tr><td>c</td><td class="num">9</td><td class="num">10</td></tr>
-      </table>
-
-      <p style="margin-top:8px;"><strong>סדר העיבוד:</strong> מתחיל ב-\(a\) (זמן 1). שכני \(a\) בסדר אלפבתי: \(b, d, e\). יורד ל-\(b\) (2), ואז \(e\) (3), ואז \(f\) (4). \(f\) רואה \(b\) אפור — קשת Back. חוזר אחורה: \(f\) מסיים (5), \(e\) (6), \(b\) (7). חוזר ל-\(a\). שכן הבא: \(d\) — יורד אליו ב-(8), שכניו c,f. \(c\) ראשון (9, 10). חוזר ל-\(d\): \(d\to f\) ל-\(f\) שחור — קשת Cross. \(d\) מסיים (11). חוזר ל-\(a\): שכן אחרון \(e\) שחור — קשת Forward. \(a\) מסיים (12).</p>
-
-      <p><strong>סיווג הקשתות:</strong></p>
-      <ul>
-        <li>\(a\to b, a\to d, b\to e, e\to f, d\to c\) — <strong>Tree (T)</strong></li>
-        <li>\(f\to b\) — <strong>Back (B)</strong>: \(b\) אפור בעת הסריקה. <span class="term">d[b]=2 &lt; d[f]=4 &lt; f[f]=5 &lt; f[b]=7</span> ✓ (קינון)</li>
-        <li>\(d\to f\) — <strong>Cross (C)</strong>: \(f\) שחור, ו-<span class="term">f[f]=5 &lt; d[d]=8</span> — סיים לפני שהתחלנו את \(d\), אז לא צאצא.</li>
-        <li>\(a\to e\) — <strong>Forward (F)</strong>: \(e\) שחור וצאצא של \(a\) (<span class="term">d[a]=1 &lt; d[e]=3 &lt; f[e]=6 &lt; f[a]=12</span>) — קינון.</li>
-      </ul>
-
-      <p><strong>מסקנה — יש מעגל?</strong> כן, יש קשת Back \(f\to b\). המעגל המתאים: \(b \to e \to f \to b\).</p>
-    </div>
-  </div>
-
-  <h2>DFS בגרף לא-מכוון</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>מה השתנה?</div>
-    <div class="box-body">
-      <p>בגרף לא-מכוון, אין הבדל בין קשת \(\{u,v\}\) מ-\(u\) ל-\(v\) או הפוך. לכן <strong>אין קשתות Forward או Cross</strong> — רק Tree ו-Back.</p>
-      <p>סימן זיהוי קל: בגרף לא-מכוון, יש מעגל אם״ם DFS מגלה לפחות קשת Back.</p>
-    </div>
-  </div>
-
-  <h2>תרגילים מהפרקטיקה</h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 1 · practice2 שאלה 2 — סיווג קשתות בריצה</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">DFS · edge classification</span>
-          <p>נתון גרף מכוון \(G = (V, E)\). כיצד אפשר לקבוע, בעת הרצת DFS, אם קשת \((u,v)\) שאנחנו מסתכלים עליה היא <strong>Tree / Back / Forward / Cross</strong>, על-פי <em>צבעו של v בלבד</em>?</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">תשובה</div>
-            <ul>
-              <li>\(v\) לבן ← <strong>Tree edge</strong> (תכף נסרוק את \(v\))</li>
-              <li>\(v\) אפור ← <strong>Back edge</strong> (\(v\) אב קדמון של \(u\) וב-stack)</li>
-              <li>\(v\) שחור ← <strong>Forward או Cross</strong> — נבחין ביניהן רק עם זמני \(d, f\):
+<h2>שני עקרונות תיאורטיים</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>עקרון הקינון (Parenthesis Theorem)</span></div>
+<div class="kbox-b">
+<p>לכל זוג קודקודים \(u, v\) מתקיים בדיוק <strong>אחד</strong> משלושת המקרים:</p>
+<ol>
+<li><strong>קינון:</strong> אחד מבני התוכן <span class="term">[d[u], f[u]]</span> או <span class="term">[d[v], f[v]]</span> מכיל לחלוטין את השני. אז אחד הוא צאצא של השני בעץ DFS.</li>
+<li><strong>זרים:</strong> שני המרווחים זרים. אז אף אחד לא צאצא של השני.</li>
+<li><strong>חיתוך חלקי</strong> — לא יכול לקרות. זוהי הטענה המעניינת.</li>
+</ol>
+<p>במילים אחרות: המרווחים \([d, f]\) מתנהגים כמו סוגריים — קינון או זרים, לעולם לא "(("יוצאים חוץ"))".</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>עקרון המסלול הלבן (White Path Theorem)</span></div>
+<div class="kbox-b">
+<p>\(v\) הוא צאצא של \(u\) בעץ DFS <strong>אם״ם</strong> ברגע שבו \(u\) הופך אפור (<span class="term">d[u]</span>), קיים מסלול מ-\(u\) ל-\(v\) שעובר רק דרך קודקודים <em>לבנים</em>.</p>
+<p><strong>למה זה חזק:</strong> זה משפט "אם״ם" — מאפשר להוכיח שתי טענות שונות: (1) אם יש מסלול לבן, אז יש צאצא; (2) אם הוא צאצא, אז היה מסלול לבן ברגע ההוא.</p>
+</div>
+</div>
+<h2>סיווג קשתות בגרף מכוון</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>ארבעה סוגי קשתות</span></div>
+<div class="kbox-b">
+<p>כשמריצים DFS על גרף מכוון, כל קשת \((u,v)\in E\) נופלת לאחת מארבע קטגוריות לפי הצבע של \(v\) בזמן שאנחנו "מסתכלים" עליה מ-\(u\):</p>
+<ol>
+<li><strong>Tree edge (קשת עץ):</strong> \(v\) לבן. נכנסים אליו ב-VISIT, ומסמנים את הקשת כחלק מעץ ה-DFS. <em>סימן זיהוי: <span class="term">p[v] = u</span>.</em></li>
+<li><strong>Back edge (קשת לאחור):</strong> \(v\) אפור. כלומר \(v\) הוא <em>אב קדמון</em> של \(u\) בעץ DFS, ועדיין בסטאק. <em>סימן זיהוי: <span class="term">d[v] &lt; d[u] &lt; f[u] &lt; f[v]</span> (v מכיל את u).</em></li>
+<li><strong>Forward edge (קשת קדימה):</strong> \(v\) שחור, ו-\(v\) הוא צאצא של \(u\). <em>סימן זיהוי: <span class="term">d[u] &lt; d[v] &lt; f[v] &lt; f[u]</span> וגם \(v\) לא תינוק של \(u\) בעץ.</em></li>
+<li><strong>Cross edge (קשת חוצה):</strong> \(v\) שחור, ו-\(v\) <em>לא</em> צאצא של \(u\). <em>סימן זיהוי: <span class="term">f[v] &lt; d[u]</span>.</em></li>
+</ol>
+</div>
+</div>
+<div class="kbox example">
+<div class="kbox-h"><span>דוגמה — סיווג קשתות</span></div>
+<div class="kbox-b">
+<p>גרף מכוון עם 4 קודקודים: קשתות \(a\to b, b\to c, c\to a, b\to d, d\to a\).</p>
+<p>נריץ DFS מ-\(a\), סדר שכנים: \(a\to b\to c\to a\to ...\to d\).</p>
+<table>
+<tr><th>קודקוד</th><th>d</th><th>f</th></tr>
+<tr><td>a</td><td class="num">1</td><td class="num">8</td></tr>
+<tr><td>b</td><td class="num">2</td><td class="num">7</td></tr>
+<tr><td>c</td><td class="num">3</td><td class="num">4</td></tr>
+<tr><td>d</td><td class="num">5</td><td class="num">6</td></tr>
+</table>
+<p><strong>סיווג הקשתות:</strong></p>
+<ul>
+<li>\(a\to b\): \(b\) לבן בעת הגילוי ← <strong>Tree</strong></li>
+<li>\(b\to c\): \(c\) לבן ← <strong>Tree</strong></li>
+<li>\(c\to a\): \(a\) אפור (עדיין בסטאק) ← <strong>Back</strong></li>
+<li>\(b\to d\): \(d\) לבן ← <strong>Tree</strong></li>
+<li>\(d\to a\): \(a\) אפור ← <strong>Back</strong></li>
+</ul>
+<p><strong>טענה חשובה:</strong> בגרף מכוון יש מעגל ⇔ DFS חושף לפחות קשת Back אחת. זה היסוד לאלגוריתם זיהוי מעגלים בפרק 6.</p>
+</div>
+</div>
+<h2>דוגמת הרצה מפורטת — DFS על גרף מכוון</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>גרף ל-trace</span></div>
+<div class="kbox-b">
+<p>גרף עם 6 קודקודים \(\{a, b, c, d, e, f\}\) וקשתות מכוונות:</p>
+<div style="text-align:center; margin: 12px 0;">
+<svg style="max-width:100%;height:auto;" viewbox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-dfs" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"></path>
+</marker>
+</defs>
+<!-- Top row: a, b, e -->
+<circle cx="80" cy="60" fill="#fff" r="26" stroke="#1d4ed8" stroke-width="2.5"></circle>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="66">a</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="80" y="22">1/12</text>
+<circle cx="240" cy="60" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="66">b</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="240" y="22">2/7</text>
+<circle cx="400" cy="60" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="400" y="66">e</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="400" y="22">3/6</text>
+<!-- Bottom row: c, d, f -->
+<circle cx="80" cy="190" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="196">c</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="80" y="232">9/10</text>
+<circle cx="240" cy="190" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="196">d</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="240" y="232">8/11</text>
+<circle cx="400" cy="190" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="400" y="196">f</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="400" y="232">4/5</text>
+<!-- Edges -->
+<!-- a→b -->
+<line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="106" x2="214" y1="60" y2="60"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="160" y="48">T</text>
+<!-- b→e -->
+<line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="266" x2="374" y1="60" y2="60"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="320" y="48">T</text>
+<!-- e→f -->
+<line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="400" x2="400" y1="86" y2="164"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="412" y="125">T</text>
+<!-- f→b (back) -->
+<path d="M 380 175 Q 270 180 245 86" fill="none" marker-end="url(#arrow-dfs)" stroke="#dc2626" stroke-width="2.5"></path>
+<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="330" y="175">B</text>
+<!-- a→d (tree) -->
+<line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="100" x2="220" y1="80" y2="172"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="155" y="135">T</text>
+<!-- d→c (tree) -->
+<line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="214" x2="106" y1="190" y2="190"></line>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="160" y="208">T</text>
+<!-- d→f (cross) -->
+<line marker-end="url(#arrow-dfs)" stroke="#9333ea" stroke-dasharray="5,3" stroke-width="2.5" x1="266" x2="374" y1="190" y2="190"></line>
+<text fill="#9333ea" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="320" y="208">C</text>
+<!-- a→e (forward) -->
+<path d="M 102 42 Q 240 5 378 42" fill="none" marker-end="url(#arrow-dfs)" stroke="#ea580c" stroke-dasharray="5,3" stroke-width="2.5"></path>
+<text fill="#ea580c" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="13">F</text>
+</svg>
+</div>
+<p><strong>קשתות:</strong> \(a\to b, a\to d, a\to e, b\to e, e\to f, f\to b, d\to c, d\to f\)</p>
+<p><strong>סדר הסריקה:</strong> מ-\(a\), ב-DFS לפי סדר אלפבתי של שכנים.</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>ניתוח הריצה (d[v]/f[v])</span></div>
+<div class="kbox-b">
+<table>
+<tr><th>קודקוד</th><th>d[v]</th><th>f[v]</th></tr>
+<tr><td>a</td><td class="num">1</td><td class="num">12</td></tr>
+<tr><td>b</td><td class="num">2</td><td class="num">7</td></tr>
+<tr><td>e</td><td class="num">3</td><td class="num">6</td></tr>
+<tr><td>f</td><td class="num">4</td><td class="num">5</td></tr>
+<tr><td>d</td><td class="num">8</td><td class="num">11</td></tr>
+<tr><td>c</td><td class="num">9</td><td class="num">10</td></tr>
+</table>
+<p style="margin-top:8px;"><strong>סדר העיבוד:</strong> מתחיל ב-\(a\) (זמן 1). שכני \(a\) בסדר אלפבתי: \(b, d, e\). יורד ל-\(b\) (2), ואז \(e\) (3), ואז \(f\) (4). \(f\) רואה \(b\) אפור — קשת Back. חוזר אחורה: \(f\) מסיים (5), \(e\) (6), \(b\) (7). חוזר ל-\(a\). שכן הבא: \(d\) — יורד אליו ב-(8), שכניו c,f. \(c\) ראשון (9, 10). חוזר ל-\(d\): \(d\to f\) ל-\(f\) שחור — קשת Cross. \(d\) מסיים (11). חוזר ל-\(a\): שכן אחרון \(e\) שחור — קשת Forward. \(a\) מסיים (12).</p>
+<p><strong>סיווג הקשתות:</strong></p>
+<ul>
+<li>\(a\to b, a\to d, b\to e, e\to f, d\to c\) — <strong>Tree (T)</strong></li>
+<li>\(f\to b\) — <strong>Back (B)</strong>: \(b\) אפור בעת הסריקה. <span class="term">d[b]=2 &lt; d[f]=4 &lt; f[f]=5 &lt; f[b]=7</span> ✓ (קינון)</li>
+<li>\(d\to f\) — <strong>Cross (C)</strong>: \(f\) שחור, ו-<span class="term">f[f]=5 &lt; d[d]=8</span> — סיים לפני שהתחלנו את \(d\), אז לא צאצא.</li>
+<li>\(a\to e\) — <strong>Forward (F)</strong>: \(e\) שחור וצאצא של \(a\) (<span class="term">d[a]=1 &lt; d[e]=3 &lt; f[e]=6 &lt; f[a]=12</span>) — קינון.</li>
+</ul>
+<p><strong>מסקנה — יש מעגל?</strong> כן, יש קשת Back \(f\to b\). המעגל המתאים: \(b \to e \to f \to b\).</p>
+</div>
+</div>
+<h2>DFS בגרף לא-מכוון</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>מה השתנה?</span></div>
+<div class="kbox-b">
+<p>בגרף לא-מכוון, אין הבדל בין קשת \(\{u,v\}\) מ-\(u\) ל-\(v\) או הפוך. לכן <strong>אין קשתות Forward או Cross</strong> — רק Tree ו-Back.</p>
+<p>סימן זיהוי קל: בגרף לא-מכוון, יש מעגל אם״ם DFS מגלה לפחות קשת Back.</p>
+</div>
+</div>
+<h2>תרגילים</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1 · סיווג קשתות בריצה</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">DFS · edge classification</span>
+<p>נתון גרף מכוון \(G = (V, E)\). כיצד אפשר לקבוע, בעת הרצת DFS, אם קשת \((u,v)\) שאנחנו מסתכלים עליה היא <strong>Tree / Back / Forward / Cross</strong>, על-פי <em>צבעו של v בלבד</em>?</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">תשובה</div>
+<ul>
+<li>\(v\) לבן ← <strong>Tree edge</strong> (תכף נסרוק את \(v\))</li>
+<li>\(v\) אפור ← <strong>Back edge</strong> (\(v\) אב קדמון של \(u\) וב-stack)</li>
+<li>\(v\) שחור ← <strong>Forward או Cross</strong> — נבחין ביניהן רק עם זמני \(d, f\):
                 <ul>
-                  <li>אם <span class="term">d[u] &lt; d[v]</span> → Forward (\(v\) צאצא)</li>
-                  <li>אם <span class="term">d[u] &gt; d[v]</span> → Cross</li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-
-          <div class="final-answer">
+<li>אם <span class="term">d[u] &lt; d[v]</span> → Forward (\(v\) צאצא)</li>
+<li>אם <span class="term">d[u] &gt; d[v]</span> → Cross</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="final-answer">
             צבע \(v\) מבחין בין שלוש קטגוריות (Tree, Back, "שחור"). בתוך "שחור" מבחינים בין Forward ל-Cross על-פי השוואת זמני הגילוי.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 2 · practice2 שאלה 3 — DFS על קליקות ומעגלים</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">DFS · structural properties</span>
-          <p><strong>(א) קליקה בגרף לא-מכוון:</strong> תהי \(K \subseteq V\) קליקה (כל זוג קודקודים שכנים). הוכח/הפרך:</p>
-          <ul>
-            <li><strong>טענה 1:</strong> כל קודקודי \(K\) יופיעו על אותו <em>מסלול</em> בעץ DFS.</li>
-            <li><strong>טענה 2:</strong> כל קודקודי \(K\) יופיעו <em>זה אחר זה</em> ברצף על המסלול.</li>
-          </ul>
-          <p><strong>(ב) מעגל פשוט \(C\) בגרף מכוון:</strong></p>
-          <ul>
-            <li><strong>טענה 1:</strong> כל קודקודי \(C\) יופיעו על מסלול מכוון אחד בעץ DFS.</li>
-            <li><strong>טענה 2:</strong> כל קודקודי \(C\) יופיעו זה אחר זה על מסלול כנ"ל.</li>
-          </ul>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף א, טענה 1 — נכונה</div>
-            <p>ב-DFS על גרף לא-מכוון יש רק קשתות עץ ו-Back. נניח בשלילה ש-\(u, v \in K\) בשני תת-עצים שונים (אף אחד לא אב קדמון של השני).</p>
-            <p>הקשת \(\{u, v\}\) קיימת (כי \(K\) קליקה). היא לא קשת עץ (הם בשני תת-עצים) ולא Back (אף אחד לא אב קדמון). אז Cross — סתירה, כי בלא-מכוון אין Cross. ∎</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף א, טענה 2 — לא נכונה</div>
-            <p><strong>דוגמה נגדית:</strong> 4 קודקודים \(a, b, c, d\) שבהם \(\{a, b, c\}\) קליקה (כל הזוגות מחוברים), ויש קודקוד \(d\) שמחובר רק ל-\(a\).</p>
-            <p>סדר סריקה: התחל מ-\(a\). שכניו לפי סדר: \(b, c, d\). רד ל-\(b\), ואז ל-\(c\) (דרך הקליקה). חזור ל-\(a\), רד ל-\(d\).</p>
-            <p>מסלול בעץ: \(a \to b \to c\) ובהמשך \(a \to d\). כל קליקה \(K = \{a, b, c\}\) על מסלול אחד (\(a\to b\to c\)) — טענה 1 נכונה. אבל אם בודקים קליקה \(\{a, c, d\}\) — לא קליקה, אז זה לא רלוונטי.</p>
-            <p><strong>דוגמה נכונה יותר:</strong> 4 קודקודים \(u, v, w, x\) ב-\(K = \{u, v, w\}\) (קליקה). הוסף קודקוד \(x\) שמחובר ל-\(v\) בלבד (לא לקליקה). סדר: <span class="term">u → v → x → (חזור) → w</span>. אז מסלול בעץ: \(u \to v \to x\). אבל \(w\) לא ברצף — הוא צאצא של \(u\) דרך מסלול אחר. נחוצה ריצה ספציפית.</p>
-            <p><em>הרעיון:</em> אם DFS "יוצא" מהקליקה לקודקוד אחר באמצע, יחזור — אבל קודקודי הקליקה לא יהיו ברצף.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב, טענה 1 — לא נכונה</div>
-            <p><strong>דוגמה נגדית:</strong> 3 קודקודים \(u, v, w\), קשתות \(w\to u, w\to v, u\to v, v\to u\) (יש מעגל \(u \to v \to u\)).</p>
-            <p>אם \(w\) נסרק ראשון ושכן ראשון הוא \(u\): עץ DFS הוא \(w \to u \to v\). הקשת \(v\to u\) היא Back.</p>
-            <p>אבל מעגל באורך גדול יותר (\(w \to u \to v \to w\)) — אם \(u, v\) אחים תחת \(w\) ולא צאצאי-צאצא, אז הם לא על מסלול אחד.</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2 · DFS על קליקות ומעגלים</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">DFS · structural properties</span>
+<p><strong>(א) קליקה בגרף לא-מכוון:</strong> תהי \(K \subseteq V\) קליקה (כל זוג קודקודים שכנים). הוכח/הפרך:</p>
+<ul>
+<li><strong>טענה 1:</strong> כל קודקודי \(K\) יופיעו על אותו <em>מסלול</em> בעץ DFS.</li>
+<li><strong>טענה 2:</strong> כל קודקודי \(K\) יופיעו <em>זה אחר זה</em> ברצף על המסלול.</li>
+</ul>
+<p><strong>(ב) מעגל פשוט \(C\) בגרף מכוון:</strong></p>
+<ul>
+<li><strong>טענה 1:</strong> כל קודקודי \(C\) יופיעו על מסלול מכוון אחד בעץ DFS.</li>
+<li><strong>טענה 2:</strong> כל קודקודי \(C\) יופיעו זה אחר זה על מסלול כנ"ל.</li>
+</ul>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף א, טענה 1 — נכונה</div>
+<p>ב-DFS על גרף לא-מכוון יש רק קשתות עץ ו-Back. נניח בשלילה ש-\(u, v \in K\) בשני תת-עצים שונים (אף אחד לא אב קדמון של השני).</p>
+<p>הקשת \(\{u, v\}\) קיימת (כי \(K\) קליקה). היא לא קשת עץ (הם בשני תת-עצים) ולא Back (אף אחד לא אב קדמון). אז Cross — סתירה, כי בלא-מכוון אין Cross. ∎</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף א, טענה 2 — לא נכונה</div>
+<p><strong>דוגמה נגדית:</strong> 4 קודקודים \(a, b, c, d\) שבהם \(\{a, b, c\}\) קליקה (כל הזוגות מחוברים), ויש קודקוד \(d\) שמחובר רק ל-\(a\).</p>
+<p>סדר סריקה: התחל מ-\(a\). שכניו לפי סדר: \(b, c, d\). רד ל-\(b\), ואז ל-\(c\) (דרך הקליקה). חזור ל-\(a\), רד ל-\(d\).</p>
+<p>מסלול בעץ: \(a \to b \to c\) ובהמשך \(a \to d\). כל קליקה \(K = \{a, b, c\}\) על מסלול אחד (\(a\to b\to c\)) — טענה 1 נכונה. אבל אם בודקים קליקה \(\{a, c, d\}\) — לא קליקה, אז זה לא רלוונטי.</p>
+<p><strong>דוגמה נכונה יותר:</strong> 4 קודקודים \(u, v, w, x\) ב-\(K = \{u, v, w\}\) (קליקה). הוסף קודקוד \(x\) שמחובר ל-\(v\) בלבד (לא לקליקה). סדר: <span class="term">u → v → x → (חזור) → w</span>. אז מסלול בעץ: \(u \to v \to x\). אבל \(w\) לא ברצף — הוא צאצא של \(u\) דרך מסלול אחר. נחוצה ריצה ספציפית.</p>
+<p><em>הרעיון:</em> אם DFS "יוצא" מהקליקה לקודקוד אחר באמצע, יחזור — אבל קודקודי הקליקה לא יהיו ברצף.</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב, טענה 1 — לא נכונה</div>
+<p><strong>דוגמה נגדית:</strong> 3 קודקודים \(u, v, w\), קשתות \(w\to u, w\to v, u\to v, v\to u\) (יש מעגל \(u \to v \to u\)).</p>
+<p>אם \(w\) נסרק ראשון ושכן ראשון הוא \(u\): עץ DFS הוא \(w \to u \to v\). הקשת \(v\to u\) היא Back.</p>
+<p>אבל מעגל באורך גדול יותר (\(w \to u \to v \to w\)) — אם \(u, v\) אחים תחת \(w\) ולא צאצאי-צאצא, אז הם לא על מסלול אחד.</p>
+</div>
+<div class="final-answer">
             סעיף א טענה 1 נכונה (קליקה גוררת מסלול אחד בעץ); סעיף א טענה 2 וסעיף ב שתי הטענות — לא נכונות עם דוגמאות נגדיות.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 3 · practice2, שאלה 1 — מידול בעיית "המספר הסודי" כגרף</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">DFS · graph modeling</span>
-          <p>בעיית "המספר הסודי": ניחוש מספר סודי בעל \(n\) ספרות שונות מתוך \(\{1, ..., k\}\). אחרי כל ניחוש מקבלים משוב. <strong>אסטרטגיה DFS:</strong> מודלל כסריקת DFS על גרף מסוים. הגדר ונתח:</p>
-          <ol>
-            <li>הגדר את הגרף — מכוון/לא מכוון? קודקודים? קשתות?</li>
-            <li>עבור \(n=2, k=4\): מספר קודקודים, דרגות, מספר קשתות.</li>
-            <li>הכללה: בטא את כל הנ"ל כפונקציה של \(n, k\).</li>
-          </ol>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">שלב 1 · הגדרת הגרף</div>
-            <p>גרף <strong>לא-מכוון</strong> \(G = (V, E)\):</p>
-            <ul>
-              <li>\(V\) = כל המחרוזות באורך \(n\) בעלות ספרות שונות מ-\(\{1, ..., k\}\)</li>
-              <li><span class="term">E = {{u, v} : u, v נבדלות בספרה אחת בדיוק}</span></li>
-            </ul>
-            <p>כל קודקוד מייצג <em>פתרון אפשרי</em>. הקשתות מאפשרות "צעד" בין פתרונות סמוכים בריצת ה-DFS.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · הדוגמה n=2, k=4</div>
-            <ul>
-              <li><strong>קודקודים:</strong> כל הזוגות מ-{1,2,3,4} עם ספרות שונות = \(4 \cdot 3 = 12\) קודקודים.</li>
-              <li><strong>דרגה של כל קודקוד:</strong> 4 (אפשר לשנות כל ספרה לאחת מ-2 אחרות, כפול 2 ספרות = 4 שכנים).</li>
-              <li><strong>קשתות:</strong> \(|E| = (4 \cdot 12) / 2 = 24\) (לפי "המתנה" — סכום דרגות חלקי 2).</li>
-            </ul>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 3 · הכללה</div>
-            <p>בטא קומבינטורית:</p>
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 3 · מידול בעיית "המספר הסודי" כגרף</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">DFS · graph modeling</span>
+<p>בעיית "המספר הסודי": ניחוש מספר סודי בעל \(n\) ספרות שונות מתוך \(\{1, ..., k\}\). אחרי כל ניחוש מקבלים משוב. <strong>אסטרטגיה DFS:</strong> מודלל כסריקת DFS על גרף מסוים. הגדר ונתח:</p>
+<ol>
+<li>הגדר את הגרף — מכוון/לא מכוון? קודקודים? קשתות?</li>
+<li>עבור \(n=2, k=4\): מספר קודקודים, דרגות, מספר קשתות.</li>
+<li>הכללה: בטא את כל הנ"ל כפונקציה של \(n, k\).</li>
+</ol>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">שלב 1 · הגדרת הגרף</div>
+<p>גרף <strong>לא-מכוון</strong> \(G = (V, E)\):</p>
+<ul>
+<li>\(V\) = כל המחרוזות באורך \(n\) בעלות ספרות שונות מ-\(\{1, ..., k\}\)</li>
+<li><span class="term">E = {{u, v} : u, v נבדלות בספרה אחת בדיוק}</span></li>
+</ul>
+<p>כל קודקוד מייצג <em>פתרון אפשרי</em>. הקשתות מאפשרות "צעד" בין פתרונות סמוכים בריצת ה-DFS.</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 2 · הדוגמה n=2, k=4</div>
+<ul>
+<li><strong>קודקודים:</strong> כל הזוגות מ-{1,2,3,4} עם ספרות שונות = \(4 \cdot 3 = 12\) קודקודים.</li>
+<li><strong>דרגה של כל קודקוד:</strong> 4 (אפשר לשנות כל ספרה לאחת מ-2 אחרות, כפול 2 ספרות = 4 שכנים).</li>
+<li><strong>קשתות:</strong> \(|E| = (4 \cdot 12) / 2 = 24\) (לפי "המתנה" — סכום דרגות חלקי 2).</li>
+</ul>
+</div>
+<div class="step">
+<div class="step-label">שלב 3 · הכללה</div>
+<p>בטא קומבינטורית:</p>
             $$|V| = k(k-1)(k-2)\cdots(k-n+1) = \frac{k!}{(k-n)!}$$
             <p><strong>דרגה:</strong> כל אחת מ-\(n\) הספרות אפשר להחליף בכל אחת מ-\((k - n)\) ספרות שלא בשימוש. סה״כ:</p>
             $$\deg(v) = n(k-n)$$
             <p><strong>קשתות:</strong></p>
             $$|E| = \frac{|V| \cdot \deg(v)}{2} = \frac{n(k-n) \cdot k!}{2 \cdot (k-n)!}$$
           </div>
-
-          <div class="final-answer">
+<div class="final-answer">
             הבעיה הופכת לסריקת DFS על גרף סדור. כל "ניחוש" = קודקוד חדש, כל משוב מצמצם את האפשרויות לתת-עץ הרלוונטי. סיבוכיות החיפוש: \(O(|V| + |E|) = O(n \cdot k!/(k-n)!)\) במקרה הגרוע.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 4 · practice2, שאלה 4 — מחיקת תיקייה במערכת קבצים</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">DFS · tree application</span>
-          <p>מערכת קבצים: תיקייה ראשית, תיקיות יכולות להכיל תיקיות/קבצים, קבצים הם עלים. מחיקת תיקייה חייבת למחוק קודם את כל תכולתה. כתוב אלגוריתם <span class="term">O(|תיקיות + קבצים|)</span>.</p>
-          <ol>
-            <li>תאר את מערכת הקבצים כגרף.</li>
-            <li>כתוב אלגוריתם מחיקה רקורסיבי.</li>
-            <li>הוכח נכונות.</li>
-          </ol>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">שלב 1 · מידול</div>
-            <p>גרף <strong>מכוון</strong>:</p>
-            <ul>
-              <li>קודקודים = תיקיות + קבצים</li>
-              <li>קשת \((f, f')\) אם״ם תיקייה \(f\) מכילה את \(f'\) ישירות</li>
-            </ul>
-            <p><strong>תכונה:</strong> המבנה הוא <em>עץ מכוון</em> — שורש = תיקייה ראשית. לכל קודקוד אחר דרגת כניסה = 1.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · האלגוריתם</div>
-            <pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">DELETE(node f):
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 4 · מחיקת תיקייה במערכת קבצים</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">DFS · tree application</span>
+<p>מערכת קבצים: תיקייה ראשית, תיקיות יכולות להכיל תיקיות/קבצים, קבצים הם עלים. מחיקת תיקייה חייבת למחוק קודם את כל תכולתה. כתוב אלגוריתם <span class="term">O(|תיקיות + קבצים|)</span>.</p>
+<ol>
+<li>תאר את מערכת הקבצים כגרף.</li>
+<li>כתוב אלגוריתם מחיקה רקורסיבי.</li>
+<li>הוכח נכונות.</li>
+</ol>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">שלב 1 · מידול</div>
+<p>גרף <strong>מכוון</strong>:</p>
+<ul>
+<li>קודקודים = תיקיות + קבצים</li>
+<li>קשת \((f, f')\) אם״ם תיקייה \(f\) מכילה את \(f'\) ישירות</li>
+</ul>
+<p><strong>תכונה:</strong> המבנה הוא <em>עץ מכוון</em> — שורש = תיקייה ראשית. לכל קודקוד אחר דרגת כניסה = 1.</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 2 · האלגוריתם</div>
+<pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">DELETE(node f):
     for each f' contained in f:
         DELETE(f')
     delete f</code></pre>
-            <p>זה DFS פוסט-אורדר: רק אחרי שכל הצאצאים נמחקו, מוחקים את האב.</p>
-            <p><strong>הערה:</strong> כיוון שהגרף עץ, אין צורך במערך צבעים — לכל קודקוד יש דרגת כניסה 1, אז כל קודקוד מבוקר פעם אחת בדיוק.</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 3 · נכונות + סיבוכיות</div>
-            <p><strong>נכונות:</strong> באינדוקציה על עומק תת-העץ. בסיס: עלה (קובץ) — נמחק ישירות. ✓ צעד: ב-DELETE על תיקייה, מהנחת האינדוקציה כל תת-העצים נמחקו לפני שמגיעים ל-<span class="term">delete f</span>. ✓</p>
-            <p><strong>סיבוכיות:</strong> כל קודקוד מבוקר פעם אחת. עבודה לכל קודקוד היא \(O(\deg )\). סה״כ:</p>
+<p>זה DFS פוסט-אורדר: רק אחרי שכל הצאצאים נמחקו, מוחקים את האב.</p>
+<p><strong>הערה:</strong> כיוון שהגרף עץ, אין צורך במערך צבעים — לכל קודקוד יש דרגת כניסה 1, אז כל קודקוד מבוקר פעם אחת בדיוק.</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 3 · נכונות + סיבוכיות</div>
+<p><strong>נכונות:</strong> באינדוקציה על עומק תת-העץ. בסיס: עלה (קובץ) — נמחק ישירות. ✓ צעד: ב-DELETE על תיקייה, מהנחת האינדוקציה כל תת-העצים נמחקו לפני שמגיעים ל-<span class="term">delete f</span>. ✓</p>
+<p><strong>סיבוכיות:</strong> כל קודקוד מבוקר פעם אחת. עבודה לכל קודקוד היא \(O(\deg )\). סה״כ:</p>
             $$\sum_v O(\deg(v)) = O(|V| + |E|) = O(|V|)$$
             <p>(בעץ, \(|E| = |V| - 1\).)</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+<div class="final-answer">
             דוגמה קלה ליישום DFS פוסט-אורדר על עץ — דומה לחישוב גובה עץ, סכום צמתים, וכל מה שדורש "עיבוד הילדים לפני האב".
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <h2>מה לזכור למבחן</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>סיכום DFS</div>
-    <div class="box-body">
-      <ul>
-        <li><strong>סיבוכיות:</strong> \(\Theta (n+m)\) תמיד.</li>
-        <li><strong>שני זמנים:</strong> <span class="term">d[v]</span> בגילוי, <span class="term">f[v]</span> בסיום.</li>
-        <li><strong>סיווג קשתות בגרף מכוון:</strong> Tree, Back, Forward, Cross. בגרף לא-מכוון: רק Tree ו-Back.</li>
-        <li><strong>עקרון הקינון:</strong> שני מרווחי \([d, f]\) או מקוננים או זרים — בלי חיתוך חלקי.</li>
-        <li><strong>עקרון המסלול הלבן:</strong> \(v\) צאצא של \(u\) ⇔ בזמן <span class="term">d[u]</span> יש מסלול לבן \(u\to v\).</li>
-        <li><strong>זיהוי מעגל:</strong> יש מעגל ⇔ יש Back edge.</li>
-      </ul>
-    </div>
-  </div>
+</div>
+</div>
+</div>
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>סיכום DFS</span></div>
+<div class="kbox-b">
+<ul>
+<li><strong>סיבוכיות:</strong> \(\Theta (n+m)\) תמיד.</li>
+<li><strong>שני זמנים:</strong> <span class="term">d[v]</span> בגילוי, <span class="term">f[v]</span> בסיום.</li>
+<li><strong>סיווג קשתות בגרף מכוון:</strong> Tree, Back, Forward, Cross. בגרף לא-מכוון: רק Tree ו-Back.</li>
+<li><strong>עקרון הקינון:</strong> שני מרווחי \([d, f]\) או מקוננים או זרים — בלי חיתוך חלקי.</li>
+<li><strong>עקרון המסלול הלבן:</strong> \(v\) צאצא של \(u\) ⇔ בזמן <span class="term">d[u]</span> יש מסלול לבן \(u\to v\).</li>
+<li><strong>זיהוי מעגל:</strong> יש מעגל ⇔ יש Back edge.</li>
+</ul>
+</div>
+</div>
 </main>
 </div>
 </body>

@@ -179,116 +179,91 @@
 
 <main>
 <span class="page-eyebrow">פרק 10 · אופטימיזציה ברשתות</span>
-  <h1 class="page-title">עצים פורשים<br>מינימליים · MST ·</h1>
-  <p class="page-subtitle">משפט הקשת הבטוחה, אלגוריתמי Prim ו-Kruskal, ומבני נתונים Union-Find לייצוג רכיבי קשירות.</p>
+<h1 class="page-title">עצים פורשים מינימליים: <bdi dir="ltr">Prim</bdi> ו-<bdi dir="ltr">Kruskal</bdi></h1>
+<p class="hook">איך מחברים את כל הקודקודים במחיר הכולל הנמוך ביותר.</p><p class="klead"><strong>עץ פורש מינימלי</strong> (<bdi dir="ltr">MST</bdi>) מחבר את כל הקודקודים, בלי מעגלים, במשקל הקטן ביותר. לפי <strong>משפט הקשת הבטוחה</strong>, הקשת הקלה ביותר שחוצה חתך תמיד מתאימה. <strong><bdi dir="ltr">Prim</bdi></strong> מגדיל עץ אחד קודקוד אחרי קודקוד, ו-<strong><bdi dir="ltr">Kruskal</bdi></strong> מוסיף קשתות מהקלה לכבדה.</p>
+<div style="text-align:center; margin: 18px 0 8px;">
+<svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
+<!-- Graph with MST edges highlighted in green, non-MST edges in light gray -->
+<!-- Vertices -->
+<circle cx="100" cy="40" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="100" y="44">a</text>
+<circle cx="240" cy="20" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="24">b</text>
+<circle cx="380" cy="40" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="380" y="44">c</text>
+<circle cx="100" cy="110" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="100" y="114">d</text>
+<circle cx="240" cy="120" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="124">e</text>
+<circle cx="380" cy="110" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="380" y="114">f</text>
+<!-- Non-MST edges (gray, thin, dashed) -->
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="116" x2="364" y1="40" y2="40"></line>
+<text fill="#94a3b8" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="240" y="48">9</text>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="100" x2="100" y1="56" y2="94"></line>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="380" x2="380" y1="56" y2="94"></line>
+<!-- MST edges (green, thick) -->
+<line stroke="#047857" stroke-width="3" x1="113" x2="226" y1="48" y2="28"></line>
+<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="160" y="34">2</text>
+<line stroke="#047857" stroke-width="3" x1="254" x2="367" y1="28" y2="48"></line>
+<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="318" y="34">3</text>
+<line stroke="#047857" stroke-width="3" x1="113" x2="224" y1="118" y2="120"></line>
+<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="160" y="135">1</text>
+<line stroke="#047857" stroke-width="3" x1="256" x2="367" y1="120" y2="118"></line>
+<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="318" y="135">4</text>
+<line stroke="#047857" stroke-width="3" x1="246" x2="246" y1="36" y2="104"></line>
+<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" x="258" y="74">5</text>
+<text fill="#047857" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="430" y="35">MST</text>
+<text fill="#475569" font-family="Assistant" font-size="9" text-anchor="middle" x="430" y="50">סכום=15</text>
+</svg>
+</div>
 
-  <div style="text-align:center; margin: 18px 0 8px;">
-    <svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;max-width:480px;">
-      <!-- Graph with MST edges highlighted in green, non-MST edges in light gray -->
-      <!-- Vertices -->
-      <circle cx="100" cy="40" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="100" y="44" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">a</text>
-      <circle cx="240" cy="20" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="240" y="24" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">b</text>
-      <circle cx="380" cy="40" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="380" y="44" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">c</text>
-      <circle cx="100" cy="110" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="100" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">d</text>
-      <circle cx="240" cy="120" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="240" y="124" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">e</text>
-      <circle cx="380" cy="110" r="16" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="380" y="114" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700">f</text>
-
-      <!-- Non-MST edges (gray, thin, dashed) -->
-      <line x1="116" y1="40" x2="364" y2="40" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-      <text x="240" y="48" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#94a3b8">9</text>
-      <line x1="100" y1="56" x2="100" y2="94" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-      <line x1="380" y1="56" x2="380" y2="94" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-
-      <!-- MST edges (green, thick) -->
-      <line x1="113" y1="48" x2="226" y2="28" stroke="#047857" stroke-width="3"/>
-      <text x="160" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#047857">2</text>
-
-      <line x1="254" y1="28" x2="367" y2="48" stroke="#047857" stroke-width="3"/>
-      <text x="318" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#047857">3</text>
-
-      <line x1="113" y1="118" x2="224" y2="120" stroke="#047857" stroke-width="3"/>
-      <text x="160" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#047857">1</text>
-
-      <line x1="256" y1="120" x2="367" y2="118" stroke="#047857" stroke-width="3"/>
-      <text x="318" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#047857">4</text>
-
-      <line x1="246" y1="36" x2="246" y2="104" stroke="#047857" stroke-width="3"/>
-      <text x="258" y="74" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#047857">5</text>
-
-      <text x="430" y="35" text-anchor="middle" font-family="Assistant" font-size="10" fill="#047857" font-weight="700">MST</text>
-      <text x="430" y="50" text-anchor="middle" font-family="Assistant" font-size="9" fill="#475569">סכום=15</text>
-    </svg>
-  </div>
-
-  <p class="lead">
-    בעיית ה-MST היא דוגמה קלאסית לאלגוריתם <strong>חמדני</strong> שעובד <em>תמיד</em> (בניגוד לחמדנות במטבעות מפרק 1).
-    שני אלגוריתמים יקרים מפז: <strong>Prim</strong> בונה את העץ קודקוד-קודקוד (כמו Dijkstra), ו-<strong>Kruskal</strong> בונה את העץ קשת-קשת (ממיין לפי משקל).
-    שניהם עובדים בזכות <strong>משפט הקשת הבטוחה</strong> — הלמה היחידה שצריך להבין באמת בפרק.
-  </p>
-
-  <div class="keypoint">
-    <strong>על המבחן:</strong> שאלה 1 — הוכחת תכונה של MST. שאלה 2 — הרצת Prim או Kruskal על גרף נתון, מבצעים את האיטרציות ידנית. שאלה 3 — שינוי במשקלים (הוסיף k לכל קשת — האם MST משתנה? מה אם מחליפים \(w\) ב-\(w^{2}\)?). דרגות החופש האלה תמיד חוזרות.
-  </div>
-
-  <h2>הגדרת הבעיה</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הגדרות</div>
-    <div class="box-body">
-      <p><strong>קלט:</strong> גרף לא-מכוון, קשיר, ממושקל \(G = (V, E, w)\) כאשר \(w: E \to \mathbb{R}\).</p>
-      <p><strong>עץ פורש</strong> (Spanning Tree): תת-קבוצה \(T \subseteq E\) שמהווה <em>עץ</em> (קשיר, ללא מעגלים), המכיל את כל הקודקודים. תמיד יש לעץ פורש בדיוק \(|V| - 1\) קשתות.</p>
-      <p><strong>עץ פורש מינימלי</strong> (MST): עץ פורש \(T\) שמשקלו \(w(T) = \Sigma \_\{e \in T\} w(e)\) מינימלי בין כל העצים הפורשים האפשריים.</p>
-      <p><strong>הערה:</strong> ה-MST לא בהכרח יחיד. אם כל המשקלים שונים — יחיד.</p>
-    </div>
-  </div>
-
-  <h2>משפט הקשת הבטוחה — לב הפרק</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הגדרת חתך וקשת קלה</div>
-    <div class="box-body">
-      <p><strong>חתך</strong> (Cut): חלוקה של \(V\) לשתי תת-קבוצות זרות \(S\) ו-\(V \setminus S\).</p>
-      <p><strong>קשת חוצה</strong>: קשת \(\{u, v\}\) כאשר \(u \in S\) ו-\(v \in V \setminus S\).</p>
-      <p><strong>קשת קלה</strong> של חתך: קשת חוצה במשקל המינימלי בין כל הקשתות החוצות.</p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>משפט הקשת הבטוחה</div>
-    <div class="box-body">
-      <p>יהי \(A \subseteq E\) תת-קבוצה של קשתות שמכילה ב-MST כלשהו. יהי \((S, V\setminus S)\) חתך כך שאף קשת ב-\(A\) לא חוצה את החתך. תהי \(e\) קשת קלה של החתך. אז <strong>\(A \cup \{e\}\) מכילה ב-MST</strong>.</p>
-      <p><strong>במילים:</strong> כשבונים MST שלב-שלב, אם בשלב מסוים יש "קבוצה חלקית בטוחה" \(A\), אז אפשר תמיד להוסיף את הקשת הקלה ביותר שחוצה חתך שמפריד את \(A\) מהשאר.</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הוכחה (סקיצה)</div>
-    <div class="box-body">
-      <p>נניח \(A\) מוכלת ב-MST שנקרא לו \(T\). אם \(e \in T\) סיימנו. אחרת, ב-\(T \cup \{e\}\) נוצר מעגל. במעגל הזה חייבת להיות לפחות עוד קשת אחת \(e'\) שחוצה את החתך (כי \(e\) חוצה ומעגל לא יכול לחצות חתך פעם אחת בלבד).</p>
-      <p>נחליף \(e'\) ב-\(e\): נקבל עץ פורש חדש \(T' = T \setminus \{e'\} \cup \{e\}\). כיוון ש-\(e\) קלה (מינימלית) מבין הקשתות החוצות, \(w(e) \le w(e')\), ולכן \(w(T') \le w(T)\). \(T'\) גם הוא MST. \(A \cup \{e\} \subseteq T'\). ∎</p>
-    </div>
-  </div>
-
-  <h2>אלגוריתם Prim</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הרעיון</div>
-    <div class="box-body">
-      <p>נתחיל מקודקוד יחיד \(s\). בכל שלב, נרחיב את העץ הנוכחי \(A\) על-ידי הוספת הקשת הקלה ביותר שיוצאת מ-\(A\) אל קודקוד שלא ב-\(A\). נמשיך עד שכל הקודקודים בעץ.</p>
-      <p><strong>הזיהוי עם משפט הקשת הבטוחה:</strong> בכל שלב, החתך הוא \((A, V \setminus A)\), והקשת המוסיפה היא הקשת הקלה החוצה.</p>
-    </div>
-  </div>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">Prim.txt</span>
-  </div>
+<div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> להוכיח תכונה של <bdi dir="ltr">MST</bdi>, להריץ <bdi dir="ltr">Prim</bdi> או <bdi dir="ltr">Kruskal</bdi> ביד, ולקבוע אם העץ משתנה כשמשנים את כל המשקלים, למשל בהוספת קבוע או בהעלאה בריבוע.</div>
+<h2>הגדרת הבעיה</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הגדרות</span></div>
+<div class="kbox-b">
+<p><strong>קלט:</strong> גרף לא-מכוון, קשיר, ממושקל \(G = (V, E, w)\) כאשר \(w: E \to \mathbb{R}\).</p>
+<p><strong>עץ פורש</strong> (Spanning Tree): תת-קבוצה \(T \subseteq E\) שמהווה <em>עץ</em> (קשיר, ללא מעגלים), המכיל את כל הקודקודים. תמיד יש לעץ פורש בדיוק \(|V| - 1\) קשתות.</p>
+<p><strong>עץ פורש מינימלי</strong> (MST): עץ פורש \(T\) שמשקלו \(w(T) = \Sigma \_\{e \in T\} w(e)\) מינימלי בין כל העצים הפורשים האפשריים.</p>
+<p><strong>הערה:</strong> ה-MST לא בהכרח יחיד. אם כל המשקלים שונים — יחיד.</p>
+</div>
+</div>
+<h2>משפט הקשת הבטוחה — לב הפרק</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>הגדרת חתך וקשת קלה</span></div>
+<div class="kbox-b">
+<p><strong>חתך</strong> (Cut): חלוקה של \(V\) לשתי תת-קבוצות זרות \(S\) ו-\(V \setminus S\).</p>
+<p><strong>קשת חוצה</strong>: קשת \(\{u, v\}\) כאשר \(u \in S\) ו-\(v \in V \setminus S\).</p>
+<p><strong>קשת קלה</strong> של חתך: קשת חוצה במשקל המינימלי בין כל הקשתות החוצות.</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>משפט הקשת הבטוחה</span></div>
+<div class="kbox-b">
+<p>יהי \(A \subseteq E\) תת-קבוצה של קשתות שמכילה ב-MST כלשהו. יהי \((S, V\setminus S)\) חתך כך שאף קשת ב-\(A\) לא חוצה את החתך. תהי \(e\) קשת קלה של החתך. אז <strong>\(A \cup \{e\}\) מכילה ב-MST</strong>.</p>
+<p><strong>במילים:</strong> כשבונים MST שלב-שלב, אם בשלב מסוים יש "קבוצה חלקית בטוחה" \(A\), אז אפשר תמיד להוסיף את הקשת הקלה ביותר שחוצה חתך שמפריד את \(A\) מהשאר.</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>הוכחה (סקיצה)</span></div>
+<div class="kbox-b">
+<p>נניח \(A\) מוכלת ב-MST שנקרא לו \(T\). אם \(e \in T\) סיימנו. אחרת, ב-\(T \cup \{e\}\) נוצר מעגל. במעגל הזה חייבת להיות לפחות עוד קשת אחת \(e'\) שחוצה את החתך (כי \(e\) חוצה ומעגל לא יכול לחצות חתך פעם אחת בלבד).</p>
+<p>נחליף \(e'\) ב-\(e\): נקבל עץ פורש חדש \(T' = T \setminus \{e'\} \cup \{e\}\). כיוון ש-\(e\) קלה (מינימלית) מבין הקשתות החוצות, \(w(e) \le w(e')\), ולכן \(w(T') \le w(T)\). \(T'\) גם הוא MST. \(A \cup \{e\} \subseteq T'\). ∎</p>
+</div>
+</div>
+<h2>אלגוריתם Prim</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הרעיון</span></div>
+<div class="kbox-b">
+<p>נתחיל מקודקוד יחיד \(s\). בכל שלב, נרחיב את העץ הנוכחי \(A\) על-ידי הוספת הקשת הקלה ביותר שיוצאת מ-\(A\) אל קודקוד שלא ב-\(A\). נמשיך עד שכל הקודקודים בעץ.</p>
+<p><strong>הזיהוי עם משפט הקשת הבטוחה:</strong> בכל שלב, החתך הוא \((A, V \setminus A)\), והקשת המוסיפה היא הקשת הקלה החוצה.</p>
+</div>
+</div>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">Prim.txt</span>
+</div>
 <pre><code class="language-plaintext">PRIM(G, w, s):
     for each v in V:
         key[v] = ∞
@@ -306,24 +281,20 @@
 יעילות עם ערימה בינארית: O(m log n)
 יעילות עם פיבונאצ׳י: O(m + n log n)
 </code></pre>
-
-  <p><strong>שים לב לדמיון ל-Dijkstra:</strong> זה בעצם אותה תבנית. ההבדל היחיד: ב-Dijkstra <span class="term">key[v] = d[u] + w(u,v)</span> (מצטבר), ב-Prim <span class="term">key[v] = w(u,v)</span> (רק הקשת האחרונה).</p>
-
-  <h2>אלגוריתם Kruskal</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הרעיון</div>
-    <div class="box-body">
-      <p>נסדר את כל הקשתות לפי משקל עולה. נעבור עליהן אחת-אחת:
+<p><strong>שים לב לדמיון ל-Dijkstra:</strong> זה בעצם אותה תבנית. ההבדל היחיד: ב-Dijkstra <span class="term">key[v] = d[u] + w(u,v)</span> (מצטבר), ב-Prim <span class="term">key[v] = w(u,v)</span> (רק הקשת האחרונה).</p>
+<h2>אלגוריתם Kruskal</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הרעיון</span></div>
+<div class="kbox-b">
+<p>נסדר את כל הקשתות לפי משקל עולה. נעבור עליהן אחת-אחת:
       <em>הוסף את הקשת ל-MST אם״ם היא לא יוצרת מעגל</em>. בסוף נקבל את ה-MST.</p>
-      <p><strong>השאלה הטכנית:</strong> איך בודקים "האם הקשת יוצרת מעגל?" בצורה יעילה? התשובה: <span class="term">Union-Find</span>.</p>
-    </div>
-  </div>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">Kruskal.txt</span>
-  </div>
+<p><strong>השאלה הטכנית:</strong> איך בודקים "האם הקשת יוצרת מעגל?" בצורה יעילה? התשובה: <span class="term">Union-Find</span>.</p>
+</div>
+</div>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">Kruskal.txt</span>
+</div>
 <pre><code class="language-plaintext">KRUSKAL(G, w):
     A = ∅
     for each v in V:
@@ -337,325 +308,268 @@
 
 יעילות: O(m log n) (בעיקר בגלל המיון)
 </code></pre>
-
-  <h3>מבנה Union-Find</h3>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>שתי פעולות, יעילות אינ-אקרמן הפוך</div>
-    <div class="box-body">
-      <p>Union-Find הוא מבנה נתונים שתומך בקבוצות זרות:</p>
-      <ul>
-        <li><span class="term">MakeSet(v)</span> — יוצר קבוצה חדשה {v}.</li>
-        <li><span class="term">FindSet(v)</span> — מחזיר נציג של הקבוצה ש-\(v\) שייכת אליה.</li>
-        <li><span class="term">Union(u, v)</span> — מאחד את הקבוצות של \(u\) ו-\(v\).</li>
-      </ul>
-      <p>עם <strong>איחוד לפי דרגה (Union by Rank)</strong> ו<strong>קיצור מסלול (Path Compression)</strong>, יעילות אמורטית של פעולה: \(O(\alpha (n))\) ≈ \(O(1)\).</p>
-    </div>
-  </div>
-
-  <h2>השוואת Prim ו-Kruskal</h2>
-
-  <table>
-    <tr><th>אפיון</th><th>Prim</th><th>Kruskal</th></tr>
-    <tr><td>אסטרטגיה</td><td>הרחבה מנקודה</td><td>מיון לפי משקל</td></tr>
-    <tr><td>מבנה נתונים</td><td>תור קדימויות</td><td>Union-Find</td></tr>
-    <tr><td>סיבוכיות (ערימה בינארית)</td><td>\(O(m \log n)\)</td><td>\(O(m \log n)\)</td></tr>
-    <tr><td>סיבוכיות (פיבונאצ׳י)</td><td>\(O(m + n \log n)\)</td><td>\(O(m \log n)\)</td></tr>
-    <tr><td>מתי עדיף?</td><td>גרף צפוף (m≈n²)</td><td>גרף דליל</td></tr>
-  </table>
-
-  <h2>למת הפונקציה המונוטונית — שינויים שמשמרים MST</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>טענה</div>
-    <div class="box-body">
-      <p>תהי \(f: \mathbb{R} \to \mathbb{R}\) פונקציה <strong>מונוטונית עולה ממש</strong>. אם נחליף כל משקל \(w(e)\) ב-\(f(w(e))\), אז כל MST של הגרף המקורי הוא גם MST של הגרף החדש.</p>
-      <p><strong>נקודה דקה:</strong> זה לא אומר שהמשקל הכולל זהה — רק <em>זהות העץ</em>.</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הוכחה ושימוש</div>
-    <div class="box-body">
-      <p><strong>אינטואיציה:</strong> אלגוריתמי MST (Prim, Kruskal) משווים בין משקלים — לעולם לא משתמשים בערכים המוחלטים. אם \(f\) מונוטונית, סדר ההשוואות נשמר, ולכן ההחלטות זהות.</p>
-
-      <p><strong>שימושים נפוצים במבחנים:</strong></p>
-      <ul>
-        <li><strong>הוספת קבוע:</strong> \(f(x) = x + c\) תמיד מונוטונית. אם נוסיף \(c\) לכל קשת — MST לא משתנה.</li>
-        <li><strong>הכפלה בקבוע חיובי:</strong> \(f(x) = c\cdot x, c &gt; 0\) מונוטונית. אם נכפיל את כל המשקלים ב-\(c &gt; 0\) — MST לא משתנה.</li>
-        <li><strong>ריבוע משקלים חיוביים:</strong> אם כל המשקלים חיוביים, \(f(x) = x^{2}\) מונוטונית בטווח החיובי. MST נשמר.</li>
-        <li><strong>אבל:</strong> \(f(x) = -x\) <em>אינה</em> מונוטונית עולה — היא יורדת! היא הופכת את הסדר, וה-"MST" של הגרף החדש הוא בעצם ה<em>maximum</em> spanning tree של המקורי.</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2>דוגמת הרצה — Prim ו-Kruskal על אותו גרף</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>גרף לדוגמה</div>
-    <div class="box-body">
-
-      <div style="text-align:center; margin: 12px 0;">
-        <svg viewBox="0 0 460 280" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-          <!-- 5 vertices: a (top), b, c, d, e -->
-          <circle cx="230" cy="40" r="24" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="230" y="46" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700">a</text>
-
-          <circle cx="80" cy="120" r="24" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="80" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700">b</text>
-
-          <circle cx="380" cy="120" r="24" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="380" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700">c</text>
-
-          <circle cx="140" cy="240" r="24" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="140" y="246" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700">d</text>
-
-          <circle cx="320" cy="240" r="24" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="320" y="246" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700">e</text>
-
-          <!-- Edges (undirected, no arrows) -->
-          <!-- a-b = 3 -->
-          <line x1="212" y1="56" x2="98" y2="104" stroke="#475569" stroke-width="2"/>
-          <text x="145" y="72" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">3</text>
-
-          <!-- a-c = 5 -->
-          <line x1="248" y1="56" x2="362" y2="104" stroke="#475569" stroke-width="2"/>
-          <text x="315" y="72" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">5</text>
-
-          <!-- b-c = 6 (through middle) -->
-          <line x1="104" y1="120" x2="356" y2="120" stroke="#475569" stroke-width="2"/>
-          <text x="230" y="115" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">6</text>
-
-          <!-- b-d = 2 -->
-          <line x1="92" y1="142" x2="128" y2="218" stroke="#475569" stroke-width="2"/>
-          <text x="98" y="185" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">2</text>
-
-          <!-- c-e = 4 -->
-          <line x1="368" y1="142" x2="332" y2="218" stroke="#475569" stroke-width="2"/>
-          <text x="358" y="185" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">4</text>
-
-          <!-- d-e = 7 -->
-          <line x1="164" y1="240" x2="296" y2="240" stroke="#475569" stroke-width="2"/>
-          <text x="230" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">7</text>
-
-          <!-- a-d = 9 (long diagonal) -->
-          <line x1="218" y1="61" x2="158" y2="219" stroke="#475569" stroke-width="2" stroke-dasharray="3,3" opacity="0.5"/>
-          <text x="170" y="155" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c" opacity="0.6">9</text>
-        </svg>
-      </div>
-
-      <p><strong>קשתות (לא מכוון):</strong> \(\{a,b\}=3, \{a,c\}=5, \{a,d\}=9, \{b,c\}=6, \{b,d\}=2, \{c,e\}=4, \{d,e\}=7\)</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>Kruskal — מיון לפי משקל וצירוף</div>
-    <div class="box-body">
-      <p>מיון קשתות בסדר עולה: \(\{b,d\}=2, \{a,b\}=3, \{c,e\}=4, \{a,c\}=5, \{b,c\}=6, \{d,e\}=7, \{a,d\}=9\)</p>
-
-      <table>
-        <tr><th>שלב</th><th>קשת נבדקת</th><th>יוצרת מעגל?</th><th>פעולה</th><th>רכיבי קשירות</th></tr>
-        <tr><td>1</td><td>{b,d}=2</td><td>לא</td><td>הוסף</td><td>{b,d}, {a}, {c}, {e}</td></tr>
-        <tr><td>2</td><td>{a,b}=3</td><td>לא</td><td>הוסף</td><td>{a,b,d}, {c}, {e}</td></tr>
-        <tr><td>3</td><td>{c,e}=4</td><td>לא</td><td>הוסף</td><td>{a,b,d}, {c,e}</td></tr>
-        <tr><td>4</td><td>{a,c}=5</td><td>לא</td><td>הוסף</td><td>{a,b,c,d,e}</td></tr>
-        <tr><td>5</td><td>{b,c}=6</td><td>כן</td><td>דלג</td><td>—</td></tr>
-        <tr><td>—</td><td>—</td><td>—</td><td>סיום</td><td>—</td></tr>
-      </table>
-
-      <p><strong>MST:</strong> \(\{(b,d), (a,b), (c,e), (a,c)\}\), משקל כולל = \(2 + 3 + 4 + 5 = 14\).</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>Prim — הרחבה מקודקוד התחלה a</div>
-    <div class="box-body">
-      <table>
-        <tr><th>שלב</th><th>נשלף</th><th>key הוצא</th><th>עדכונים</th><th>תור Q אחרי</th></tr>
-        <tr><td>0</td><td>—</td><td>—</td><td>אתחול</td><td>{a:0, b:∞, c:∞, d:∞, e:∞}</td></tr>
-        <tr><td>1</td><td>a</td><td>0</td><td>key[b]=3, key[c]=5, key[d]=9</td><td>{b:3, c:5, d:9, e:∞}</td></tr>
-        <tr><td>2</td><td>b</td><td>3</td><td>key[d]=2, key[c]≤6 (כבר 5)</td><td>{d:2, c:5, e:∞}</td></tr>
-        <tr><td>3</td><td>d</td><td>2</td><td>key[e]=7</td><td>{c:5, e:7}</td></tr>
-        <tr><td>4</td><td>c</td><td>5</td><td>key[e]=4</td><td>{e:4}</td></tr>
-        <tr><td>5</td><td>e</td><td>4</td><td>—</td><td>{}</td></tr>
-      </table>
-
-      <p><strong>MST:</strong> אותו עץ כמו ב-Kruskal — \(\{(a,b), (b,d), (a,c), (c,e)\}\), משקל \(3 + 2 + 5 + 4 = 14\) ✓</p>
-
-      <p><strong>הערה:</strong> בשלב 2, כש-\(b\) מתווסף לעץ, הקשת \((b,d)=2\) מורידה את <span class="term">key[d]</span> מ-9 ל-2. הקשת \((b,c)=6\) לא מורידה את <span class="term">key[c]</span> כי 6 &gt; 5 (כבר ערך נמוך יותר).</p>
-    </div>
-  </div>
-
-  <h2>תרגילים מהפרקטיקה</h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 1 · practice5 שאלה 1 — מבצע "משלם רק על היקר"</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">MST · alternative cost function</span>
-          <p>חברת תקשורת מציעה: מי שקונה \(n-1\) קווים המהווים עץ פורש משלם רק עבור היקר ביניהם. עבור עץ \(T\), נגדיר <span class="term">cost(T) = max_{e∈T} w(e)</span>. מחפשים עץ פורש שעבורו <span class="term">cost(T)</span> מינימלי.</p>
-          <p><strong>(א)</strong> הוכח או הפרך:
-            <br>טענה 1: כל עץ פורש \(T\) שעבורו <span class="term">cost(T)</span> מינימלי הוא MST של \(G\).
-            <br>טענה 2: כל MST של \(G\) הוא עץ שעבורו <span class="term">cost(T)</span> מינימלי.</p>
-          <p><strong>(ב)</strong> האם אפשר להשתמש באלגוריתם MST כדי למצוא עץ שעבורו <span class="term">cost(T)</span> מינימלי?</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">שלב 1 · טענה 1 — הפרכה</div>
-            <p>נראה דוגמה נגדית: גרף עם 4 קודקודים \(a, b, c, d\) ו-5 קשתות:</p>
-            <ul>
-              <li>\(\{a,b\}=1, \{b,c\}=1, \{c,d\}=1, \{a,c\}=2, \{b,d\}=10\)</li>
-            </ul>
-            <p><strong>MST:</strong> \(\{a,b\}, \{b,c\}, \{c,d\}\) במשקל כולל 3, <span class="term">cost(T)=1</span>.</p>
-            <p><strong>אבל יש עוד עץ:</strong> \(\{a,b\}, \{a,c\}, \{c,d\}\) במשקל כולל 4, <span class="term">cost(T)=2</span>.</p>
-            <p>שניהם עצים פורשים, אבל רק הראשון הוא MST. ה-cost מינימלי עבור הראשון: <strong>במקרה זה טענה 1 כן מתקיימת</strong>. אז צריך דוגמה אחרת...</p>
-
-            <p><strong>דוגמה נגדית טובה יותר:</strong> גרף עם משקלים \(\{a,b\}=1, \{b,c\}=2, \{c,a\}=2\). שני עצים פורשים אפשריים:</p>
-            <ul>
-              <li>\(T_{1} = \{a,b\}, \{b,c\}\) משקל 3, <span class="term">cost=2</span></li>
-              <li>\(T_{2} = \{a,b\}, \{c,a\}\) משקל 3, <span class="term">cost=2</span></li>
-              <li>\(T_{3} = \{b,c\}, \{c,a\}\) משקל 4, <span class="term">cost=2</span></li>
-            </ul>
-            <p>שלושתם בעלי <span class="term">cost=2</span> מינימלי. אבל רק \(T_{1}, T_{2}\) הם MST (משקל 3). \(T_{3}\) מינימלי-cost אבל לא MST. <strong>טענה 1 הופרכה.</strong></p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · טענה 2 — הוכחה</div>
-            <p>נניח \(T\) MST. נניח בשלילה שיש עץ פורש \(T'\) עם <span class="term">cost(T') &lt; cost(T)</span>. ניקח את הקשת היקרה ביותר ב-\(T\), ונסמן <span class="term">e_max = arg max_{e ∈ T} w(e)</span>. אז <span class="term">w(e_max) = cost(T) &gt; cost(T') ≥ w(e')</span> לכל \(e' \in T'\).</p>
-            <p>נסיר את <span class="term">e_max</span> מ-\(T\). נקבל שני רכיבי קשירות \(S\) ו-\(V \setminus S\). \(T'\) פורש, אז יש לפחות קשת אחת ב-\(T'\) שחוצה את החתך — נסמן אותה \(e'\). ידוע <span class="term">w(e') &lt; w(e_max)</span>.</p>
-            <p>נחליף ב-\(T\) את <span class="term">e_max</span> ב-\(e'\). קיבלנו עץ פורש חדש \(T''\), במשקל <span class="term">w(T'') = w(T) - w(e_max) + w(e') &lt; w(T)</span>. אבל \(T\) היה MST — סתירה! ∎</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 3 · סעיף ב</div>
-            <p>מטענה 2: כל MST פותר את בעיית ה-min-cost. אז כן, אפשר להריץ Prim או Kruskal ולקבל פתרון.</p>
-          </div>
-
-          <div class="final-answer">
+<h3>מבנה Union-Find</h3>
+<div class="kbox formula">
+<div class="kbox-h"><span>שתי פעולות, יעילות אינ-אקרמן הפוך</span></div>
+<div class="kbox-b">
+<p>Union-Find הוא מבנה נתונים שתומך בקבוצות זרות:</p>
+<ul>
+<li><span class="term">MakeSet(v)</span> — יוצר קבוצה חדשה {v}.</li>
+<li><span class="term">FindSet(v)</span> — מחזיר נציג של הקבוצה ש-\(v\) שייכת אליה.</li>
+<li><span class="term">Union(u, v)</span> — מאחד את הקבוצות של \(u\) ו-\(v\).</li>
+</ul>
+<p>עם <strong>איחוד לפי דרגה (Union by Rank)</strong> ו<strong>קיצור מסלול (Path Compression)</strong>, יעילות אמורטית של פעולה: \(O(\alpha (n))\) ≈ \(O(1)\).</p>
+</div>
+</div>
+<h2>השוואת Prim ו-Kruskal</h2>
+<table>
+<tr><th>אפיון</th><th>Prim</th><th>Kruskal</th></tr>
+<tr><td>אסטרטגיה</td><td>הרחבה מנקודה</td><td>מיון לפי משקל</td></tr>
+<tr><td>מבנה נתונים</td><td>תור קדימויות</td><td>Union-Find</td></tr>
+<tr><td>סיבוכיות (ערימה בינארית)</td><td>\(O(m \log n)\)</td><td>\(O(m \log n)\)</td></tr>
+<tr><td>סיבוכיות (פיבונאצ׳י)</td><td>\(O(m + n \log n)\)</td><td>\(O(m \log n)\)</td></tr>
+<tr><td>מתי עדיף?</td><td>גרף צפוף (m≈n²)</td><td>גרף דליל</td></tr>
+</table>
+<h2>למת הפונקציה המונוטונית — שינויים שמשמרים MST</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>טענה</span></div>
+<div class="kbox-b">
+<p>תהי \(f: \mathbb{R} \to \mathbb{R}\) פונקציה <strong>מונוטונית עולה ממש</strong>. אם נחליף כל משקל \(w(e)\) ב-\(f(w(e))\), אז כל MST של הגרף המקורי הוא גם MST של הגרף החדש.</p>
+<p><strong>נקודה דקה:</strong> זה לא אומר שהמשקל הכולל זהה — רק <em>זהות העץ</em>.</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>הוכחה ושימוש</span></div>
+<div class="kbox-b">
+<p><strong>אינטואיציה:</strong> אלגוריתמי MST (Prim, Kruskal) משווים בין משקלים — לעולם לא משתמשים בערכים המוחלטים. אם \(f\) מונוטונית, סדר ההשוואות נשמר, ולכן ההחלטות זהות.</p>
+<p><strong>שימושים נפוצים:</strong></p>
+<ul>
+<li><strong>הוספת קבוע:</strong> \(f(x) = x + c\) תמיד מונוטונית. אם נוסיף \(c\) לכל קשת — MST לא משתנה.</li>
+<li><strong>הכפלה בקבוע חיובי:</strong> \(f(x) = c\cdot x, c &gt; 0\) מונוטונית. אם נכפיל את כל המשקלים ב-\(c &gt; 0\) — MST לא משתנה.</li>
+<li><strong>ריבוע משקלים חיוביים:</strong> אם כל המשקלים חיוביים, \(f(x) = x^{2}\) מונוטונית בטווח החיובי. MST נשמר.</li>
+<li><strong>אבל:</strong> \(f(x) = -x\) <em>אינה</em> מונוטונית עולה — היא יורדת! היא הופכת את הסדר, וה-"MST" של הגרף החדש הוא בעצם ה<em>maximum</em> spanning tree של המקורי.</li>
+</ul>
+</div>
+</div>
+<h2>דוגמת הרצה — Prim ו-Kruskal על אותו גרף</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>גרף לדוגמה</span></div>
+<div class="kbox-b">
+<div style="text-align:center; margin: 12px 0;">
+<svg style="max-width:100%;height:auto;" viewbox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
+<!-- 5 vertices: a (top), b, c, d, e -->
+<circle cx="230" cy="40" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="230" y="46">a</text>
+<circle cx="80" cy="120" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="80" y="126">b</text>
+<circle cx="380" cy="120" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="380" y="126">c</text>
+<circle cx="140" cy="240" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="140" y="246">d</text>
+<circle cx="320" cy="240" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="320" y="246">e</text>
+<!-- Edges (undirected, no arrows) -->
+<!-- a-b = 3 -->
+<line stroke="#475569" stroke-width="2" x1="212" x2="98" y1="56" y2="104"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="145" y="72">3</text>
+<!-- a-c = 5 -->
+<line stroke="#475569" stroke-width="2" x1="248" x2="362" y1="56" y2="104"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="315" y="72">5</text>
+<!-- b-c = 6 (through middle) -->
+<line stroke="#475569" stroke-width="2" x1="104" x2="356" y1="120" y2="120"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="230" y="115">6</text>
+<!-- b-d = 2 -->
+<line stroke="#475569" stroke-width="2" x1="92" x2="128" y1="142" y2="218"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="98" y="185">2</text>
+<!-- c-e = 4 -->
+<line stroke="#475569" stroke-width="2" x1="368" x2="332" y1="142" y2="218"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="358" y="185">4</text>
+<!-- d-e = 7 -->
+<line stroke="#475569" stroke-width="2" x1="164" x2="296" y1="240" y2="240"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="230" y="232">7</text>
+<!-- a-d = 9 (long diagonal) -->
+<line opacity="0.5" stroke="#475569" stroke-dasharray="3,3" stroke-width="2" x1="218" x2="158" y1="61" y2="219"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" opacity="0.6" x="170" y="155">9</text>
+</svg>
+</div>
+<p><strong>קשתות (לא מכוון):</strong> \(\{a,b\}=3, \{a,c\}=5, \{a,d\}=9, \{b,c\}=6, \{b,d\}=2, \{c,e\}=4, \{d,e\}=7\)</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>Kruskal — מיון לפי משקל וצירוף</span></div>
+<div class="kbox-b">
+<p>מיון קשתות בסדר עולה: \(\{b,d\}=2, \{a,b\}=3, \{c,e\}=4, \{a,c\}=5, \{b,c\}=6, \{d,e\}=7, \{a,d\}=9\)</p>
+<table>
+<tr><th>שלב</th><th>קשת נבדקת</th><th>יוצרת מעגל?</th><th>פעולה</th><th>רכיבי קשירות</th></tr>
+<tr><td>1</td><td>{b,d}=2</td><td>לא</td><td>הוסף</td><td>{b,d}, {a}, {c}, {e}</td></tr>
+<tr><td>2</td><td>{a,b}=3</td><td>לא</td><td>הוסף</td><td>{a,b,d}, {c}, {e}</td></tr>
+<tr><td>3</td><td>{c,e}=4</td><td>לא</td><td>הוסף</td><td>{a,b,d}, {c,e}</td></tr>
+<tr><td>4</td><td>{a,c}=5</td><td>לא</td><td>הוסף</td><td>{a,b,c,d,e}</td></tr>
+<tr><td>5</td><td>{b,c}=6</td><td>כן</td><td>דלג</td><td>—</td></tr>
+<tr><td>—</td><td>—</td><td>—</td><td>סיום</td><td>—</td></tr>
+</table>
+<p><strong>MST:</strong> \(\{(b,d), (a,b), (c,e), (a,c)\}\), משקל כולל = \(2 + 3 + 4 + 5 = 14\).</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>Prim — הרחבה מקודקוד התחלה a</span></div>
+<div class="kbox-b">
+<table>
+<tr><th>שלב</th><th>נשלף</th><th>key הוצא</th><th>עדכונים</th><th>תור Q אחרי</th></tr>
+<tr><td>0</td><td>—</td><td>—</td><td>אתחול</td><td>{a:0, b:∞, c:∞, d:∞, e:∞}</td></tr>
+<tr><td>1</td><td>a</td><td>0</td><td>key[b]=3, key[c]=5, key[d]=9</td><td>{b:3, c:5, d:9, e:∞}</td></tr>
+<tr><td>2</td><td>b</td><td>3</td><td>key[d]=2, key[c]≤6 (כבר 5)</td><td>{d:2, c:5, e:∞}</td></tr>
+<tr><td>3</td><td>d</td><td>2</td><td>key[e]=7</td><td>{c:5, e:7}</td></tr>
+<tr><td>4</td><td>c</td><td>5</td><td>key[e]=4</td><td>{e:4}</td></tr>
+<tr><td>5</td><td>e</td><td>4</td><td>—</td><td>{}</td></tr>
+</table>
+<p><strong>MST:</strong> אותו עץ כמו ב-Kruskal — \(\{(a,b), (b,d), (a,c), (c,e)\}\), משקל \(3 + 2 + 5 + 4 = 14\) ✓</p>
+<p><strong>הערה:</strong> בשלב 2, כש-\(b\) מתווסף לעץ, הקשת \((b,d)=2\) מורידה את <span class="term">key[d]</span> מ-9 ל-2. הקשת \((b,c)=6\) לא מורידה את <span class="term">key[c]</span> כי 6 &gt; 5 (כבר ערך נמוך יותר).</p>
+</div>
+</div>
+<h2>תרגילים</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1 · מבצע "משלם רק על היקר"</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">MST · alternative cost function</span>
+<p>חברת תקשורת מציעה: מי שקונה \(n-1\) קווים המהווים עץ פורש משלם רק עבור היקר ביניהם. עבור עץ \(T\), נגדיר <span class="term">cost(T) = max_{e∈T} w(e)</span>. מחפשים עץ פורש שעבורו <span class="term">cost(T)</span> מינימלי.</p>
+<p><strong>(א)</strong> הוכח או הפרך:
+            <br/>טענה 1: כל עץ פורש \(T\) שעבורו <span class="term">cost(T)</span> מינימלי הוא MST של \(G\).
+            <br/>טענה 2: כל MST של \(G\) הוא עץ שעבורו <span class="term">cost(T)</span> מינימלי.</p>
+<p><strong>(ב)</strong> האם אפשר להשתמש באלגוריתם MST כדי למצוא עץ שעבורו <span class="term">cost(T)</span> מינימלי?</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">שלב 1 · טענה 1 — הפרכה</div>
+<p>נראה דוגמה נגדית: גרף עם 4 קודקודים \(a, b, c, d\) ו-5 קשתות:</p>
+<ul>
+<li>\(\{a,b\}=1, \{b,c\}=1, \{c,d\}=1, \{a,c\}=2, \{b,d\}=10\)</li>
+</ul>
+<p><strong>MST:</strong> \(\{a,b\}, \{b,c\}, \{c,d\}\) במשקל כולל 3, <span class="term">cost(T)=1</span>.</p>
+<p><strong>אבל יש עוד עץ:</strong> \(\{a,b\}, \{a,c\}, \{c,d\}\) במשקל כולל 4, <span class="term">cost(T)=2</span>.</p>
+<p>שניהם עצים פורשים, אבל רק הראשון הוא MST. ה-cost מינימלי עבור הראשון: <strong>במקרה זה טענה 1 כן מתקיימת</strong>. אז צריך דוגמה אחרת...</p>
+<p><strong>דוגמה נגדית טובה יותר:</strong> גרף עם משקלים \(\{a,b\}=1, \{b,c\}=2, \{c,a\}=2\). שני עצים פורשים אפשריים:</p>
+<ul>
+<li>\(T_{1} = \{a,b\}, \{b,c\}\) משקל 3, <span class="term">cost=2</span></li>
+<li>\(T_{2} = \{a,b\}, \{c,a\}\) משקל 3, <span class="term">cost=2</span></li>
+<li>\(T_{3} = \{b,c\}, \{c,a\}\) משקל 4, <span class="term">cost=2</span></li>
+</ul>
+<p>שלושתם בעלי <span class="term">cost=2</span> מינימלי. אבל רק \(T_{1}, T_{2}\) הם MST (משקל 3). \(T_{3}\) מינימלי-cost אבל לא MST. <strong>טענה 1 הופרכה.</strong></p>
+</div>
+<div class="step">
+<div class="step-label">שלב 2 · טענה 2 — הוכחה</div>
+<p>נניח \(T\) MST. נניח בשלילה שיש עץ פורש \(T'\) עם <span class="term">cost(T') &lt; cost(T)</span>. ניקח את הקשת היקרה ביותר ב-\(T\), ונסמן <span class="term">e_max = arg max_{e ∈ T} w(e)</span>. אז <span class="term">w(e_max) = cost(T) &gt; cost(T') ≥ w(e')</span> לכל \(e' \in T'\).</p>
+<p>נסיר את <span class="term">e_max</span> מ-\(T\). נקבל שני רכיבי קשירות \(S\) ו-\(V \setminus S\). \(T'\) פורש, אז יש לפחות קשת אחת ב-\(T'\) שחוצה את החתך — נסמן אותה \(e'\). ידוע <span class="term">w(e') &lt; w(e_max)</span>.</p>
+<p>נחליף ב-\(T\) את <span class="term">e_max</span> ב-\(e'\). קיבלנו עץ פורש חדש \(T''\), במשקל <span class="term">w(T'') = w(T) - w(e_max) + w(e') &lt; w(T)</span>. אבל \(T\) היה MST — סתירה! ∎</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 3 · סעיף ב</div>
+<p>מטענה 2: כל MST פותר את בעיית ה-min-cost. אז כן, אפשר להריץ Prim או Kruskal ולקבל פתרון.</p>
+</div>
+<div class="final-answer">
             (א) טענה 1 שגויה (לא כל min-cost הוא MST). טענה 2 נכונה (כל MST הוא min-cost). (ב) כן — MST הוא פתרון לבעיה (אבל לא הפתרון היחיד).
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 2 · practice5 שאלה 2 — קשת כבדה במעגל לא ב-MST</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">MST · cycle property</span>
-          <p><strong>(א)</strong> הוכח: אם קשת \(e\) היא הכבדה ביותר במעגל בו היא נמצאת (\(w(e) \ge w(e')\) לכל \(e'\) במעגל), אז קיים MST שלא מכיל את \(e\).</p>
-          <p><strong>(ב)</strong> בנה אלגוריתם MST המתבסס על הסעיף הקודם, ונתח את יעילותו.</p>
-          <p><strong>(ג)</strong> באילו ערכי \(m\) האלגוריתם עדיף על Prim?</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף א — הוכחה</div>
-            <p>תהי \(e = \{u, v\}\) קשת הכבדה ביותר במעגל \(C\). נניח בשלילה ש-\(e\) נמצאת ב<em>כל</em> MST. ניקח MST שרירותי \(T\) שמכיל את \(e\).</p>
-            <p>נסיר את \(e\) מ-\(T\): נקבל שני רכיבי קשירות \(S, V\setminus S\), כאשר \(u \in S, v \in V\setminus S\).</p>
-            <p>במעגל \(C\) יש לפחות קשת אחרת \(e' \neq e\) שחוצה את \((S, V\setminus S)\) (כי מעגל לא יכול לחצות חתך פעם אחת בלבד). מהנחה \(w(e') \le w(e)\).</p>
-            <p>נחליף ב-\(T\) את \(e\) ב-\(e'\): נקבל עץ פורש חדש \(T'\) במשקל \(\le w(T)\). \(T'\) גם הוא MST, ו-\(e \notin T'\). סתירה. ∎</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב — האלגוריתם</div>
-            <p><strong>רעיון:</strong> נסיר את הקשתות הכבדות ביותר במעגלים, אחת-אחת, עד שלא יישאר אף מעגל. מה שנשאר הוא ה-MST.</p>
-
-            <pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">REVERSE-DELETE(G):
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2 · קשת כבדה במעגל לא ב-MST</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">MST · cycle property</span>
+<p><strong>(א)</strong> הוכח: אם קשת \(e\) היא הכבדה ביותר במעגל בו היא נמצאת (\(w(e) \ge w(e')\) לכל \(e'\) במעגל), אז קיים MST שלא מכיל את \(e\).</p>
+<p><strong>(ב)</strong> בנה אלגוריתם MST המתבסס על הסעיף הקודם, ונתח את יעילותו.</p>
+<p><strong>(ג)</strong> באילו ערכי \(m\) האלגוריתם עדיף על Prim?</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף א — הוכחה</div>
+<p>תהי \(e = \{u, v\}\) קשת הכבדה ביותר במעגל \(C\). נניח בשלילה ש-\(e\) נמצאת ב<em>כל</em> MST. ניקח MST שרירותי \(T\) שמכיל את \(e\).</p>
+<p>נסיר את \(e\) מ-\(T\): נקבל שני רכיבי קשירות \(S, V\setminus S\), כאשר \(u \in S, v \in V\setminus S\).</p>
+<p>במעגל \(C\) יש לפחות קשת אחרת \(e' \neq e\) שחוצה את \((S, V\setminus S)\) (כי מעגל לא יכול לחצות חתך פעם אחת בלבד). מהנחה \(w(e') \le w(e)\).</p>
+<p>נחליף ב-\(T\) את \(e\) ב-\(e'\): נקבל עץ פורש חדש \(T'\) במשקל \(\le w(T)\). \(T'\) גם הוא MST, ו-\(e \notin T'\). סתירה. ∎</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב — האלגוריתם</div>
+<p><strong>רעיון:</strong> נסיר את הקשתות הכבדות ביותר במעגלים, אחת-אחת, עד שלא יישאר אף מעגל. מה שנשאר הוא ה-MST.</p>
+<pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">REVERSE-DELETE(G):
     sort edges of E by weight DESCENDING
     for each edge e in sorted order:
         if removing e doesn't disconnect G:
             remove e
     return remaining edges</code></pre>
-            <p>הבדיקה "האם הסרת \(e\) מנתקת" שקולה ל"האם \(e\) נמצאת במעגל".</p>
-            <p><strong>סיבוכיות:</strong> מיון \(O(m \log m) = O(m \log n)\). לכל קשת — בדיקת קישוריות ב-\(O(n+m)\) דרך BFS/DFS. סה״כ \(O(m \cdot (n+m)) = O(m^{2})\).</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ג — מתי עדיף?</div>
-            <p>Prim: \(O(m \log n)\). אלגוריתם המעגלים: \(O(m^{2})\).</p>
-            <p>\(m^{2} &lt; m \log n\) ⇔ \(m &lt; \log n\). בגרף קשיר \(m \ge n-1\), אז זה לא יקרה ב-\(m \ge n\). <strong>תשובה: באף ערך של \(m\) סביר.</strong> אלגוריתם המעגלים תיאורטי יותר — Prim/Kruskal יעילים יותר תמיד.</p>
-          </div>
-
-          <div class="final-answer">
+<p>הבדיקה "האם הסרת \(e\) מנתקת" שקולה ל"האם \(e\) נמצאת במעגל".</p>
+<p><strong>סיבוכיות:</strong> מיון \(O(m \log m) = O(m \log n)\). לכל קשת — בדיקת קישוריות ב-\(O(n+m)\) דרך BFS/DFS. סה״כ \(O(m \cdot (n+m)) = O(m^{2})\).</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג — מתי עדיף?</div>
+<p>Prim: \(O(m \log n)\). אלגוריתם המעגלים: \(O(m^{2})\).</p>
+<p>\(m^{2} &lt; m \log n\) ⇔ \(m &lt; \log n\). בגרף קשיר \(m \ge n-1\), אז זה לא יקרה ב-\(m \ge n\). <strong>תשובה: באף ערך של \(m\) סביר.</strong> אלגוריתם המעגלים תיאורטי יותר — Prim/Kruskal יעילים יותר תמיד.</p>
+</div>
+<div class="final-answer">
             הוכחנו תכונה משלימה לתכונת הקשת הבטוחה: הקשת הכבדה במעגל <em>תמיד</em> חוץ מ-MST כלשהו. בסיס לאלגוריתם "Reverse-Delete" — קונספטואלי, לא מעשי.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 3 · practice5 שאלה 5 — גשרים ב-MST</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">MST · bridges</span>
-          <p>תהי \(e\) גשר בגרף לא-מכוון קשיר \(G\) (קשת שהסרתה מנתקת).</p>
-          <p><strong>(א)</strong> הוכח: \(e\) משתתפת ב<strong>כל</strong> עץ פורש (ובפרט ב-MST).</p>
-          <p><strong>(ב)</strong> תאר אלגוריתם שמוצא את כל הגשרים בגרף, ונתח יעילות.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף א</div>
-            <p>נניח \(e = \{u, v\}\) גשר. נניח בשלילה שיש עץ פורש \(T\) שלא מכיל את \(e\). ב-\(T\) יש מסלול \(P\) מ-\(u\) ל-\(v\) (כי עץ פורש קשיר). \(P\) לא משתמש ב-\(e\).</p>
-            <p>כעת בגרף \(G \setminus \{e\}\) עדיין יש המסלול \(P\) מ-\(u\) ל-\(v\). אז \(G \setminus \{e\}\) קשיר — סתירה לכך ש-\(e\) גשר. ∎</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב — אלגוריתם נאיבי</div>
-            <p><strong>גישה ראשונה (נאיבית):</strong> לכל קשת \(e\), הסר אותה ובדוק קישוריות (DFS/BFS). אם הגרף לא נשאר קשיר ← הקשת גשר.</p>
-            <p>סיבוכיות: \(O(m)\) קשתות, כל בדיקה \(O(n+m)\). סה״כ \(O(m\cdot (n+m)) = O(m^{2})\).</p>
-            <p><strong>גישה שנייה (יעילה):</strong> אלגוריתם מבוסס DFS עם <span class="term">low[v]</span> — כפי שתיארנו בפרק 6. רץ ב-\(\Theta (n+m)\), מוצא את כל הגשרים בריצה אחת.</p>
-            <p><strong>למה הגישה השנייה עובדת:</strong> קשת עץ \((u,v)\) ב-DFS היא גשר ⇔ <span class="term">low[v] = d[v]</span> (אין דרך מ-\(v\) או מצאצאיו לחזור אחורה מעבר ל-\(v\)).</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 3 · גשרים ב-MST</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">MST · bridges</span>
+<p>תהי \(e\) גשר בגרף לא-מכוון קשיר \(G\) (קשת שהסרתה מנתקת).</p>
+<p><strong>(א)</strong> הוכח: \(e\) משתתפת ב<strong>כל</strong> עץ פורש (ובפרט ב-MST).</p>
+<p><strong>(ב)</strong> תאר אלגוריתם שמוצא את כל הגשרים בגרף, ונתח יעילות.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף א</div>
+<p>נניח \(e = \{u, v\}\) גשר. נניח בשלילה שיש עץ פורש \(T\) שלא מכיל את \(e\). ב-\(T\) יש מסלול \(P\) מ-\(u\) ל-\(v\) (כי עץ פורש קשיר). \(P\) לא משתמש ב-\(e\).</p>
+<p>כעת בגרף \(G \setminus \{e\}\) עדיין יש המסלול \(P\) מ-\(u\) ל-\(v\). אז \(G \setminus \{e\}\) קשיר — סתירה לכך ש-\(e\) גשר. ∎</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב — אלגוריתם נאיבי</div>
+<p><strong>גישה ראשונה (נאיבית):</strong> לכל קשת \(e\), הסר אותה ובדוק קישוריות (DFS/BFS). אם הגרף לא נשאר קשיר ← הקשת גשר.</p>
+<p>סיבוכיות: \(O(m)\) קשתות, כל בדיקה \(O(n+m)\). סה״כ \(O(m\cdot (n+m)) = O(m^{2})\).</p>
+<p><strong>גישה שנייה (יעילה):</strong> אלגוריתם מבוסס DFS עם <span class="term">low[v]</span> — כפי שתיארנו בפרק 6. רץ ב-\(\Theta (n+m)\), מוצא את כל הגשרים בריצה אחת.</p>
+<p><strong>למה הגישה השנייה עובדת:</strong> קשת עץ \((u,v)\) ב-DFS היא גשר ⇔ <span class="term">low[v] = d[v]</span> (אין דרך מ-\(v\) או מצאצאיו לחזור אחורה מעבר ל-\(v\)).</p>
+</div>
+<div class="final-answer">
             (א) כל גשר חייב להיות בכל עץ פורש, בפרט כל MST. (ב) הגישה היעילה: DFS עם <span class="term">low[v]</span> ב-\(\Theta (n+m)\), פי \(m\) מהר יותר מהגישה הנאיבית.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 4 · practice5 שאלה 3 — MST עם חפיפה מינימלית עם T נתון</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">MST · alternative MSTs · advanced</span>
-          <p>בהינתן גרף לא-מכוון \(G = (V, E)\) ממושקל ו-MST \(T\) שלו, מצא MST אחר \(T'\) כך ש-\(|T \cap T'|\) מינימלי. (אם \(T\) יחיד, אז \(T' = T\).)</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">שלב 1 · מאפיין הקשתות "ניתנות-להחלפה"</div>
-            <p><strong>הגדרה:</strong> קשת \(e \in T\) נקראת <em>ניתנת-להחלפה</em> אם קיים MST אחר שלא מכיל את \(e\).</p>
-            <p><strong>למה:</strong> \(e = \{u, v\} \in T\) ניתנת-להחלפה אם״ם בקבוצת הצלעות החוצות את החתך \((S, V\setminus S)\) שנוצר ע״י הסרת \(e\) מ-\(T\), קיימת קשת \(e' \neq e\) במשקל \(w(e') = w(e)\).</p>
-            <p><strong>הוכחה:</strong></p>
-            <p><strong>כיוון 1 (יש e' עם משקל שווה ⟸ ניתנת-להחלפה):</strong> אם נמצאת כזו \(e'\), ניצור \(T'' = T \setminus \{e\} \cup \{e'\}\). \(T''\) עדיין עץ פורש (חתך אחד הוחלף בקשת אחרת), ומשקלו זהה — אז \(T''\) MST שלא מכיל את \(e\).</p>
-            <p><strong>כיוון 2 (ניתנת-להחלפה ⟸ יש e' שווה משקל):</strong> אם \(e\) לא ב-MST \(T'\), אז ב-\(T'\) יש קשת אחרת \(e'\) שחוצה את החתך. ממשפט הקשת הבטוחה, חייב \(w(e') \le w(e)\). אבל גם \(w(e') \ge w(e)\) (אחרת \(T \setminus \{e\} \cup \{e'\}\) היה MST קל יותר מ-\(T\)). אז \(w(e') = w(e)\). ∎</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 2 · האלגוריתם</div>
-            <pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">MIN-OVERLAP-MST(G, T):
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 4 · MST עם חפיפה מינימלית עם T נתון</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">MST · alternative MSTs · advanced</span>
+<p>בהינתן גרף לא-מכוון \(G = (V, E)\) ממושקל ו-MST \(T\) שלו, מצא MST אחר \(T'\) כך ש-\(|T \cap T'|\) מינימלי. (אם \(T\) יחיד, אז \(T' = T\).)</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">שלב 1 · מאפיין הקשתות "ניתנות-להחלפה"</div>
+<p><strong>הגדרה:</strong> קשת \(e \in T\) נקראת <em>ניתנת-להחלפה</em> אם קיים MST אחר שלא מכיל את \(e\).</p>
+<p><strong>למה:</strong> \(e = \{u, v\} \in T\) ניתנת-להחלפה אם״ם בקבוצת הצלעות החוצות את החתך \((S, V\setminus S)\) שנוצר ע״י הסרת \(e\) מ-\(T\), קיימת קשת \(e' \neq e\) במשקל \(w(e') = w(e)\).</p>
+<p><strong>הוכחה:</strong></p>
+<p><strong>כיוון 1 (יש e' עם משקל שווה ⟸ ניתנת-להחלפה):</strong> אם נמצאת כזו \(e'\), ניצור \(T'' = T \setminus \{e\} \cup \{e'\}\). \(T''\) עדיין עץ פורש (חתך אחד הוחלף בקשת אחרת), ומשקלו זהה — אז \(T''\) MST שלא מכיל את \(e\).</p>
+<p><strong>כיוון 2 (ניתנת-להחלפה ⟸ יש e' שווה משקל):</strong> אם \(e\) לא ב-MST \(T'\), אז ב-\(T'\) יש קשת אחרת \(e'\) שחוצה את החתך. ממשפט הקשת הבטוחה, חייב \(w(e') \le w(e)\). אבל גם \(w(e') \ge w(e)\) (אחרת \(T \setminus \{e\} \cup \{e'\}\) היה MST קל יותר מ-\(T\)). אז \(w(e') = w(e)\). ∎</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 2 · האלגוריתם</div>
+<pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">MIN-OVERLAP-MST(G, T):
     T' = T
     for each edge e = {u, v} in T:
         # Find S = vertices reachable from u in T \ {e}
@@ -667,48 +581,43 @@
         if e_min exists and w(e_min) = w(e):
             T' = T' \ {e} ∪ {e_min}
     return T'</code></pre>
+</div>
+<div class="step">
+<div class="step-label">שלב 3 · נכונות</div>
+<p>נטען ש-\(T'\) שמופק MST.</p>
+<p>בכל החלפה, מסעיף 1 (כיוון 1): \(T \setminus \{e\} \cup \{e'\}\) MST. ההחלפות עצמן אינן מפריעות זו לזו: אם הסרנו \(e_{1}\) והוספנו \(e'_{1}\), ועכשיו מסתכלים על \(e_{2}\), החתך של \(e_{2}\) ב-\(T \setminus \{e_{2}\}\) נשמר זהה — כי \(e'_{1}\) מחבר את אותם רכיבים כמו \(e_{1}\).</p>
+<p>אם \(e\) אינה ניתנת-להחלפה, היא חייבת להישאר ב-\(T'\) (היא ב<em>כל</em> MST). אם היא ניתנת-להחלפה, מסירים אותה. <strong>סה״כ:</strong> \(|T \cap T'|\) = מספר הקשתות הלא-ניתנות-להחלפה (המינימום האפשרי).</p>
+</div>
+<div class="step">
+<div class="step-label">שלב 4 · סיבוכיות</div>
+<ul>
+<li>לכל קשת \(e \in T\) (\(n-1\) קשתות): מציאת רכיב \(S\) ב-\(O(n)\) דרך DFS על \(T \setminus \{e\}\).</li>
+<li>מציאת קשת אחרת קלה ביותר בחתך: \(O(m)\).</li>
+<li><strong>סה״כ:</strong> \(O(n \cdot (n + m)) = O(nm)\) במקרה הגרוע.</li>
+</ul>
+<p>זמן ריצה ניתן לשיפור ל-\(O(m \log n)\) בעזרת מבני נתונים מתקדמים יותר (Link/Cut Trees), אבל זה מעבר לדרישות הקורס.</p>
+</div>
+<div class="final-answer">
+<strong>אבחנה מרכזית:</strong> קשת ב-MST היא "כפויה" (ב<em>כל</em> MST) אם״ם היא <em>היחידה</em> במשקלה בחתך שלה. כל קשת אחרת ניתנת להחלפה. ה-min-overlap MST שומר רק את הכפויות ומחליף את השאר.
           </div>
+</div></details>
 
-          <div class="step">
-            <div class="step-label">שלב 3 · נכונות</div>
-            <p>נטען ש-\(T'\) שמופק MST.</p>
-            <p>בכל החלפה, מסעיף 1 (כיוון 1): \(T \setminus \{e\} \cup \{e'\}\) MST. ההחלפות עצמן אינן מפריעות זו לזו: אם הסרנו \(e_{1}\) והוספנו \(e'_{1}\), ועכשיו מסתכלים על \(e_{2}\), החתך של \(e_{2}\) ב-\(T \setminus \{e_{2}\}\) נשמר זהה — כי \(e'_{1}\) מחבר את אותם רכיבים כמו \(e_{1}\).</p>
-            <p>אם \(e\) אינה ניתנת-להחלפה, היא חייבת להישאר ב-\(T'\) (היא ב<em>כל</em> MST). אם היא ניתנת-להחלפה, מסירים אותה. <strong>סה״כ:</strong> \(|T \cap T'|\) = מספר הקשתות הלא-ניתנות-להחלפה (המינימום האפשרי).</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">שלב 4 · סיבוכיות</div>
-            <ul>
-              <li>לכל קשת \(e \in T\) (\(n-1\) קשתות): מציאת רכיב \(S\) ב-\(O(n)\) דרך DFS על \(T \setminus \{e\}\).</li>
-              <li>מציאת קשת אחרת קלה ביותר בחתך: \(O(m)\).</li>
-              <li><strong>סה״כ:</strong> \(O(n \cdot (n + m)) = O(nm)\) במקרה הגרוע.</li>
-            </ul>
-            <p>זמן ריצה ניתן לשיפור ל-\(O(m \log n)\) בעזרת מבני נתונים מתקדמים יותר (Link/Cut Trees), אבל זה מעבר לדרישות הקורס.</p>
-          </div>
-
-          <div class="final-answer">
-            <strong>אבחנה מרכזית:</strong> קשת ב-MST היא "כפויה" (ב<em>כל</em> MST) אם״ם היא <em>היחידה</em> במשקלה בחתך שלה. כל קשת אחרת ניתנת להחלפה. ה-min-overlap MST שומר רק את הכפויות ומחליף את השאר.
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <h2>מה לזכור למבחן</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>סיכום MST</div>
-    <div class="box-body">
-      <ul>
-        <li><strong>הגדרה:</strong> עץ פורש (n−1 קשתות) עם משקל כולל מינימלי.</li>
-        <li><strong>משפט הקשת הבטוחה:</strong> תמיד אפשר להוסיף את הקשת הקלה החוצה את חתך שאף קשת בנויה לא חוצה אותו.</li>
-        <li><strong>Prim:</strong> תור קדימויות, מתחיל מקודקוד. \(O(m \log n)\) או \(O(m + n \log n)\).</li>
-        <li><strong>Kruskal:</strong> מיון קשתות + Union-Find. \(O(m \log n)\).</li>
-        <li><strong>טריקים:</strong> חיבור קבוע למשקלים לא משנה MST. שינוי מונוטוני (\(w \to w^{2}\)) משמר MST כל עוד \(w &gt; 0\).</li>
-      </ul>
-    </div>
-  </div>
+</div>
+</div>
+</div>
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>סיכום MST</span></div>
+<div class="kbox-b">
+<ul>
+<li><strong>הגדרה:</strong> עץ פורש (n−1 קשתות) עם משקל כולל מינימלי.</li>
+<li><strong>משפט הקשת הבטוחה:</strong> תמיד אפשר להוסיף את הקשת הקלה החוצה את חתך שאף קשת בנויה לא חוצה אותו.</li>
+<li><strong>Prim:</strong> תור קדימויות, מתחיל מקודקוד. \(O(m \log n)\) או \(O(m + n \log n)\).</li>
+<li><strong>Kruskal:</strong> מיון קשתות + Union-Find. \(O(m \log n)\).</li>
+<li><strong>טריקים:</strong> חיבור קבוע למשקלים לא משנה MST. שינוי מונוטוני (\(w \to w^{2}\)) משמר MST כל עוד \(w &gt; 0\).</li>
+</ul>
+</div>
+</div>
 </main>
 </div>
 </body>

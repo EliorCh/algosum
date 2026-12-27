@@ -179,71 +179,57 @@
 
 <main>
 <span class="page-eyebrow">פרק 7 · סריקות גרף</span>
-  <h1 class="page-title">חיפוש לרוחב<br>· BFS ·</h1>
-  <p class="page-subtitle">סריקה לפי שכבות, מציאת מסלולים קלים ביותר בגרף לא-ממושקל, ומידול בעיות באמצעות גרף.</p>
+<h1 class="page-title">חיפוש לרוחב (<bdi dir="ltr">BFS</bdi>)</h1>
+<p class="hook">סורקים את הגרף בשכבות: קודם כל השכנים, אחר כך השכנים שלהם.</p><p class="klead"><strong><bdi dir="ltr">BFS</bdi></strong> מבקר קודם בכל הקודקודים במרחק 1 מהמקור, אחר כך במרחק 2, וכן הלאה. לכן הוא מוצא מסלול עם <strong>הכי מעט קשתות</strong> בגרף לא ממושקל. הרבה חידות אפשר לפתור כך: כל מצב הוא קודקוד, וכל צעד הוא קשת.</p>
+<div style="text-align:center; margin: 18px 0 8px;">
+<svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
+<!-- Concentric layers showing BFS expansion -->
+<!-- Layer 2 (outermost ring) -->
+<ellipse cx="240" cy="70" fill="#ecfdf5" opacity="0.5" rx="200" ry="55" stroke="#047857" stroke-dasharray="4,3" stroke-width="1.5"></ellipse>
+<!-- Layer 1 -->
+<ellipse cx="240" cy="70" fill="#eff6ff" opacity="0.6" rx="120" ry="35" stroke="#1d4ed8" stroke-dasharray="4,3" stroke-width="1.5"></ellipse>
+<!-- Layer 0 (center, source) -->
+<circle cx="240" cy="70" fill="#fef9e7" r="20" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="240" y="76">s</text>
+<!-- Layer 1 vertices -->
+<circle cx="160" cy="70" fill="#fff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="160" y="74">a</text>
+<circle cx="320" cy="70" fill="#fff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="320" y="74">b</text>
+<circle cx="240" cy="45" fill="#fff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="240" y="49">c</text>
+<!-- Layer 2 vertices -->
+<circle cx="80" cy="70" fill="#fff" r="13" stroke="#047857" stroke-width="2"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="80" y="74">d</text>
+<circle cx="400" cy="70" fill="#fff" r="13" stroke="#047857" stroke-width="2"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="400" y="74">e</text>
+<circle cx="240" cy="115" fill="#fff" r="13" stroke="#047857" stroke-width="2"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="240" y="119">f</text>
+<!-- Tree edges -->
+<line stroke="#475569" stroke-width="1.8" x1="225" x2="173" y1="65" y2="70"></line>
+<line stroke="#475569" stroke-width="1.8" x1="255" x2="307" y1="65" y2="70"></line>
+<line stroke="#475569" stroke-width="1.8" x1="240" x2="240" y1="51" y2="60"></line>
+<line stroke="#475569" stroke-width="1.8" x1="148" x2="93" y1="70" y2="70"></line>
+<line stroke="#475569" stroke-width="1.8" x1="332" x2="387" y1="70" y2="70"></line>
+<line stroke="#475569" stroke-width="1.8" x1="246" x2="246" y1="84" y2="102"></line>
+<!-- Labels -->
+<text fill="#1d4ed8" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="240" y="20">שכבה 1 (d=1)</text>
+<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="240" y="135">שכבה 2 (d=2)</text>
+</svg>
+</div>
 
-  <div style="text-align:center; margin: 18px 0 8px;">
-    <svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;max-width:480px;">
-      <!-- Concentric layers showing BFS expansion -->
-      <!-- Layer 2 (outermost ring) -->
-      <ellipse cx="240" cy="70" rx="200" ry="55" fill="#ecfdf5" stroke="#047857" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
-      <!-- Layer 1 -->
-      <ellipse cx="240" cy="70" rx="120" ry="35" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
-      <!-- Layer 0 (center, source) -->
-      <circle cx="240" cy="70" r="20" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-      <text x="240" y="76" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700" fill="#b45309">s</text>
-
-      <!-- Layer 1 vertices -->
-      <circle cx="160" cy="70" r="14" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="160" y="74" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d4ed8">a</text>
-      <circle cx="320" cy="70" r="14" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="320" y="74" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d4ed8">b</text>
-      <circle cx="240" cy="45" r="14" fill="#fff" stroke="#1d4ed8" stroke-width="2"/>
-      <text x="240" y="49" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#1d4ed8">c</text>
-
-      <!-- Layer 2 vertices -->
-      <circle cx="80" cy="70" r="13" fill="#fff" stroke="#047857" stroke-width="2"/>
-      <text x="80" y="74" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#047857">d</text>
-      <circle cx="400" cy="70" r="13" fill="#fff" stroke="#047857" stroke-width="2"/>
-      <text x="400" y="74" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#047857">e</text>
-      <circle cx="240" cy="115" r="13" fill="#fff" stroke="#047857" stroke-width="2"/>
-      <text x="240" y="119" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#047857">f</text>
-
-      <!-- Tree edges -->
-      <line x1="225" y1="65" x2="173" y2="70" stroke="#475569" stroke-width="1.8"/>
-      <line x1="255" y1="65" x2="307" y2="70" stroke="#475569" stroke-width="1.8"/>
-      <line x1="240" y1="51" x2="240" y2="60" stroke="#475569" stroke-width="1.8"/>
-      <line x1="148" y1="70" x2="93" y2="70" stroke="#475569" stroke-width="1.8"/>
-      <line x1="332" y1="70" x2="387" y2="70" stroke="#475569" stroke-width="1.8"/>
-      <line x1="246" y1="84" x2="246" y2="102" stroke="#475569" stroke-width="1.8"/>
-
-      <!-- Labels -->
-      <text x="240" y="20" text-anchor="middle" font-family="Assistant" font-size="11" fill="#1d4ed8" font-weight="700">שכבה 1 (d=1)</text>
-      <text x="240" y="135" text-anchor="middle" font-family="Assistant" font-size="11" fill="#047857" font-weight="700">שכבה 2 (d=2)</text>
-    </svg>
-  </div>
-
-  <p class="lead">
-    אם DFS "צולל עמוק" — BFS "מתפשט רחב". בכל שלב מבקרים בכל הקודקודים שמרחקם \(k\) מהמקור, ורק אז ממשיכים למרחק \(k+1\). התוצאה: <strong>BFS מוצא מסלול עם הכי פחות קשתות</strong> בין שני קודקודים בגרף לא-ממושקל. זה הופך אותו לאלגוריתם בסיסי לבעיית "המרחק הקצר ביותר", ולמודל הרבה בעיות מהעולם האמיתי דרך גרפים.
-  </p>
-
-  <div class="keypoint">
-    <strong>על המבחן:</strong> שאלה קלאסית — לקחת בעיה (כדים, חידה, רובוט בלוח) ולמדל אותה כגרף. BFS אז יעזור למצוא את הפתרון "המהיר ביותר" (= הכי פחות צעדים). תרגול: מילוי הכדים — דוגמה המקורית בהרצאה.
-  </div>
-
-  <h2>האלגוריתם</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הרעיון</div>
-    <div class="box-body">
-      <p>מתחילים מהקודקוד \(s\). <strong>מרחק</strong> <span class="term">d[v]</span> = מספר הקשתות במסלול הקצר ביותר מ-\(s\) ל-\(v\). נסדר את הקודקודים בתור FIFO ונסרוק לפי הסדר. כל קודקוד נסרק פעם אחת.</p>
-    </div>
-  </div>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">BFS.txt</span>
-  </div>
+<div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> לקחת בעיה (כדים, חידה או רובוט על לוח) ולתאר אותה כגרף. אז <bdi dir="ltr">BFS</bdi> מוצא את הפתרון עם הכי מעט צעדים.</div>
+<h2>האלגוריתם</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הרעיון</span></div>
+<div class="kbox-b">
+<p>מתחילים מהקודקוד \(s\). <strong>מרחק</strong> <span class="term">d[v]</span> = מספר הקשתות במסלול הקצר ביותר מ-\(s\) ל-\(v\). נסדר את הקודקודים בתור FIFO ונסרוק לפי הסדר. כל קודקוד נסרק פעם אחת.</p>
+</div>
+</div>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">BFS.txt</span>
+</div>
 <pre><code class="language-plaintext">BFS(Graph G, source s):
     for each u in V:
         d[u] = ∞
@@ -265,265 +251,215 @@
 
 יעילות: Θ(n + m)
 </code></pre>
-
-  <h2>נכונות — BFS מוצא מסלולים קצרים ביותר</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הטענה</div>
-    <div class="box-body">
-      <p>בסיום BFS מ-\(s\), לכל קודקוד \(v\) שנגיש מ-\(s\): <span class="term">d[v]</span> שווה למרחק האמיתי \(\delta (s, v)\) במונחי <em>מספר קשתות</em>.</p>
-      <p>(אם \(v\) לא נגיש: <span class="term">d[v]</span> נשאר \(\infty\).)</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>אינטואיציה</div>
-    <div class="box-body">
-      <p>BFS מבקר בכל הקודקודים במרחק 0 (רק \(s\)), ואז במרחק 1 (השכנים של \(s\)), ואז במרחק 2 וכך הלאה. כשמגיעים ל-\(v\) בפעם הראשונה, זה <em>הכרחית</em> דרך המסלול הקצר ביותר — כי אחרת היינו צריכים להגיע אליו דרך מסלול ארוך יותר, אבל מסלולים ארוכים יותר מבוקרים <em>אחר כך</em>.</p>
-    </div>
-  </div>
-
-  <h2>דוגמת הרצה — BFS לפי שכבות</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>BFS על גרף לא-מכוון, מתחיל מ-s</div>
-    <div class="box-body">
-
-      <div style="text-align:center; margin: 12px 0;">
-        <svg viewBox="0 0 540 260" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-          <!-- Layer labels on the left side (RTL: actually the right) -->
-          <text x="510" y="50" text-anchor="middle" font-family="Assistant" font-size="11" font-weight="700" fill="#b45309">שכבה 0</text>
-          <text x="510" y="135" text-anchor="middle" font-family="Assistant" font-size="11" font-weight="700" fill="#1d4ed8">שכבה 1</text>
-          <text x="510" y="220" text-anchor="middle" font-family="Assistant" font-size="11" font-weight="700" fill="#047857">שכבה 2</text>
-
-          <!-- Layer 0: s -->
-          <circle cx="240" cy="50" r="24" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-          <text x="240" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="16" font-weight="700" fill="#b45309">s</text>
-          <text x="270" y="56" font-family="JetBrains Mono" font-size="11" fill="#b45309">d=0</text>
-
-          <!-- Layer 1: a, b, c -->
-          <circle cx="120" cy="135" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="120" y="141" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">a</text>
-          <text x="148" y="141" font-family="JetBrains Mono" font-size="11" fill="#1d4ed8">d=1</text>
-
-          <circle cx="240" cy="135" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="240" y="141" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">b</text>
-          <text x="268" y="141" font-family="JetBrains Mono" font-size="11" fill="#1d4ed8">d=1</text>
-
-          <circle cx="360" cy="135" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="360" y="141" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">c</text>
-          <text x="388" y="141" font-family="JetBrains Mono" font-size="11" fill="#1d4ed8">d=1</text>
-
-          <!-- Layer 2: d, e, f -->
-          <circle cx="90" cy="220" r="22" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
-          <text x="90" y="226" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">d</text>
-          <text x="118" y="226" font-family="JetBrains Mono" font-size="11" fill="#047857">d=2</text>
-
-          <circle cx="220" cy="220" r="22" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
-          <text x="220" y="226" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">e</text>
-          <text x="248" y="226" font-family="JetBrains Mono" font-size="11" fill="#047857">d=2</text>
-
-          <circle cx="370" cy="220" r="22" fill="#ecfdf5" stroke="#047857" stroke-width="2"/>
-          <text x="370" y="226" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700">f</text>
-          <text x="398" y="226" font-family="JetBrains Mono" font-size="11" fill="#047857">d=2</text>
-
-          <!-- Tree edges (solid black) -->
-          <line x1="223" y1="65" x2="135" y2="120" stroke="#1d4ed8" stroke-width="2.5"/>
-          <line x1="240" y1="74" x2="240" y2="113" stroke="#1d4ed8" stroke-width="2.5"/>
-          <line x1="257" y1="65" x2="345" y2="120" stroke="#1d4ed8" stroke-width="2.5"/>
-
-          <line x1="115" y1="156" x2="95" y2="199" stroke="#047857" stroke-width="2.5"/>
-          <line x1="232" y1="156" x2="222" y2="199" stroke="#047857" stroke-width="2.5"/>
-          <line x1="355" y1="156" x2="372" y2="199" stroke="#047857" stroke-width="2.5"/>
-
-          <!-- Cross-layer edges (within same layer or back to source) -->
-          <!-- Non-tree edges (dashed - exist but not used by BFS tree) -->
-          <line x1="142" y1="135" x2="218" y2="135" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <line x1="262" y1="135" x2="338" y2="135" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <line x1="242" y1="220" x2="348" y2="220" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-        </svg>
-      </div>
-
-      <p><strong>סדר התור (FIFO):</strong></p>
-      <ol>
-        <li>הכנס \(s\). שלוף \(s\), גלה את \(a, b, c\) (כולם במרחק 1) והכנס אותם.</li>
-        <li>שלוף \(a\), גלה את \(d\) (מרחק 2). הכנס.</li>
-        <li>שלוף \(b\), גלה את \(e\). הכנס.</li>
-        <li>שלוף \(c\), גלה את \(f\). הכנס.</li>
-        <li>שלוף \(d, e, f\) — אין שכנים חדשים. סיום.</li>
-      </ol>
-
-      <p><strong>תוצאות:</strong> <span class="term">d[s]=0, d[a]=d[b]=d[c]=1, d[d]=d[e]=d[f]=2</span>.</p>
-
-      <p><strong>הקווים הכחולים/ירוקים:</strong> קשתות עץ BFS. <strong>הקווים האפורים המקווקווים:</strong> קשתות שבגרף המקורי אבל לא נכללו בעץ (קשתות בין קודקודים באותה שכבה או חוזרות לאחור).</p>
-
-      <p><strong>תכונה מרכזית:</strong> כל קודקוד בשכבה \(k\) מחובר ל-\(s\) דרך מסלול עץ באורך בדיוק \(k\). זה המסלול הקצר ביותר ב-\(G\).</p>
-    </div>
-  </div>
-
-  <h2>BFS עץ המסלולים הקצרים ביותר</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>בניית עץ BFS</div>
-    <div class="box-body">
-      <p>בריצת BFS, כל קודקוד \(v\) (פרט ל-\(s\)) מקבל <em>אב</em> <span class="term">p[v]</span> — הקודקוד ממנו גילינו את \(v\). הקשתות <span class="term">{p[v], v}</span> יוצרות עץ <strong>שורש</strong> \(s\), כאשר המסלול מ-\(s\) לכל \(v\) הוא מסלול קצר ביותר בגרף המקורי.</p>
-      <p><strong>חשוב:</strong> עץ ה-BFS נותן <em>מסלול אחד</em> לכל קודקוד. אבל לפעמים יש <em>כמה</em> מסלולים קצרים ביותר ל-\(v\), ועץ BFS מציג רק אחד מהם (השרירותית הראשונה שהאלגוריתם פגש).</p>
-    </div>
-  </div>
-
-  <h3>גרף המסלולים הקצרים ביותר — מציאת <em>כל</em> המסלולים</h3>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הגדרה</div>
-    <div class="box-body">
-      <p><strong>גרף המסלולים הקצרים</strong> \(G^* = (V^*, E^*)\): תת-גרף של \(G\) שמכיל קודקוד \(v\) ⇔ \(v\) נגיש מ-\(s\), וקשת \((u, v) \in E^*\) ⇔ הקשת קיימת ב-\(G\) וגם <span class="term">d[v] = d[u] + 1</span>.</p>
-      <p><strong>מה היא נותנת:</strong> כל מסלול ב-\(G^*\) מ-\(s\) ל-\(v\) הוא מסלול קצר ביותר ב-\(G\). ההפך גם נכון.</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>בנייה דרך BFS</div>
-    <div class="box-body">
-      <p>בריצת BFS, אחרי שחשבנו <span class="term">d[v]</span> לכל הקודקודים:</p>
-      <pre style="margin-top:6px;"><code class="language-plaintext">E* = ∅
+<h2>נכונות — BFS מוצא מסלולים קצרים ביותר</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>הטענה</span></div>
+<div class="kbox-b">
+<p>בסיום BFS מ-\(s\), לכל קודקוד \(v\) שנגיש מ-\(s\): <span class="term">d[v]</span> שווה למרחק האמיתי \(\delta (s, v)\) במונחי <em>מספר קשתות</em>.</p>
+<p>(אם \(v\) לא נגיש: <span class="term">d[v]</span> נשאר \(\infty\).)</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>אינטואיציה</span></div>
+<div class="kbox-b">
+<p>BFS מבקר בכל הקודקודים במרחק 0 (רק \(s\)), ואז במרחק 1 (השכנים של \(s\)), ואז במרחק 2 וכך הלאה. כשמגיעים ל-\(v\) בפעם הראשונה, זה <em>הכרחית</em> דרך המסלול הקצר ביותר — כי אחרת היינו צריכים להגיע אליו דרך מסלול ארוך יותר, אבל מסלולים ארוכים יותר מבוקרים <em>אחר כך</em>.</p>
+</div>
+</div>
+<h2>דוגמת הרצה — BFS לפי שכבות</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>BFS על גרף לא-מכוון, מתחיל מ-s</span></div>
+<div class="kbox-b">
+<div style="text-align:center; margin: 12px 0;">
+<svg style="max-width:100%;height:auto;" viewbox="0 0 540 260" xmlns="http://www.w3.org/2000/svg">
+<!-- Layer labels on the left side (RTL: actually the right) -->
+<text fill="#b45309" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="510" y="50">שכבה 0</text>
+<text fill="#1d4ed8" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="510" y="135">שכבה 1</text>
+<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="510" y="220">שכבה 2</text>
+<!-- Layer 0: s -->
+<circle cx="240" cy="50" fill="#fef9e7" r="24" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="240" y="56">s</text>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="11" x="270" y="56">d=0</text>
+<!-- Layer 1: a, b, c -->
+<circle cx="120" cy="135" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="120" y="141">a</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="148" y="141">d=1</text>
+<circle cx="240" cy="135" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="240" y="141">b</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="268" y="141">d=1</text>
+<circle cx="360" cy="135" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="360" y="141">c</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="388" y="141">d=1</text>
+<!-- Layer 2: d, e, f -->
+<circle cx="90" cy="220" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="90" y="226">d</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="11" x="118" y="226">d=2</text>
+<circle cx="220" cy="220" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="226">e</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="11" x="248" y="226">d=2</text>
+<circle cx="370" cy="220" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="226">f</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="11" x="398" y="226">d=2</text>
+<!-- Tree edges (solid black) -->
+<line stroke="#1d4ed8" stroke-width="2.5" x1="223" x2="135" y1="65" y2="120"></line>
+<line stroke="#1d4ed8" stroke-width="2.5" x1="240" x2="240" y1="74" y2="113"></line>
+<line stroke="#1d4ed8" stroke-width="2.5" x1="257" x2="345" y1="65" y2="120"></line>
+<line stroke="#047857" stroke-width="2.5" x1="115" x2="95" y1="156" y2="199"></line>
+<line stroke="#047857" stroke-width="2.5" x1="232" x2="222" y1="156" y2="199"></line>
+<line stroke="#047857" stroke-width="2.5" x1="355" x2="372" y1="156" y2="199"></line>
+<!-- Cross-layer edges (within same layer or back to source) -->
+<!-- Non-tree edges (dashed - exist but not used by BFS tree) -->
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="142" x2="218" y1="135" y2="135"></line>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="262" x2="338" y1="135" y2="135"></line>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="242" x2="348" y1="220" y2="220"></line>
+</svg>
+</div>
+<p><strong>סדר התור (FIFO):</strong></p>
+<ol>
+<li>הכנס \(s\). שלוף \(s\), גלה את \(a, b, c\) (כולם במרחק 1) והכנס אותם.</li>
+<li>שלוף \(a\), גלה את \(d\) (מרחק 2). הכנס.</li>
+<li>שלוף \(b\), גלה את \(e\). הכנס.</li>
+<li>שלוף \(c\), גלה את \(f\). הכנס.</li>
+<li>שלוף \(d, e, f\) — אין שכנים חדשים. סיום.</li>
+</ol>
+<p><strong>תוצאות:</strong> <span class="term">d[s]=0, d[a]=d[b]=d[c]=1, d[d]=d[e]=d[f]=2</span>.</p>
+<p><strong>הקווים הכחולים/ירוקים:</strong> קשתות עץ BFS. <strong>הקווים האפורים המקווקווים:</strong> קשתות שבגרף המקורי אבל לא נכללו בעץ (קשתות בין קודקודים באותה שכבה או חוזרות לאחור).</p>
+<p><strong>תכונה מרכזית:</strong> כל קודקוד בשכבה \(k\) מחובר ל-\(s\) דרך מסלול עץ באורך בדיוק \(k\). זה המסלול הקצר ביותר ב-\(G\).</p>
+</div>
+</div>
+<h2>BFS עץ המסלולים הקצרים ביותר</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>בניית עץ BFS</span></div>
+<div class="kbox-b">
+<p>בריצת BFS, כל קודקוד \(v\) (פרט ל-\(s\)) מקבל <em>אב</em> <span class="term">p[v]</span> — הקודקוד ממנו גילינו את \(v\). הקשתות <span class="term">{p[v], v}</span> יוצרות עץ <strong>שורש</strong> \(s\), כאשר המסלול מ-\(s\) לכל \(v\) הוא מסלול קצר ביותר בגרף המקורי.</p>
+<p><strong>חשוב:</strong> עץ ה-BFS נותן <em>מסלול אחד</em> לכל קודקוד. אבל לפעמים יש <em>כמה</em> מסלולים קצרים ביותר ל-\(v\), ועץ BFS מציג רק אחד מהם (השרירותית הראשונה שהאלגוריתם פגש).</p>
+</div>
+</div>
+<h3>גרף המסלולים הקצרים ביותר — מציאת <em>כל</em> המסלולים</h3>
+<div class="kbox formula">
+<div class="kbox-h"><span>הגדרה</span></div>
+<div class="kbox-b">
+<p><strong>גרף המסלולים הקצרים</strong> \(G^* = (V^*, E^*)\): תת-גרף של \(G\) שמכיל קודקוד \(v\) ⇔ \(v\) נגיש מ-\(s\), וקשת \((u, v) \in E^*\) ⇔ הקשת קיימת ב-\(G\) וגם <span class="term">d[v] = d[u] + 1</span>.</p>
+<p><strong>מה היא נותנת:</strong> כל מסלול ב-\(G^*\) מ-\(s\) ל-\(v\) הוא מסלול קצר ביותר ב-\(G\). ההפך גם נכון.</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>בנייה דרך BFS</span></div>
+<div class="kbox-b">
+<p>בריצת BFS, אחרי שחשבנו <span class="term">d[v]</span> לכל הקודקודים:</p>
+<pre style="margin-top:6px;"><code class="language-plaintext">E* = ∅
 for each edge (u, v) in E:
     if d[v] = d[u] + 1:
         E* = E* ∪ {(u, v)}</code></pre>
-      <p>סיבוכיות: \(\Theta (n+m)\) נוסף ל-BFS.</p>
-      <p><strong>מבנה:</strong> \(G^*\) הוא DAG מכוון משכבות, כל קשת מקדמת בדיוק שכבה אחת. ספירת מסלולים: אפשר לחשב את "מספר המסלולים הקצרים מ-\(s\) ל-\(v\)" ב-\(G^*\) דרך DP פשוט.</p>
-    </div>
-  </div>
-
-  <h2>מידול בעיות באמצעות גרף — בעיית מילוי הכדים</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>בעיית הכדים</div>
-    <div class="box-body">
-      <p><strong>הבעיה:</strong> שני כדים, אחד בגודל \(a=5\) ליטר ואחד בגודל \(b=3\) ליטר. אפשר: למלא את אחד הכדים עד הסוף, לרוקן אחד, או להעביר מים מאחד לשני עד שאחד מלא או השני ריק. <strong>שאלה:</strong> כמה צעדים מינימליים נדרשים כדי להשיג בדיוק 4 ליטר באחד הכדים?</p>
-
-      <p><strong>מידול לגרף:</strong></p>
-      <ul>
-        <li><strong>קודקוד:</strong> זוג \((x, y)\) שמייצג כמות מים בשני הכדים. \(0 \le x \le 5, 0 \le y \le 3\). סה״כ 6×4 = 24 מצבים אפשריים.</li>
-        <li><strong>קשת:</strong> מ-\((x,y)\) ל-\((x',y')\) אם״ם פעולה חוקית אחת מובילה ממצב אחד לשני.</li>
-        <li><strong>מצב התחלתי:</strong> \((0, 0)\). <strong>מצב מטרה:</strong> כל מצב שבו \(x=4\) או \(y=4\).</li>
-      </ul>
-
-      <p><strong>פתרון:</strong> BFS מ-\((0,0)\). המרחק לראשון מצב-המטרה = מספר הפעולות המינימלי.</p>
-
-      <p>סיבוכיות: \(O(ab)\) מצבים, \(O(ab)\) קשתות (כל מצב יש לו לכל היותר 6 פעולות לבצע). BFS רץ ב-\(\Theta (ab)\).</p>
-    </div>
-  </div>
-
-  <h2>השוואה — DFS vs BFS</h2>
-
-  <table>
-    <tr><th>אפיון</th><th>DFS</th><th>BFS</th></tr>
-    <tr><td>מבנה</td><td>סטאק (רקורסיה)</td><td>תור FIFO</td></tr>
-    <tr><td>מאפיין מרכזי</td><td>זמני \(d, f\)</td><td>מרחק <span class="term">d[v]</span></td></tr>
-    <tr><td>מסלולים</td><td>כל מסלול (לא בהכרח קצר)</td><td>מסלול קצר ביותר (במס׳ קשתות)</td></tr>
-    <tr><td>סיבוכיות</td><td>\(\Theta (n+m)\)</td><td>\(\Theta (n+m)\)</td></tr>
-    <tr><td>שימושים</td><td>SCC, מעגלים, גשרים</td><td>מסלולים קצרים, מידול בעיות</td></tr>
-  </table>
-
-  <h2>תרגילים מהפרקטיקה</h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 1 · practice3 שאלה 7 — מימוש BFS וניתוח נכונות</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">BFS · invariant proof</span>
-          <p>בריצת BFS, נטען שלכל זוג קודקודים \(u, v\) שמופיעים בתור באותו זמן: <span class="term">d[u] ≤ d[v]</span> אם״ם \(u\) הוצא ל-Q לפני \(v\). הוכח את הטענה.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">אינווריאנט</div>
-            <p>נטען: בכל רגע במהלך BFS, אם התור מכיל את הקודקודים \(v_{1}, v_{2}, ..., v_{k}\) לפי סדר ההכנסה, אז:</p>
+<p>סיבוכיות: \(\Theta (n+m)\) נוסף ל-BFS.</p>
+<p><strong>מבנה:</strong> \(G^*\) הוא DAG מכוון משכבות, כל קשת מקדמת בדיוק שכבה אחת. ספירת מסלולים: אפשר לחשב את "מספר המסלולים הקצרים מ-\(s\) ל-\(v\)" ב-\(G^*\) דרך DP פשוט.</p>
+</div>
+</div>
+<h2>מידול בעיות באמצעות גרף — בעיית מילוי הכדים</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>בעיית הכדים</span></div>
+<div class="kbox-b">
+<p><strong>הבעיה:</strong> שני כדים, אחד בגודל \(a=5\) ליטר ואחד בגודל \(b=3\) ליטר. אפשר: למלא את אחד הכדים עד הסוף, לרוקן אחד, או להעביר מים מאחד לשני עד שאחד מלא או השני ריק. <strong>שאלה:</strong> כמה צעדים מינימליים נדרשים כדי להשיג בדיוק 4 ליטר באחד הכדים?</p>
+<p><strong>מידול לגרף:</strong></p>
+<ul>
+<li><strong>קודקוד:</strong> זוג \((x, y)\) שמייצג כמות מים בשני הכדים. \(0 \le x \le 5, 0 \le y \le 3\). סה״כ 6×4 = 24 מצבים אפשריים.</li>
+<li><strong>קשת:</strong> מ-\((x,y)\) ל-\((x',y')\) אם״ם פעולה חוקית אחת מובילה ממצב אחד לשני.</li>
+<li><strong>מצב התחלתי:</strong> \((0, 0)\). <strong>מצב מטרה:</strong> כל מצב שבו \(x=4\) או \(y=4\).</li>
+</ul>
+<p><strong>פתרון:</strong> BFS מ-\((0,0)\). המרחק לראשון מצב-המטרה = מספר הפעולות המינימלי.</p>
+<p>סיבוכיות: \(O(ab)\) מצבים, \(O(ab)\) קשתות (כל מצב יש לו לכל היותר 6 פעולות לבצע). BFS רץ ב-\(\Theta (ab)\).</p>
+</div>
+</div>
+<h2>השוואה — DFS vs BFS</h2>
+<table>
+<tr><th>אפיון</th><th>DFS</th><th>BFS</th></tr>
+<tr><td>מבנה</td><td>סטאק (רקורסיה)</td><td>תור FIFO</td></tr>
+<tr><td>מאפיין מרכזי</td><td>זמני \(d, f\)</td><td>מרחק <span class="term">d[v]</span></td></tr>
+<tr><td>מסלולים</td><td>כל מסלול (לא בהכרח קצר)</td><td>מסלול קצר ביותר (במס׳ קשתות)</td></tr>
+<tr><td>סיבוכיות</td><td>\(\Theta (n+m)\)</td><td>\(\Theta (n+m)\)</td></tr>
+<tr><td>שימושים</td><td>SCC, מעגלים, גשרים</td><td>מסלולים קצרים, מידול בעיות</td></tr>
+</table>
+<h2>תרגילים</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1 · מימוש BFS וניתוח נכונות</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">BFS · invariant proof</span>
+<p>בריצת BFS, נטען שלכל זוג קודקודים \(u, v\) שמופיעים בתור באותו זמן: <span class="term">d[u] ≤ d[v]</span> אם״ם \(u\) הוצא ל-Q לפני \(v\). הוכח את הטענה.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">אינווריאנט</div>
+<p>נטען: בכל רגע במהלך BFS, אם התור מכיל את הקודקודים \(v_{1}, v_{2}, ..., v_{k}\) לפי סדר ההכנסה, אז:</p>
             $$d[v_1] \leq d[v_2] \leq \ldots \leq d[v_k] \leq d[v_1] + 1$$
             <p>(כלומר, ה-d-ים מסודרים, וההפרש בין הראשון לאחרון בתור הוא לכל היותר 1.)</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">הוכחה באינדוקציה על מס׳ פעולות התור</div>
-            <p><strong>בסיס:</strong> בתחילה התור מכיל רק \(s\), ו-<span class="term">d[s] = 0</span>. האינווריאנט מתקיים טריוויאלית.</p>
-
-            <p><strong>צעד הוצאה (dequeue u):</strong> נסיר את \(v_{1} = u\). הסדר נשמר. ההפרש בין הראשון לאחרון לאחר ההסרה הוא לכל היותר <span class="term">d[v_k] - d[v_2]</span> ≤ <span class="term">d[v_k] - d[v_1]</span> ≤ 1. ✓</p>
-
-            <p><strong>צעד הכנסה (enqueue x):</strong> כש-\(u\) נסרק (כעת הוצא), הוסף \(x\) שכן של \(u\) וצבעו לבן. הקובע: <span class="term">d[x] = d[u] + 1</span>. נטעון ש-<span class="term">d[x]</span> גדול-שווה לכל ה-<span class="term">d[vᵢ]</span> בתור.</p>
-            <p>בזמן הסריקה של \(u\), היה \(u\) בראש התור לפני ההוצאה. אז כל \(v_{i}\) בתור (שנכנסו אחרי \(u\)) קיימים בגלל <span class="term">d[vᵢ] ≥ d[u] = d[x] - 1</span>, וההפרש ביניהם לכל היותר 1. אז <span class="term">d[vᵢ] ∈ {d[u], d[u]+1}</span>, ו-<span class="term">d[x] = d[u]+1 ≥ d[vᵢ]</span>. בנוסף, <span class="term">d[x] = d[v_1] + 1</span> כי <span class="term">v_1</span> זה ה-\(u\) שיצא. האינווריאנט נשמר. ∎</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+<div class="step">
+<div class="step-label">הוכחה באינדוקציה על מס׳ פעולות התור</div>
+<p><strong>בסיס:</strong> בתחילה התור מכיל רק \(s\), ו-<span class="term">d[s] = 0</span>. האינווריאנט מתקיים טריוויאלית.</p>
+<p><strong>צעד הוצאה (dequeue u):</strong> נסיר את \(v_{1} = u\). הסדר נשמר. ההפרש בין הראשון לאחרון לאחר ההסרה הוא לכל היותר <span class="term">d[v_k] - d[v_2]</span> ≤ <span class="term">d[v_k] - d[v_1]</span> ≤ 1. ✓</p>
+<p><strong>צעד הכנסה (enqueue x):</strong> כש-\(u\) נסרק (כעת הוצא), הוסף \(x\) שכן של \(u\) וצבעו לבן. הקובע: <span class="term">d[x] = d[u] + 1</span>. נטעון ש-<span class="term">d[x]</span> גדול-שווה לכל ה-<span class="term">d[vᵢ]</span> בתור.</p>
+<p>בזמן הסריקה של \(u\), היה \(u\) בראש התור לפני ההוצאה. אז כל \(v_{i}\) בתור (שנכנסו אחרי \(u\)) קיימים בגלל <span class="term">d[vᵢ] ≥ d[u] = d[x] - 1</span>, וההפרש ביניהם לכל היותר 1. אז <span class="term">d[vᵢ] ∈ {d[u], d[u]+1}</span>, ו-<span class="term">d[x] = d[u]+1 ≥ d[vᵢ]</span>. בנוסף, <span class="term">d[x] = d[v_1] + 1</span> כי <span class="term">v_1</span> זה ה-\(u\) שיצא. האינווריאנט נשמר. ∎</p>
+</div>
+<div class="final-answer">
             התוצאה: BFS באמת מבצע "סריקה לפי שכבות" — קודקודים במרחק \(k\) נכנסים לתור לפני קודקודים במרחק \(k+1\).
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 2 · practice3 שאלה 6 — תכונות גרף המסלולים הקצרים</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">BFS · shortest paths graph properties</span>
-          <p>יהי \(G = (V, E)\) גרף מכוון, \(s \in V\), ותהי \((u, v) \in E\). הוכח:</p>
-          <p><strong>(א)</strong> \((u, v)\) שייכת לגרף המסלולים הקצרים ביותר מ-\(s\) אם״ם \(\delta (s, v) = \delta (s, u) + 1\) וגם \(\delta (s, u) &lt; \infty\).</p>
-          <p><strong>(ב)</strong> בגרף המסלולים הקצרים ביותר מ-\(s\) אין מעגל.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף א — כיוון 1: התנאי גורר שהקשת בגרף</div>
-            <p>נניח \(\delta (s, v) = \delta (s, u) + 1\) ו-\(\delta (s, u) &lt; \infty\). מהשני, יש מסלול קצר ביותר <span class="term">P_u</span> מ-\(s\) ל-\(u\) באורך \(\delta (s, u)\).</p>
-            <p>נשרשר את הקשת \((u, v)\) לסוף <span class="term">P_u</span>: נקבל מסלול חוקי מ-\(s\) ל-\(v\) באורך \(\delta (s, u) + 1 = \delta (s, v)\). זה מסלול קצר ביותר, והקשת \((u, v)\) משתתפת בו. לכן \((u, v)\) בגרף המסלולים הקצרים. ✓</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף א — כיוון 2: הקשת בגרף גוררת את התנאי</div>
-            <p>נניח \((u, v)\) בגרף המסלולים הקצרים. אז קיים מסלול קצר ביותר \(P\) מ-\(s\) ל-\(v\) שעובר דרך הקשת \((u, v)\). הקודקוד הקודם לפני \(v\) ב-\(P\) הוא \(u\).</p>
-            <p>מ"אי-שוויון המשולש — המקרה ההדוק" (תכונה ידועה של מסלולים קצרים): אם \(u\) הוא הקודקוד הלפני-אחרון במסלול קצר ביותר מ-\(s\) ל-\(v\), אז \(\delta (s, v) = \delta (s, u) + 1\). ובוודאי \(\delta (s, u) &lt; \infty\) כי קיים מסלול. ✓</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב — אין מעגלים בגרף המסלולים הקצרים</div>
-            <p>נניח בשלילה שיש מעגל \((v_{0}, v_{1}, ..., v_{k} = v_{0})\) באורך \(k \ge 1\) בגרף המסלולים הקצרים.</p>
-            <p>מסעיף א, לכל קשת \((v_{i}, v_{i+1})\) במעגל:</p>
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2 · תכונות גרף המסלולים הקצרים</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">BFS · shortest paths graph properties</span>
+<p>יהי \(G = (V, E)\) גרף מכוון, \(s \in V\), ותהי \((u, v) \in E\). הוכח:</p>
+<p><strong>(א)</strong> \((u, v)\) שייכת לגרף המסלולים הקצרים ביותר מ-\(s\) אם״ם \(\delta (s, v) = \delta (s, u) + 1\) וגם \(\delta (s, u) &lt; \infty\).</p>
+<p><strong>(ב)</strong> בגרף המסלולים הקצרים ביותר מ-\(s\) אין מעגל.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף א — כיוון 1: התנאי גורר שהקשת בגרף</div>
+<p>נניח \(\delta (s, v) = \delta (s, u) + 1\) ו-\(\delta (s, u) &lt; \infty\). מהשני, יש מסלול קצר ביותר <span class="term">P_u</span> מ-\(s\) ל-\(u\) באורך \(\delta (s, u)\).</p>
+<p>נשרשר את הקשת \((u, v)\) לסוף <span class="term">P_u</span>: נקבל מסלול חוקי מ-\(s\) ל-\(v\) באורך \(\delta (s, u) + 1 = \delta (s, v)\). זה מסלול קצר ביותר, והקשת \((u, v)\) משתתפת בו. לכן \((u, v)\) בגרף המסלולים הקצרים. ✓</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף א — כיוון 2: הקשת בגרף גוררת את התנאי</div>
+<p>נניח \((u, v)\) בגרף המסלולים הקצרים. אז קיים מסלול קצר ביותר \(P\) מ-\(s\) ל-\(v\) שעובר דרך הקשת \((u, v)\). הקודקוד הקודם לפני \(v\) ב-\(P\) הוא \(u\).</p>
+<p>מ"אי-שוויון המשולש — המקרה ההדוק" (תכונה ידועה של מסלולים קצרים): אם \(u\) הוא הקודקוד הלפני-אחרון במסלול קצר ביותר מ-\(s\) ל-\(v\), אז \(\delta (s, v) = \delta (s, u) + 1\). ובוודאי \(\delta (s, u) &lt; \infty\) כי קיים מסלול. ✓</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב — אין מעגלים בגרף המסלולים הקצרים</div>
+<p>נניח בשלילה שיש מעגל \((v_{0}, v_{1}, ..., v_{k} = v_{0})\) באורך \(k \ge 1\) בגרף המסלולים הקצרים.</p>
+<p>מסעיף א, לכל קשת \((v_{i}, v_{i+1})\) במעגל:</p>
             $$\delta(s, v_{i+1}) = \delta(s, v_i) + 1$$
             <p>נסכם על פני כל קשתות המעגל:</p>
             $$\sum_{i=0}^{k-1} \delta(s, v_{i+1}) = \sum_{i=0}^{k-1} \delta(s, v_i) + k$$
             <p>שני האגפים שווים כיוון ש-\(v_{0} = v_{k}\) (סכומים מחזוריים זהים). לכן \(0 = k\). אבל \(k \ge 1\) — סתירה. ∎</p>
-          </div>
-
-          <div class="final-answer">
+</div>
+<div class="final-answer">
             (א) הקשת בגרף המסלולים הקצרים ⇔ היא "שומרת" על האורך הקצר ביותר. (ב) גרף המסלולים הקצרים תמיד DAG — תוצאה חזקה, היא ההוכחה שאפשר לעשות עליו DP לספירת מסלולים.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <h2>מה לזכור למבחן</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>סיכום BFS</div>
-    <div class="box-body">
-      <ul>
-        <li><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</li>
-        <li><strong>מבנה נתונים:</strong> תור FIFO.</li>
-        <li><strong>תוצרים:</strong> <span class="term">d[v]</span> (מרחק בקשתות) ו-<span class="term">p[v]</span> (אב בעץ).</li>
-        <li><strong>נכונות:</strong> <span class="term">d[v] = δ(s,v)</span> לכל קודקוד נגיש.</li>
-        <li><strong>שימוש מרכזי:</strong> מסלולים קצרים בגרף לא-ממושקל. למידול בעיות ← מצבי-מערכת כקודקודים, פעולות כקשתות.</li>
-      </ul>
-    </div>
-  </div>
+</div>
+</div>
+</div>
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>סיכום BFS</span></div>
+<div class="kbox-b">
+<ul>
+<li><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</li>
+<li><strong>מבנה נתונים:</strong> תור FIFO.</li>
+<li><strong>תוצרים:</strong> <span class="term">d[v]</span> (מרחק בקשתות) ו-<span class="term">p[v]</span> (אב בעץ).</li>
+<li><strong>נכונות:</strong> <span class="term">d[v] = δ(s,v)</span> לכל קודקוד נגיש.</li>
+<li><strong>שימוש מרכזי:</strong> מסלולים קצרים בגרף לא-ממושקל. למידול בעיות ← מצבי-מערכת כקודקודים, פעולות כקשתות.</li>
+</ul>
+</div>
+</div>
 </main>
 </div>
 </body>

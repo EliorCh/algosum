@@ -179,158 +179,128 @@
 
 <main>
 <span class="page-eyebrow">פרק 8 · מסלולים קלים ביותר א׳</span>
-  <h1 class="page-title">Bellman-Ford<br>ושיטת פורד</h1>
-  <p class="page-subtitle">הגדרת בעיית המק״בים, פעולת Relax, 4 ההבחנות של שיטת פורד, ואלגוריתם Bellman-Ford.</p>
+<h1 class="page-title">מסלולים קלים ביותר: <bdi dir="ltr">Relax</bdi> ו-<bdi dir="ltr">Bellman-Ford</bdi></h1>
+<p class="hook">לכל קשת יש מחיר. איך מוצאים את הדרך הזולה ביותר?</p><p class="klead"><strong>מסלול קל ביותר</strong> הוא מסלול שסכום המשקלים שלו הכי קטן. הפעולה הבסיסית היא <strong><bdi dir="ltr">Relax</bdi></strong>: בודקים אם מעבר דרך קשת מסוימת משפר את המרחק הידוע. <strong><bdi dir="ltr">Bellman-Ford</bdi></strong> מפעיל אותה על כל הקשתות שוב ושוב, ועובד גם עם משקלים שליליים.</p>
+<div style="text-align:center; margin: 18px 0 8px;">
+<svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-hero8" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"></path>
+</marker>
+</defs>
+<!-- Before Relax -->
+<text fill="#475569" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="100" y="20">לפני Relax</text>
+<circle cx="50" cy="70" fill="#fef9e7" r="22" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="50" y="68">u</text>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="50" y="82">d=5</text>
+<circle cx="170" cy="70" fill="#fff" r="22" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="170" y="68">v</text>
+<text fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="170" y="82">d=12</text>
+<line marker-end="url(#arrow-hero8)" stroke="#94a3b8" stroke-width="2" x1="72" x2="148" y1="70" y2="70"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="110" y="63">w=3</text>
+<!-- Arrow showing Relax -->
+<text fill="#047857" font-family="Assistant" font-size="14" font-weight="700" text-anchor="middle" x="240" y="65">Relax(u,v)</text>
+<text fill="#475569" font-family="Assistant" font-size="11" text-anchor="middle" x="240" y="82">5+3 &lt; 12</text>
+<line marker-end="url(#arrow-hero8)" stroke="#047857" stroke-width="2.5" x1="208" x2="272" y1="100" y2="100"></line>
+<!-- After Relax -->
+<text fill="#475569" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="380" y="20">אחרי Relax</text>
+<circle cx="330" cy="70" fill="#fef9e7" r="22" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="330" y="68">u</text>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="330" y="82">d=5</text>
+<circle cx="450" cy="70" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2.5"></circle>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="450" y="68">v</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="450" y="82">d=8</text>
+<line marker-end="url(#arrow-hero8)" stroke="#047857" stroke-width="3" x1="352" x2="428" y1="70" y2="70"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="390" y="63">w=3</text>
+<!-- Bottom label -->
+<text fill="#475569" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="240" y="130">השיפור: ערך d[v] עודכן מ-12 ל-8</text>
+</svg>
+</div>
 
-  <div style="text-align:center; margin: 18px 0 8px;">
-    <svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;max-width:480px;">
-      <defs>
-        <marker id="arrow-hero8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
-        </marker>
-      </defs>
-
-      <!-- Before Relax -->
-      <text x="100" y="20" text-anchor="middle" font-family="Assistant" font-size="11" font-weight="700" fill="#475569">לפני Relax</text>
-      <circle cx="50" cy="70" r="22" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-      <text x="50" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#b45309">u</text>
-      <text x="50" y="82" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#b45309">d=5</text>
-      <circle cx="170" cy="70" r="22" fill="#fff" stroke="#475569" stroke-width="2"/>
-      <text x="170" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700">v</text>
-      <text x="170" y="82" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#475569">d=12</text>
-      <line x1="72" y1="70" x2="148" y2="70" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow-hero8)"/>
-      <text x="110" y="63" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#be123c">w=3</text>
-
-      <!-- Arrow showing Relax -->
-      <text x="240" y="65" text-anchor="middle" font-family="Assistant" font-size="14" font-weight="700" fill="#047857">Relax(u,v)</text>
-      <text x="240" y="82" text-anchor="middle" font-family="Assistant" font-size="11" fill="#475569">5+3 &lt; 12</text>
-      <line x1="208" y1="100" x2="272" y2="100" stroke="#047857" stroke-width="2.5" marker-end="url(#arrow-hero8)"/>
-
-      <!-- After Relax -->
-      <text x="380" y="20" text-anchor="middle" font-family="Assistant" font-size="11" font-weight="700" fill="#475569">אחרי Relax</text>
-      <circle cx="330" cy="70" r="22" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-      <text x="330" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#b45309">u</text>
-      <text x="330" y="82" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#b45309">d=5</text>
-      <circle cx="450" cy="70" r="22" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
-      <text x="450" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#047857">v</text>
-      <text x="450" y="82" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#047857" font-weight="700">d=8</text>
-      <line x1="352" y1="70" x2="428" y2="70" stroke="#047857" stroke-width="3" marker-end="url(#arrow-hero8)"/>
-      <text x="390" y="63" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#be123c">w=3</text>
-
-      <!-- Bottom label -->
-      <text x="240" y="130" text-anchor="middle" font-family="Assistant" font-size="11" fill="#475569" font-weight="700">השיפור: ערך d[v] עודכן מ-12 ל-8</text>
-    </svg>
-  </div>
-
-  <p class="lead">
-    זה הפרק הבסיסי של 3 פרקי המק״בים בקורס. כל מה שעושים פה הוא להוסיף <strong>משקלים</strong> לקשתות בגרף ולהגדיר בעיה חדשה: מצא מסלול מ-\(s\) ל-\(v\) שמשקלו הכולל הוא מינימלי.
-    הכלי המרכזי הוא פעולת <strong>Relax</strong>, ו-4 הבחנות פשוטות עליה — כל אלגוריתם בקורס שמטפל בבעיה הזו מקיים את ההבחנות האלה.
-    ה<em>שיא</em> של הפרק: אלגוריתם <strong>Bellman-Ford</strong>, שעובד <em>תמיד</em>: עם משקלים שליליים, עם מעגלים שליליים, על כל גרף.
-  </p>
-
-  <div class="keypoint">
-    <strong>על המבחן:</strong> שתי שאלות סטנדרטיות — (1) הרצת Bellman-Ford על גרף ובניית טבלת איטרציות (כמו בפרק 9); (2) הוכחה תיאורטית באמצעות אחת מ-4 ההבחנות. הוכחת הבחנה ג׳ (<span class="term">d[v] ≥ δ(s,v)</span>) הופיעה במבחנים קודמים.
-  </div>
-
-  <h2>הגדרת הבעיה</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>בעיית המוצא היחיד (SSSP)</div>
-    <div class="box-body">
-      <p><strong>קלט:</strong> גרף מכוון ממושקל \(G = (V, E, w)\), כאשר \(w: E \to \mathbb{R}\) פונקציית משקל. קודקוד מוצא \(s \in V\).</p>
-      <p><strong>פלט:</strong> לכל \(v \in V\), מצא את \(\delta (s, v)\) — משקל המסלול הקל ביותר מ-\(s\) ל-\(v\). אם אין מסלול: \(\delta (s,v) = \infty\).</p>
-      <p><strong>אבל היזהר ממעגלים שליליים!</strong> אם קיים מעגל שלילי שנגיש מ-\(s\), \(\delta (s,v)\) לא מוגדר היטב (אפשר להמשיך לרדת ב-∞).</p>
-    </div>
-  </div>
-
-  <h2>פעולת Relax — לב האלגוריתם</h2>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הפעולה</div>
-    <div class="box-body">
-      <p>נשמור לכל קודקוד שני שדות: <span class="term">d[v]</span> (אומדן המרחק הנוכחי) ו-<span class="term">p[v]</span> (אבא במסלול).</p>
-      <p><strong>פעולת <span class="term">Relax(u, v)</span></strong> בודקת אם המסלול דרך \(u\) משפר את \(v\):</p>
-      <pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">Relax(u, v):
-    if d[v] > d[u] + w(u,v):
+<div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> להריץ <bdi dir="ltr">Bellman-Ford</bdi> על גרף ולבנות את טבלת האיטרציות, ולהוכיח טענות בעזרת ארבע ההבחנות.</div>
+<h2>הגדרת הבעיה</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>בעיית המוצא היחיד (SSSP)</span></div>
+<div class="kbox-b">
+<p><strong>קלט:</strong> גרף מכוון ממושקל \(G = (V, E, w)\), כאשר \(w: E \to \mathbb{R}\) פונקציית משקל. קודקוד מוצא \(s \in V\).</p>
+<p><strong>פלט:</strong> לכל \(v \in V\), מצא את \(\delta (s, v)\) — משקל המסלול הקל ביותר מ-\(s\) ל-\(v\). אם אין מסלול: \(\delta (s,v) = \infty\).</p>
+<p><strong>אבל היזהר ממעגלים שליליים!</strong> אם קיים מעגל שלילי שנגיש מ-\(s\), \(\delta (s,v)\) לא מוגדר היטב (אפשר להמשיך לרדת ב-∞).</p>
+</div>
+</div>
+<h2>פעולת Relax — לב האלגוריתם</h2>
+<div class="kbox formula">
+<div class="kbox-h"><span>הפעולה</span></div>
+<div class="kbox-b">
+<p>נשמור לכל קודקוד שני שדות: <span class="term">d[v]</span> (אומדן המרחק הנוכחי) ו-<span class="term">p[v]</span> (אבא במסלול).</p>
+<p><strong>פעולת <span class="term">Relax(u, v)</span></strong> בודקת אם המסלול דרך \(u\) משפר את \(v\):</p>
+<pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">Relax(u, v):
+    if d[v] &gt; d[u] + w(u,v):
         d[v] = d[u] + w(u,v)
         p[v] = u</code></pre>
-      <p>זאת הפעולה היחידה שמעדכנת את ה-\(d\)-ים. כל האלגוריתמים בפרקים 8 ו-9 הם בעצם <em>סדרי קריאות שונים ל-Relax</em>.</p>
-    </div>
-  </div>
-
-  <h3>אתחול</h3>
-
-  <pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">INIT(G, s):
+<p>זאת הפעולה היחידה שמעדכנת את ה-\(d\)-ים. כל האלגוריתמים בפרקים 8 ו-9 הם בעצם <em>סדרי קריאות שונים ל-Relax</em>.</p>
+</div>
+</div>
+<h3>אתחול</h3>
+<pre style="margin-top:6px;margin-bottom:6px;"><code class="language-plaintext">INIT(G, s):
     for each v in V:
         d[v] = ∞
         p[v] = NULL
     d[s] = 0</code></pre>
-
-  <h2>שיטת Ford — מסגרת כללית</h2>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>הרעיון</div>
-    <div class="box-body">
-      <p>שיטת Ford היא <strong>מסגרת כללית</strong> ולא אלגוריתם ספציפי. הצורה:</p>
-      <ol>
-        <li>בצע אתחול.</li>
-        <li>כל עוד יש קשת \((u,v) \in E\) שבה Relax יבצע שיפור: בצע <span class="term">Relax(u, v)</span>.</li>
-      </ol>
-      <p>השאלה היא רק <em>באיזה סדר</em> בוחרים קשתות. אלגוריתמים שונים = סדרים שונים. <strong>Bellman-Ford</strong> בוחר בסדר פשטני: עוברים על כל הקשתות, חוזרים. <strong>Dijkstra</strong> בוחר בסדר חכם לפי תור קדימויות.</p>
-    </div>
-  </div>
-
-  <h2>4 ההבחנות של שיטת Ford</h2>
-
-  <p>אלה ארבע טענות שמקיימות בכל יישום של שיטת Ford, ולא משנה מה סדר ה-Relax-ים. הוכחה של אלגוריתם ספציפי תמיד מתבססת על האבחנות האלה.</p>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הבחנה א׳ — מונוטוניות</div>
-    <div class="box-body">
-      <p>לכל קודקוד \(v\), ערכי <span class="term">d[v]</span> <strong>יורדים מונוטונית</strong> במהלך הפעלת השיטה.</p>
-      <p><strong>למה?</strong> כי Relax רק יכול להוריד את <span class="term">d[v]</span>, אף פעם לא להעלות אותו.</p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הבחנה ב׳ — d[v] תמיד תקין</div>
-    <div class="box-body">
-      <p>בכל שלב שבו <span class="term">d[v] ≠ ∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של איזשהו מסלול מ-\(s\) ל-\(v\) (לא בהכרח קצר ביותר), העובר דרך הקשת <span class="term">(p[v], v)</span>.</p>
-      <p><strong>למה זה חשוב?</strong> כשהאלגוריתם עוצר, אם נשרשר את ההורים <span class="term">p[v] → p[p[v]] → ...</span> נקבל מסלול תקף מ-\(s\) ל-\(v\).</p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הבחנה ג׳ — d[v] ≥ δ(s,v)</div>
-    <div class="box-body">
-      <p>בכל שלב מתקיים <span class="term">d[v] ≥ δ(s, v)</span>. כלומר <span class="term">d[v]</span> תמיד <em>חסם עליון</em> על המרחק האמיתי.</p>
-      <p><strong>סיבה:</strong> מהבחנה ב, <span class="term">d[v]</span> שווה למשקל מסלול ממשי, ומסלול ממשי לא יכול להיות קצר מהמסלול המינימלי.</p>
-    </div>
-  </div>
-
-  <div class="box formula">
-    <div class="box-head"><span class="icon">📐</span>הבחנה ד׳ — אם d[v]=δ(s,v) פעם, זה לעולם</div>
-    <div class="box-body">
-      <p>אם בנקודת זמן <span class="term">d[v] = δ(s, v)</span> (הגענו לערך האופטימלי), אז <span class="term">d[v]</span> <strong>לא ישתנה</strong> בהמשך.</p>
-      <p><strong>סיבה:</strong> מהבחנה א, רק יורדים מונוטונית; מהבחנה ג, לא יורדים מתחת ל-\(\delta\). סה״כ, נשארים על \(\delta\).</p>
-    </div>
-  </div>
-
-  <h2>אלגוריתם Bellman-Ford</h2>
-
-  <div class="box warn">
-    <div class="box-head"><span class="icon">⚠</span>למה צריך סדר מסודר? — דוגמה למספר מעריכי של שיפורים</div>
-    <div class="box-body">
-      <p>שיטת Ford ה<em>גנרית</em> (בלי סדר ספציפי) יכולה לעשות <strong>מספר מעריכי של שיפורים</strong> לפני שמתכנסת. דוגמה קלאסית:</p>
-      <p>בגרף בעל \(n+1\) קודקודים \(s=0, 1, 2, ..., n\) עם קשתות בעלות משקלים \(2\hat{}(n-1), 2\hat{}(n-2), ..., 2\hat{}1, 2\hat{}0\), וקשתות 0 בכיוונים מסוימים — אם סדר השיפור הוא "רע", האלגוריתם עושה \(2\hat{}n\) שיפורים. כל פעם משפר משקל בגודל הולך וקטן ופותח עוד דרך לחזור על שיפורים.</p>
-      <p><strong>המסקנה:</strong> שיטת Ford גנרית — אקספוננציאלית. צריך <em>אסטרטגיה</em> לבחירת סדר. Bellman-Ford בוחר אסטרטגיה פשטנית (כל הקשתות, חזור) — וזה מספיק כדי לקבל \(\Theta (nm)\).</p>
-    </div>
-  </div>
-
-  <div class="code-label">
-    <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-    <span class="name">BellmanFord.txt</span>
-  </div>
+<h2>שיטת Ford — מסגרת כללית</h2>
+<div class="kbox theory">
+<div class="kbox-h"><span>הרעיון</span></div>
+<div class="kbox-b">
+<p>שיטת Ford היא <strong>מסגרת כללית</strong> ולא אלגוריתם ספציפי. הצורה:</p>
+<ol>
+<li>בצע אתחול.</li>
+<li>כל עוד יש קשת \((u,v) \in E\) שבה Relax יבצע שיפור: בצע <span class="term">Relax(u, v)</span>.</li>
+</ol>
+<p>השאלה היא רק <em>באיזה סדר</em> בוחרים קשתות. אלגוריתמים שונים = סדרים שונים. <strong>Bellman-Ford</strong> בוחר בסדר פשטני: עוברים על כל הקשתות, חוזרים. <strong>Dijkstra</strong> בוחר בסדר חכם לפי תור קדימויות.</p>
+</div>
+</div>
+<h2>4 ההבחנות של שיטת Ford</h2>
+<p>אלה ארבע טענות שמקיימות בכל יישום של שיטת Ford, ולא משנה מה סדר ה-Relax-ים. הוכחה של אלגוריתם ספציפי תמיד מתבססת על האבחנות האלה.</p>
+<div class="kbox formula">
+<div class="kbox-h"><span>הבחנה א׳ — מונוטוניות</span></div>
+<div class="kbox-b">
+<p>לכל קודקוד \(v\), ערכי <span class="term">d[v]</span> <strong>יורדים מונוטונית</strong> במהלך הפעלת השיטה.</p>
+<p><strong>למה?</strong> כי Relax רק יכול להוריד את <span class="term">d[v]</span>, אף פעם לא להעלות אותו.</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>הבחנה ב׳ — d[v] תמיד תקין</span></div>
+<div class="kbox-b">
+<p>בכל שלב שבו <span class="term">d[v] ≠ ∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של איזשהו מסלול מ-\(s\) ל-\(v\) (לא בהכרח קצר ביותר), העובר דרך הקשת <span class="term">(p[v], v)</span>.</p>
+<p><strong>למה זה חשוב?</strong> כשהאלגוריתם עוצר, אם נשרשר את ההורים <span class="term">p[v] → p[p[v]] → ...</span> נקבל מסלול תקף מ-\(s\) ל-\(v\).</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>הבחנה ג׳ — d[v] ≥ δ(s,v)</span></div>
+<div class="kbox-b">
+<p>בכל שלב מתקיים <span class="term">d[v] ≥ δ(s, v)</span>. כלומר <span class="term">d[v]</span> תמיד <em>חסם עליון</em> על המרחק האמיתי.</p>
+<p><strong>סיבה:</strong> מהבחנה ב, <span class="term">d[v]</span> שווה למשקל מסלול ממשי, ומסלול ממשי לא יכול להיות קצר מהמסלול המינימלי.</p>
+</div>
+</div>
+<div class="kbox formula">
+<div class="kbox-h"><span>הבחנה ד׳ — אם d[v]=δ(s,v) פעם, זה לעולם</span></div>
+<div class="kbox-b">
+<p>אם בנקודת זמן <span class="term">d[v] = δ(s, v)</span> (הגענו לערך האופטימלי), אז <span class="term">d[v]</span> <strong>לא ישתנה</strong> בהמשך.</p>
+<p><strong>סיבה:</strong> מהבחנה א, רק יורדים מונוטונית; מהבחנה ג, לא יורדים מתחת ל-\(\delta\). סה״כ, נשארים על \(\delta\).</p>
+</div>
+</div>
+<h2>אלגוריתם Bellman-Ford</h2>
+<div class="kbox warn">
+<div class="kbox-h"><span>למה צריך סדר מסודר? — דוגמה למספר מעריכי של שיפורים</span></div>
+<div class="kbox-b">
+<p>שיטת Ford ה<em>גנרית</em> (בלי סדר ספציפי) יכולה לעשות <strong>מספר מעריכי של שיפורים</strong> לפני שמתכנסת. דוגמה קלאסית:</p>
+<p>בגרף בעל \(n+1\) קודקודים \(s=0, 1, 2, ..., n\) עם קשתות בעלות משקלים \(2\hat{}(n-1), 2\hat{}(n-2), ..., 2\hat{}1, 2\hat{}0\), וקשתות 0 בכיוונים מסוימים — אם סדר השיפור הוא "רע", האלגוריתם עושה \(2\hat{}n\) שיפורים. כל פעם משפר משקל בגודל הולך וקטן ופותח עוד דרך לחזור על שיפורים.</p>
+<p><strong>המסקנה:</strong> שיטת Ford גנרית — אקספוננציאלית. צריך <em>אסטרטגיה</em> לבחירת סדר. Bellman-Ford בוחר אסטרטגיה פשטנית (כל הקשתות, חזור) — וזה מספיק כדי לקבל \(\Theta (nm)\).</p>
+</div>
+</div>
+<div class="code-label">
+<span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+<span class="name">BellmanFord.txt</span>
+</div>
 <pre><code class="language-plaintext">BELLMAN-FORD(G, s):
     INIT(G, s)
     for i = 1 to |V| − 1:
@@ -339,230 +309,190 @@
     
     // בדיקת מעגל שלילי:
     for each edge (u,v) in E:
-        if d[v] > d[u] + w(u,v):
+        if d[v] &gt; d[u] + w(u,v):
             return "יש מעגל שלילי נגיש מ-s"
     return d, p
 
 יעילות: Θ(|V| · |E|) = Θ(nm)
 </code></pre>
-
-  <h3>נכונות</h3>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>טענה מרכזית</div>
-    <div class="box-body">
-      <p>אם אין מעגלים שליליים נגישים מ-\(s\), אז אחרי \(|V| - 1\) איטרציות, <span class="term">d[v] = δ(s, v)</span> לכל \(v\).</p>
-      <p><strong>אינטואיציה:</strong> במסלול קל ביותר ללא מעגלים יש לכל היותר \(|V| - 1\) קשתות. באיטרציה \(i\), ערכי \(d\) "מסכמים" מסלולים באורך \(\le i\) קשתות. אחרי \(|V| - 1\) איטרציות — כל המסלולים הקצרים ביותר מסוכמים.</p>
-    </div>
-  </div>
-
-  <h3>למה יש לפעמים שיפור באמצע ולפעמים לא?</h3>
-
-  <p>סדר הקשתות באיטרציה חשוב. אם קשת \((u,v)\) מופיעה <em>אחרי</em> שכבר עדכנו את <span class="term">d[u]</span> באותה איטרציה, ה-Relax על \((u,v)\) משתמש בערך החדש של <span class="term">d[u]</span> ויכול לשפר את <span class="term">d[v]</span>. אם הסדר לא נוח, האיטרציה הזאת לא תיתן כלום ונחכה לאיטרציה הבאה. <strong>זה בדיוק התרגול בפרק 9.</strong></p>
-
-  <h3>מעגלים שליליים</h3>
-
-  <div class="box warn">
-    <div class="box-head"><span class="icon">⚠</span>בדיקת המעגל השלילי בסוף האלגוריתם</div>
-    <div class="box-body">
-      <p>אחרי \(|V|-1\) איטרציות, אם אין מעגלים שליליים, האלגוריתם <em>התכנס</em>. אז קשתות נוספות לא יביאו שיפור. אם יש שיפור באיטרציה \(|V|\)-ית — זה הסימן למעגל שלילי.</p>
-      <p>סמן: יציאה ב-<span class="term">"יש מעגל שלילי"</span> — אז \(\delta\) לא מוגדר היטב.</p>
-    </div>
-  </div>
-
-  <h2>דוגמת הרצה — Bellman-Ford עם משקלים שליליים</h2>
-
-  <div class="box example">
-    <div class="box-head"><span class="icon">💡</span>גרף ל-trace</div>
-    <div class="box-body">
-
-      <div style="text-align:center; margin: 12px 0;">
-        <svg viewBox="0 0 460 240" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
-          <defs>
-            <marker id="arrow-bf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
-            </marker>
-          </defs>
-          <!-- s, a, b, c -->
-          <circle cx="60" cy="120" r="26" fill="#fef9e7" stroke="#b45309" stroke-width="2.5"/>
-          <text x="60" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="#b45309">s</text>
-
-          <circle cx="200" cy="50" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="200" y="56" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">a</text>
-
-          <circle cx="200" cy="190" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="200" y="196" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">b</text>
-
-          <circle cx="380" cy="120" r="26" fill="#fff" stroke="#475569" stroke-width="2"/>
-          <text x="380" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700">c</text>
-
-          <!-- Edges -->
-          <!-- s→a = 4 -->
-          <line x1="82" y1="105" x2="180" y2="62" stroke="#475569" stroke-width="2" marker-end="url(#arrow-bf)"/>
-          <text x="125" y="78" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">4</text>
-
-          <!-- s→b = 5 -->
-          <line x1="82" y1="135" x2="180" y2="178" stroke="#475569" stroke-width="2" marker-end="url(#arrow-bf)"/>
-          <text x="125" y="174" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">5</text>
-
-          <!-- a→b = -3 -->
-          <line x1="200" y1="76" x2="200" y2="164" stroke="#475569" stroke-width="2" marker-end="url(#arrow-bf)"/>
-          <text x="212" y="125" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">-3</text>
-
-          <!-- a→c = 8 -->
-          <line x1="224" y1="62" x2="360" y2="105" stroke="#475569" stroke-width="2" marker-end="url(#arrow-bf)"/>
-          <text x="290" y="73" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">8</text>
-
-          <!-- b→c = 4 -->
-          <line x1="224" y1="178" x2="360" y2="135" stroke="#475569" stroke-width="2" marker-end="url(#arrow-bf)"/>
-          <text x="290" y="178" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#be123c">4</text>
-        </svg>
-      </div>
-
-      <p><strong>קודקודים:</strong> \(s, a, b, c\). מוצא: \(s\).</p>
-      <p><strong>קשתות:</strong> \((s,a)=4, (s,b)=5, (a,b)=-3, (a,c)=8, (b,c)=4\)</p>
-      <p><strong>סדר עיבוד הקשתות באיטרציה</strong> (שרירותי): \((s,a), (s,b), (a,b), (a,c), (b,c)\)</p>
-    </div>
-  </div>
-
-  <div class="box theory">
-    <div class="box-head"><span class="icon">📘</span>טבלת הרצת Bellman-Ford</div>
-    <div class="box-body">
-      <table>
-        <tr><th>איטרציה</th><th>d[s]</th><th>d[a]</th><th>d[b]</th><th>d[c]</th><th>עדכונים</th></tr>
-        <tr><td>init</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>—</td></tr>
-        <tr><td>I</td><td>0</td><td>4</td><td>1</td><td>5</td><td>(s,a): d[a]=4; (s,b): d[b]=5; (a,b): d[b]=4−3=1; (a,c): d[c]=4+8=12; (b,c): d[c]=1+4=5</td></tr>
-        <tr><td>II</td><td>0</td><td>4</td><td>1</td><td>5</td><td>אין שינוי — מתכנס</td></tr>
-        <tr><td>III</td><td>0</td><td>4</td><td>1</td><td>5</td><td>אישור: ללא שינוי, אין מעגל שלילי</td></tr>
-      </table>
-
-      <p style="margin-top:8px;"><strong>הערות חשובות:</strong></p>
-      <ul>
-        <li><strong>איטרציה I לבדה הספיקה:</strong> סדר הקשתות "טוב" — \((a,b)\) בא אחרי \((s,a)\), ו-\((b,c)\) בא אחרי \((a,b)\). כל שיפור משוסר באותה איטרציה.</li>
-        <li><strong>נדרשו עד \(n-1 = 3\) איטרציות לכל היותר.</strong> פה התכנסנו אחרי 1, אבל זה לא מובטח תמיד.</li>
-        <li><strong>נכון לציין:</strong> ערך <span class="term">d[c]</span> ב-init היה ∞, ואז עודכן ל-12 (דרך a), ואז ל-5 (דרך b) — באותה איטרציה. שני שיפורים על אותו קודקוד באותה איטרציה.</li>
-      </ul>
-
-      <p><strong>פלט סופי:</strong> <span class="term">d[s]=0, d[a]=4, d[b]=1, d[c]=5</span></p>
-      <p><strong>אילן ההורים:</strong> <span class="term">p[a]=s, p[b]=a, p[c]=b</span></p>
-    </div>
-  </div>
-
-  <h2>תרגילים מהפרקטיקה</h2>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 1 · practice4 שאלה 1 — הוכחת הבחנה ב׳</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">proof · induction on Relax operations</span>
-          <p>הוכח את הבחנה ב׳ של שיטת Ford: בכל שלב שבו <span class="term">d[v] ≠ ∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של מסלול מ-\(s\) ל-\(v\), העובר דרך הקשת <span class="term">(p[v], v)</span>.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">אינדוקציה על מספר ה-Relax-ים</div>
-            <p><strong>בסיס</strong> (0 Relax-ים): רק <span class="term">d[s] = 0</span> שונה מ-\(\infty\). המסלול: רק \(s\) עצמו, אורך 0. ✓</p>
-
-            <p><strong>צעד:</strong> נניח שאחרי \(k\) Relax-ים, הטענה נכונה לכל קודקוד עם \(d \neq \infty\).</p>
-            <p>בצעד \(k+1\) מבצעים <span class="term">Relax(u, v)</span>. אם לא מתבצע עדכון — אין שינוי, הטענה נשמרת. אם מתבצע עדכון: <span class="term">d[v]</span> מתעדכן ל-<span class="term">d[u] + w(u,v)</span>, ו-<span class="term">p[v] = u</span>.</p>
-            <p>מהנחת האינדוקציה, <span class="term">d[u]</span> שווה למשקל מסלול <span class="term">P_u</span> מ-\(s\) ל-\(u\). נגדיר <span class="term">P_v = P_u ⊕ (u,v)</span>. <span class="term">P_v</span> מסלול מ-\(s\) ל-\(v\) במשקל <span class="term">d[u] + w(u,v) = d[v]</span>, העובר דרך הקשת <span class="term">(u,v) = (p[v], v)</span>. ✓</p>
-          </div>
-
-          <div class="final-answer">
+<h3>נכונות</h3>
+<div class="kbox theory">
+<div class="kbox-h"><span>טענה מרכזית</span></div>
+<div class="kbox-b">
+<p>אם אין מעגלים שליליים נגישים מ-\(s\), אז אחרי \(|V| - 1\) איטרציות, <span class="term">d[v] = δ(s, v)</span> לכל \(v\).</p>
+<p><strong>אינטואיציה:</strong> במסלול קל ביותר ללא מעגלים יש לכל היותר \(|V| - 1\) קשתות. באיטרציה \(i\), ערכי \(d\) "מסכמים" מסלולים באורך \(\le i\) קשתות. אחרי \(|V| - 1\) איטרציות — כל המסלולים הקצרים ביותר מסוכמים.</p>
+</div>
+</div>
+<h3>למה יש לפעמים שיפור באמצע ולפעמים לא?</h3>
+<p>סדר הקשתות באיטרציה חשוב. אם קשת \((u,v)\) מופיעה <em>אחרי</em> שכבר עדכנו את <span class="term">d[u]</span> באותה איטרציה, ה-Relax על \((u,v)\) משתמש בערך החדש של <span class="term">d[u]</span> ויכול לשפר את <span class="term">d[v]</span>. אם הסדר לא נוח, האיטרציה הזאת לא תיתן כלום ונחכה לאיטרציה הבאה. <strong>זה בדיוק התרגול בפרק 9.</strong></p>
+<h3>מעגלים שליליים</h3>
+<div class="kbox warn">
+<div class="kbox-h"><span>בדיקת המעגל השלילי בסוף האלגוריתם</span></div>
+<div class="kbox-b">
+<p>אחרי \(|V|-1\) איטרציות, אם אין מעגלים שליליים, האלגוריתם <em>התכנס</em>. אז קשתות נוספות לא יביאו שיפור. אם יש שיפור באיטרציה \(|V|\)-ית — זה הסימן למעגל שלילי.</p>
+<p>סמן: יציאה ב-<span class="term">"יש מעגל שלילי"</span> — אז \(\delta\) לא מוגדר היטב.</p>
+</div>
+</div>
+<h2>דוגמת הרצה — Bellman-Ford עם משקלים שליליים</h2>
+<div class="kbox example">
+<div class="kbox-h"><span>גרף ל-trace</span></div>
+<div class="kbox-b">
+<div style="text-align:center; margin: 12px 0;">
+<svg style="max-width:100%;height:auto;" viewbox="0 0 460 240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow-bf" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"></path>
+</marker>
+</defs>
+<!-- s, a, b, c -->
+<circle cx="60" cy="120" fill="#fef9e7" r="26" stroke="#b45309" stroke-width="2.5"></circle>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="126">s</text>
+<circle cx="200" cy="50" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="200" y="56">a</text>
+<circle cx="200" cy="190" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="200" y="196">b</text>
+<circle cx="380" cy="120" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="380" y="126">c</text>
+<!-- Edges -->
+<!-- s→a = 4 -->
+<line marker-end="url(#arrow-bf)" stroke="#475569" stroke-width="2" x1="82" x2="180" y1="105" y2="62"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="125" y="78">4</text>
+<!-- s→b = 5 -->
+<line marker-end="url(#arrow-bf)" stroke="#475569" stroke-width="2" x1="82" x2="180" y1="135" y2="178"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="125" y="174">5</text>
+<!-- a→b = -3 -->
+<line marker-end="url(#arrow-bf)" stroke="#475569" stroke-width="2" x1="200" x2="200" y1="76" y2="164"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="212" y="125">-3</text>
+<!-- a→c = 8 -->
+<line marker-end="url(#arrow-bf)" stroke="#475569" stroke-width="2" x1="224" x2="360" y1="62" y2="105"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="290" y="73">8</text>
+<!-- b→c = 4 -->
+<line marker-end="url(#arrow-bf)" stroke="#475569" stroke-width="2" x1="224" x2="360" y1="178" y2="135"></line>
+<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="290" y="178">4</text>
+</svg>
+</div>
+<p><strong>קודקודים:</strong> \(s, a, b, c\). מוצא: \(s\).</p>
+<p><strong>קשתות:</strong> \((s,a)=4, (s,b)=5, (a,b)=-3, (a,c)=8, (b,c)=4\)</p>
+<p><strong>סדר עיבוד הקשתות באיטרציה</strong> (שרירותי): \((s,a), (s,b), (a,b), (a,c), (b,c)\)</p>
+</div>
+</div>
+<div class="kbox theory">
+<div class="kbox-h"><span>טבלת הרצת Bellman-Ford</span></div>
+<div class="kbox-b">
+<table>
+<tr><th>איטרציה</th><th>d[s]</th><th>d[a]</th><th>d[b]</th><th>d[c]</th><th>עדכונים</th></tr>
+<tr><td>init</td><td>0</td><td>∞</td><td>∞</td><td>∞</td><td>—</td></tr>
+<tr><td>I</td><td>0</td><td>4</td><td>1</td><td>5</td><td>(s,a): d[a]=4; (s,b): d[b]=5; (a,b): d[b]=4−3=1; (a,c): d[c]=4+8=12; (b,c): d[c]=1+4=5</td></tr>
+<tr><td>II</td><td>0</td><td>4</td><td>1</td><td>5</td><td>אין שינוי — מתכנס</td></tr>
+<tr><td>III</td><td>0</td><td>4</td><td>1</td><td>5</td><td>אישור: ללא שינוי, אין מעגל שלילי</td></tr>
+</table>
+<p style="margin-top:8px;"><strong>הערות חשובות:</strong></p>
+<ul>
+<li><strong>איטרציה I לבדה הספיקה:</strong> סדר הקשתות "טוב" — \((a,b)\) בא אחרי \((s,a)\), ו-\((b,c)\) בא אחרי \((a,b)\). כל שיפור משוסר באותה איטרציה.</li>
+<li><strong>נדרשו עד \(n-1 = 3\) איטרציות לכל היותר.</strong> פה התכנסנו אחרי 1, אבל זה לא מובטח תמיד.</li>
+<li><strong>נכון לציין:</strong> ערך <span class="term">d[c]</span> ב-init היה ∞, ואז עודכן ל-12 (דרך a), ואז ל-5 (דרך b) — באותה איטרציה. שני שיפורים על אותו קודקוד באותה איטרציה.</li>
+</ul>
+<p><strong>פלט סופי:</strong> <span class="term">d[s]=0, d[a]=4, d[b]=1, d[c]=5</span></p>
+<p><strong>אילן ההורים:</strong> <span class="term">p[a]=s, p[b]=a, p[c]=b</span></p>
+</div>
+</div>
+<h2>תרגילים</h2>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 1 · הוכחת הבחנה ב׳</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">proof · induction on Relax operations</span>
+<p>הוכח את הבחנה ב׳ של שיטת Ford: בכל שלב שבו <span class="term">d[v] ≠ ∞</span>, ערכו של <span class="term">d[v]</span> הוא משקל של מסלול מ-\(s\) ל-\(v\), העובר דרך הקשת <span class="term">(p[v], v)</span>.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">אינדוקציה על מספר ה-Relax-ים</div>
+<p><strong>בסיס</strong> (0 Relax-ים): רק <span class="term">d[s] = 0</span> שונה מ-\(\infty\). המסלול: רק \(s\) עצמו, אורך 0. ✓</p>
+<p><strong>צעד:</strong> נניח שאחרי \(k\) Relax-ים, הטענה נכונה לכל קודקוד עם \(d \neq \infty\).</p>
+<p>בצעד \(k+1\) מבצעים <span class="term">Relax(u, v)</span>. אם לא מתבצע עדכון — אין שינוי, הטענה נשמרת. אם מתבצע עדכון: <span class="term">d[v]</span> מתעדכן ל-<span class="term">d[u] + w(u,v)</span>, ו-<span class="term">p[v] = u</span>.</p>
+<p>מהנחת האינדוקציה, <span class="term">d[u]</span> שווה למשקל מסלול <span class="term">P_u</span> מ-\(s\) ל-\(u\). נגדיר <span class="term">P_v = P_u ⊕ (u,v)</span>. <span class="term">P_v</span> מסלול מ-\(s\) ל-\(v\) במשקל <span class="term">d[u] + w(u,v) = d[v]</span>, העובר דרך הקשת <span class="term">(u,v) = (p[v], v)</span>. ✓</p>
+</div>
+<div class="final-answer">
             הבחנה ב׳ מבטיחה ש-<span class="term">d[v]</span> תמיד "תיאור" של מסלול ממשי, וגם ש-<span class="term">p[v]</span> מבנה את עץ ה-SP בצורה תקפה.
           </div>
-        </div>
-      </div>
+</div></details>
 
-    </div>
-  </div>
-
-  <div class="box exercise">
-    <div class="box-head"><span class="icon">📝</span>תרגיל 2 · practice4 שאלה 5 — מציאת מעגל שלילי דרך מצביעי אב</div>
-    <div class="box-body">
-
-      <div class="exercise-card">
-        <div class="exercise-q">
-          <span class="exercise-tag">Bellman-Ford · negative cycle construction</span>
-          <p>אחרי \(n-1\) איטרציות BF, מבצעים מעבר נוסף. אם נמצאה קשת משפרת \((u, v)\) — עוצרים, ועוקבים אחר מצביעי אב מ-\(v\) (שאביו הוא \(u\)) עד שסוגרים מעגל. הוכח את הנכונות ב-4 שלבים:</p>
-          <p><strong>(א)</strong> בכל רגע, אם <span class="term">p[v]=u</span> אז <span class="term">d[v] ≥ d[u] + w(u,v)</span>. (למה לא בהכרח שוויון?)</p>
-          <p><strong>(ב)</strong> מעגל במצביעי אב הוא בהכרח מעגל שלילי.</p>
-          <p><strong>(ג)</strong> אם קשת שופרה באיטרציה ה-\(n\), אז המעקב מ-\(v\) אחורה דרך \(p\) לא יסתיים ב-NULL.</p>
-          <p><strong>(ד)</strong> מ-(ב) ו-(ג) נובעת הנכונות.</p>
-        </div>
-        <button class="reveal-btn" onclick="this.parentElement.classList.toggle('open')">הצג פתרון</button>
-        <div class="solution">
-
-          <div class="step">
-            <div class="step-label">סעיף א · d[v] ≥ d[u] + w(u,v)</div>
-            <p>נסמן ב-\(d'\) את ערכי המערך מיד אחרי העדכון האחרון של <span class="term">d[v]</span>. אז \(d'[v] = d'[u] + w(u,v)\).</p>
-            <p><strong>שתי אפשרויות:</strong></p>
-            <ol>
-              <li><strong>אחרי העדכון <span class="term">d[u]</span> לא השתנה:</strong> <span class="term">d[v] = d[u] + w(u,v)</span> (שוויון).</li>
-              <li><strong>אחרי העדכון <span class="term">d[u]</span> ירד</strong> (<span class="term">d'[u] &gt; d[u]</span>): <span class="term">d[v] = d'[v] = d'[u] + w(u,v) &gt; d[u] + w(u,v)</span> (אי-שוויון חמור).</li>
-            </ol>
-            <p><strong>למה לא תמיד שוויון:</strong> <span class="term">d[u]</span> יכול לרדת אחרי שכבר עדכנו את <span class="term">d[v]</span> דרכו. ✓</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ב · מעגל ב-p גורר מעגל שלילי</div>
-            <p>יהי \(C = (v_{0}, v_{1}, ..., v_{k} = v_{0})\) מעגל ב-p (<span class="term">p[vᵢ] = vᵢ₋₁</span>). בה״כ נניח ש-\(v_{k}\) הוא הקודקוד שהתעדכן אחרון.</p>
-            <p>מסעיף א:</p>
-            <ul>
-              <li>לכל \(1 \le i \le k-1\): <span class="term">d[vᵢ₊₁] ≥ d[vᵢ] + w(vᵢ, vᵢ₊₁)</span></li>
-              <li>לקשת \((v_{0}, v_{1})\): מאז העדכון של <span class="term">d[v₁]</span>, <span class="term">d[v₀]=d[vₖ]</span> השתנה. אז <em>אי-שוויון חמור</em>: <span class="term">d[v₁] &gt; d[v₀] + w(v₀, v₁)</span>.</li>
-            </ul>
-
-            <p>נעביר אגפים ונסכם:</p>
-            $$w(C) = \sum_{i=0}^{k-1} w(v_i, v_{i+1}) < \sum_{i=0}^{k-1} (d[v_{i+1}] - d[v_i]) = d[v_k] - d[v_0] = 0$$
+</div>
+</div>
+</div>
+<div class="kbox exercise">
+<div class="kbox-h"><span>תרגיל 2 · מציאת מעגל שלילי דרך מצביעי אב</span></div>
+<div class="kbox-b">
+<div class="exercise-card">
+<div class="exercise-q">
+<span class="exercise-tag">Bellman-Ford · negative cycle construction</span>
+<p>אחרי \(n-1\) איטרציות BF, מבצעים מעבר נוסף. אם נמצאה קשת משפרת \((u, v)\) — עוצרים, ועוקבים אחר מצביעי אב מ-\(v\) (שאביו הוא \(u\)) עד שסוגרים מעגל. הוכח את הנכונות ב-4 שלבים:</p>
+<p><strong>(א)</strong> בכל רגע, אם <span class="term">p[v]=u</span> אז <span class="term">d[v] ≥ d[u] + w(u,v)</span>. (למה לא בהכרח שוויון?)</p>
+<p><strong>(ב)</strong> מעגל במצביעי אב הוא בהכרח מעגל שלילי.</p>
+<p><strong>(ג)</strong> אם קשת שופרה באיטרציה ה-\(n\), אז המעקב מ-\(v\) אחורה דרך \(p\) לא יסתיים ב-NULL.</p>
+<p><strong>(ד)</strong> מ-(ב) ו-(ג) נובעת הנכונות.</p>
+</div>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="step">
+<div class="step-label">סעיף א · d[v] ≥ d[u] + w(u,v)</div>
+<p>נסמן ב-\(d'\) את ערכי המערך מיד אחרי העדכון האחרון של <span class="term">d[v]</span>. אז \(d'[v] = d'[u] + w(u,v)\).</p>
+<p><strong>שתי אפשרויות:</strong></p>
+<ol>
+<li><strong>אחרי העדכון <span class="term">d[u]</span> לא השתנה:</strong> <span class="term">d[v] = d[u] + w(u,v)</span> (שוויון).</li>
+<li><strong>אחרי העדכון <span class="term">d[u]</span> ירד</strong> (<span class="term">d'[u] &gt; d[u]</span>): <span class="term">d[v] = d'[v] = d'[u] + w(u,v) &gt; d[u] + w(u,v)</span> (אי-שוויון חמור).</li>
+</ol>
+<p><strong>למה לא תמיד שוויון:</strong> <span class="term">d[u]</span> יכול לרדת אחרי שכבר עדכנו את <span class="term">d[v]</span> דרכו. ✓</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ב · מעגל ב-p גורר מעגל שלילי</div>
+<p>יהי \(C = (v_{0}, v_{1}, ..., v_{k} = v_{0})\) מעגל ב-p (<span class="term">p[vᵢ] = vᵢ₋₁</span>). בה״כ נניח ש-\(v_{k}\) הוא הקודקוד שהתעדכן אחרון.</p>
+<p>מסעיף א:</p>
+<ul>
+<li>לכל \(1 \le i \le k-1\): <span class="term">d[vᵢ₊₁] ≥ d[vᵢ] + w(vᵢ, vᵢ₊₁)</span></li>
+<li>לקשת \((v_{0}, v_{1})\): מאז העדכון של <span class="term">d[v₁]</span>, <span class="term">d[v₀]=d[vₖ]</span> השתנה. אז <em>אי-שוויון חמור</em>: <span class="term">d[v₁] &gt; d[v₀] + w(v₀, v₁)</span>.</li>
+</ul>
+<p>נעביר אגפים ונסכם:</p>
+            $$w(C) = \sum_{i=0}^{k-1} w(v_i, v_{i+1}) &lt; \sum_{i=0}^{k-1} (d[v_{i+1}] - d[v_i]) = d[v_k] - d[v_0] = 0$$
             <p>(הסכום הטלסקופי מתאפס כי <span class="term">v_k = v_0</span>.) כלומר \(w(C) &lt; 0\). ∎</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ג · המעקב לא יסתיים ב-NULL</div>
+<p>תהי \((u,v)\) ששופרה באיטרציה \(n\). בשלילה: המסלול אחורה <span class="term">v ← u ← p[u] ← ...</span> מסתיים, כל הקודקודים שונים. יהיו \((s = v_{0}, v_{1}, ..., v_{k} = v)\).</p>
+<p>נסמן \(t(v_{i})\) = איטרציית העדכון האחרון של <span class="term">p[vᵢ]</span>. נטען:</p>
+<ul>
+<li>\(t(v_{k}) = n\)</li>
+<li>\(t(v_{i-1}) \ge t(v_{i}) - 1\)</li>
+</ul>
+<p>(כי בכל איטרציה עוברים על <em>כל</em> הקשתות, אז אם <span class="term">p[vᵢ]</span> התעדכן באיטרציה \(t\), אז <span class="term">d[vᵢ₋₁]</span> ירד בה או באיטרציה הקודמת.)</p>
+<p>בקיצור: \(t(s) = t(v_{0}) \ge n - k\). אבל <span class="term">d[s] = 0</span> רק התעדכן באתחול, אז \(t(s) = 0\)., כלומר \(k \ge n\).</p>
+<p>אורך המסלול הפשוט הוא \(k\), יש בו \(k+1 &gt; n\) קודקודים שונים — סתירה. ∎</p>
+</div>
+<div class="step">
+<div class="step-label">סעיף ד · סיכום</div>
+<p>מסעיף ג: עקיבה מ-\(v\) אחורה דרך \(p\) תיתן מעגל. מסעיף ב: כל מעגל ב-\(p\) הוא שלילי. סה״כ: השיטה מאתרת בהכרח מעגל שלילי. ∎</p>
+</div>
+<div class="final-answer">
+<strong>אלגוריתם מציאת המעגל:</strong> אחרי \(n-1\) איטרציות, בצע איטרציה \(n\). אם נמצא \((u,v)\) משפרת — עקוב מ-\(v\) אחורה: <span class="term">v → u → p[u] → p[p[u]] → ...</span> עד שמגיעים לקודקוד שכבר ראינו. החלק החוזר הוא המעגל השלילי.
           </div>
+</div></details>
 
-          <div class="step">
-            <div class="step-label">סעיף ג · המעקב לא יסתיים ב-NULL</div>
-            <p>תהי \((u,v)\) ששופרה באיטרציה \(n\). בשלילה: המסלול אחורה <span class="term">v ← u ← p[u] ← ...</span> מסתיים, כל הקודקודים שונים. יהיו \((s = v_{0}, v_{1}, ..., v_{k} = v)\).</p>
-            <p>נסמן \(t(v_{i})\) = איטרציית העדכון האחרון של <span class="term">p[vᵢ]</span>. נטען:</p>
-            <ul>
-              <li>\(t(v_{k}) = n\)</li>
-              <li>\(t(v_{i-1}) \ge t(v_{i}) - 1\)</li>
-            </ul>
-            <p>(כי בכל איטרציה עוברים על <em>כל</em> הקשתות, אז אם <span class="term">p[vᵢ]</span> התעדכן באיטרציה \(t\), אז <span class="term">d[vᵢ₋₁]</span> ירד בה או באיטרציה הקודמת.)</p>
-
-            <p>בקיצור: \(t(s) = t(v_{0}) \ge n - k\). אבל <span class="term">d[s] = 0</span> רק התעדכן באתחול, אז \(t(s) = 0\)., כלומר \(k \ge n\).</p>
-            <p>אורך המסלול הפשוט הוא \(k\), יש בו \(k+1 &gt; n\) קודקודים שונים — סתירה. ∎</p>
-          </div>
-
-          <div class="step">
-            <div class="step-label">סעיף ד · סיכום</div>
-            <p>מסעיף ג: עקיבה מ-\(v\) אחורה דרך \(p\) תיתן מעגל. מסעיף ב: כל מעגל ב-\(p\) הוא שלילי. סה״כ: השיטה מאתרת בהכרח מעגל שלילי. ∎</p>
-          </div>
-
-          <div class="final-answer">
-            <strong>אלגוריתם מציאת המעגל:</strong> אחרי \(n-1\) איטרציות, בצע איטרציה \(n\). אם נמצא \((u,v)\) משפרת — עקוב מ-\(v\) אחורה: <span class="term">v → u → p[u] → p[p[u]] → ...</span> עד שמגיעים לקודקוד שכבר ראינו. החלק החוזר הוא המעגל השלילי.
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <h2>מה לזכור למבחן</h2>
-
-  <div class="box summary">
-    <div class="box-head"><span class="icon">📌</span>סיכום</div>
-    <div class="box-body">
-      <ul>
-        <li><strong>בעיית SSSP:</strong> מצא \(\delta (s,v)\) לכל \(v\). נשבר אם יש מעגל שלילי נגיש.</li>
-        <li><strong>Relax(u,v):</strong> אם <span class="term">d[v] &gt; d[u] + w(u,v)</span>, עדכן. הפעולה היחידה שמשנה \(d\).</li>
-        <li><strong>4 הבחנות:</strong> (א) מונוטוניות יורדת, (ב) <span class="term">d[v]</span> תמיד תקין, (ג) <span class="term">d[v] ≥ δ(s,v)</span>, (ד) פעם \(d=\delta\) תמיד.</li>
-        <li><strong>Bellman-Ford:</strong> \(|V|-1\) איטרציות, בכל איטרציה Relax על כל הקשתות. \(\Theta (nm)\). עובד תמיד.</li>
-        <li><strong>זיהוי מעגל שלילי:</strong> איטרציה נוספת בודקת אם יש שיפור — אם כן, יש מעגל שלילי.</li>
-      </ul>
-    </div>
-  </div>
+</div>
+</div>
+</div>
+<h2>סיכום הפרק</h2>
+<div class="kbox summary">
+<div class="kbox-h"><span>סיכום</span></div>
+<div class="kbox-b">
+<ul>
+<li><strong>בעיית SSSP:</strong> מצא \(\delta (s,v)\) לכל \(v\). נשבר אם יש מעגל שלילי נגיש.</li>
+<li><strong>Relax(u,v):</strong> אם <span class="term">d[v] &gt; d[u] + w(u,v)</span>, עדכן. הפעולה היחידה שמשנה \(d\).</li>
+<li><strong>4 הבחנות:</strong> (א) מונוטוניות יורדת, (ב) <span class="term">d[v]</span> תמיד תקין, (ג) <span class="term">d[v] ≥ δ(s,v)</span>, (ד) פעם \(d=\delta\) תמיד.</li>
+<li><strong>Bellman-Ford:</strong> \(|V|-1\) איטרציות, בכל איטרציה Relax על כל הקשתות. \(\Theta (nm)\). עובד תמיד.</li>
+<li><strong>זיהוי מעגל שלילי:</strong> איטרציה נוספת בודקת אם יש שיפור — אם כן, יש מעגל שלילי.</li>
+</ul>
+</div>
+</div>
 </main>
 </div>
 </body>

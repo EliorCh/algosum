@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>פרק 9 · מסלולים קלים ביותר ב׳</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -132,51 +133,43 @@
   .algo-compare table { margin: 0; border-radius: 0; box-shadow: none; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="algo" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="algo" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">אלגוריתמים</a></div>
-  <div class="brand-sub">ד״ר אלעזר גולדנברג · הגב׳ שלומית אריאן</div>
-  <div class="brand-meta">MTA · קיץ 2026</div>
-
-  <div class="nav-label">יסודות</div>
-  <ul class="nav-list">
-    <li><a href="01-intro.html" class="pending"><span class="nav-num">1</span>מושג האלגוריתם</a></li>
-    <li><a href="02-numbers.html" class="pending"><span class="nav-num">2</span>ייצוג מספרים</a></li>
-  </ul>
-
-  <div class="nav-label">גרפים בסיסיים</div>
-  <ul class="nav-list">
-    <li><a href="03-graph-basics.html" class="pending"><span class="nav-num">3</span>מושגי יסוד</a></li>
-    <li><a href="04-toposort.html" class="pending"><span class="nav-num">4</span>מיון טופולוגי</a></li>
-  </ul>
-
-  <div class="nav-label">סריקות</div>
-  <ul class="nav-list">
-    <li><a href="05-dfs.html" class="active" class="pending"><span class="nav-num">5</span>DFS</a></li>
-    <li><a href="06-dfs-apps.html" class="pending"><span class="nav-num">6</span>יישומי DFS</a></li>
-    <li><a href="07-bfs.html" class="pending"><span class="nav-num">7</span>BFS</a></li>
-  </ul>
-
-  <div class="nav-label">מסלולים קלים ביותר</div>
-  <ul class="nav-list">
-    <li><a href="08-shortest-paths-1.html" class="pending"><span class="nav-num">8</span>מק״בים א׳</a></li>
-    <li><a href="09-shortest-paths-2.html"><span class="nav-num">9</span>מק״בים ב׳</a></li>
-  </ul>
-
-  <div class="nav-label">אופטימיזציה ורשתות</div>
-  <ul class="nav-list">
-    <li><a href="10-mst.html" class="pending"><span class="nav-num">10</span>עצים פורשים</a></li>
-    <li><a href="11-dp.html" class="pending"><span class="nav-num">11</span>תכנות דינמי</a></li>
-    <li><a href="12-flow.html" class="pending"><span class="nav-num">12</span>זרימה</a></li>
-  </ul>
+<div class="brand"><a href="index.html">אלגוריתמים</a></div>
+<div class="brand-sub">ד״ר אלעזר גולדנברג · הגב׳ שלומית אריאן</div>
+<div class="brand-meta">MTA · קיץ 2026</div>
+<div class="nav-label">יסודות</div>
+<ul class="nav-list">
+<li><a class="pending" href="01-intro.html"><span class="nav-num">1</span>מושג האלגוריתם</a></li>
+<li><a class="pending" href="02-numbers.html"><span class="nav-num">2</span>ייצוג מספרים</a></li>
+</ul>
+<div class="nav-label">גרפים בסיסיים</div>
+<ul class="nav-list">
+<li><a class="pending" href="03-graph-basics.html"><span class="nav-num">3</span>מושגי יסוד</a></li>
+<li><a class="pending" href="04-toposort.html"><span class="nav-num">4</span>מיון טופולוגי</a></li>
+</ul>
+<div class="nav-label">סריקות</div>
+<ul class="nav-list">
+<li><a class="pending" href="05-dfs.html"><span class="nav-num">5</span>DFS</a></li>
+<li><a class="pending" href="06-dfs-apps.html"><span class="nav-num">6</span>יישומי DFS</a></li>
+<li><a class="pending" href="07-bfs.html"><span class="nav-num">7</span>BFS</a></li>
+</ul>
+<div class="nav-label">מסלולים קלים ביותר</div>
+<ul class="nav-list">
+<li><a class="pending" href="08-shortest-paths-1.html"><span class="nav-num">8</span>מק״בים א׳</a></li>
+<li><a href="09-shortest-paths-2.html"><span class="nav-num">9</span>מק״בים ב׳</a></li>
+</ul>
+<div class="nav-label">אופטימיזציה ורשתות</div>
+<ul class="nav-list">
+<li><a class="pending" href="10-mst.html"><span class="nav-num">10</span>עצים פורשים</a></li>
+<li><a class="pending" href="11-dp.html"><span class="nav-num">11</span>תכנות דינמי</a></li>
+<li><a class="pending" href="12-flow.html"><span class="nav-num">12</span>זרימה</a></li>
+</ul>
 </aside>
-
-
 <main>
 <span class="page-eyebrow">פרק 5 · סריקות גרף</span>
 <h1 class="page-title">חיפוש לעומק (<bdi dir="ltr">DFS</bdi>)</h1>
@@ -223,7 +216,6 @@
 <text fill="#9333ea" font-family="Assistant" font-size="10" font-weight="700" x="60" y="60">- - Cross</text>
 </svg>
 </div>
-
 <div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> להריץ <bdi dir="ltr">DFS</bdi> ביד, לחשב לכל קודקוד את זמן הגילוי ואת זמן הסיום, ולסווג כל קשת: <bdi dir="ltr">tree, back, forward</bdi> או <bdi dir="ltr">cross</bdi>.</div>
 <h2>האלגוריתם</h2>
 <div class="kbox theory">
@@ -437,7 +429,6 @@ VISIT(u):
             צבע \(v\) מבחין בין שלוש קטגוריות (Tree, Back, "שחור"). בתוך "שחור" מבחינים בין Forward ל-Cross על-פי השוואת זמני הגילוי.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -482,7 +473,6 @@ VISIT(u):
             סעיף א טענה 1 נכונה (קליקה גוררת מסלול אחד בעץ); סעיף א טענה 2 וסעיף ב שתי הטענות — לא נכונות עם דוגמאות נגדיות.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -530,7 +520,6 @@ VISIT(u):
             הבעיה הופכת לסריקת DFS על גרף סדור. כל "ניחוש" = קודקוד חדש, כל משוב מצמצם את האפשרויות לתת-עץ הרלוונטי. סיבוכיות החיפוש: \(O(|V| + |E|) = O(n \cdot k!/(k-n)!)\) במקרה הגרוע.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -577,13 +566,12 @@ VISIT(u):
             דוגמה קלה ליישום DFS פוסט-אורדר על עץ — דומה לחישוב גובה עץ, סכום צמתים, וכל מה שדורש "עיבוד הילדים לפני האב".
           </div>
 </div></details>
+</div>
+</div>
+</div>
 
-</div>
-</div>
-</div>
-<h2>סיכום הפרק</h2>
 <div class="kbox summary">
-<div class="kbox-h"><span>סיכום DFS</span></div>
+<div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
 <ul>
 <li><strong>סיבוכיות:</strong> \(\Theta (n+m)\) תמיד.</li>

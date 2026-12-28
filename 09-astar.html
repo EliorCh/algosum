@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>פרק 9.2 · A* ובחירת אלגוריתם</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -132,55 +133,47 @@
   .algo-compare table { margin: 0; border-radius: 0; box-shadow: none; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="algo" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="algo" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">אלגוריתמים</a></div>
-  <div class="brand-sub">ד״ר אלעזר גולדנברג · הגב׳ שלומית אריאן</div>
-  <div class="brand-meta">MTA · קיץ 2026</div>
-
-  <div class="nav-label">יסודות</div>
-  <ul class="nav-list">
-    <li><a href="01-intro.html" class="pending"><span class="nav-num">1</span>מושג האלגוריתם</a></li>
-    <li><a href="02-numbers.html" class="pending"><span class="nav-num">2</span>ייצוג מספרים</a></li>
-  </ul>
-
-  <div class="nav-label">גרפים בסיסיים</div>
-  <ul class="nav-list">
-    <li><a href="03-graph-basics.html" class="pending"><span class="nav-num">3</span>מושגי יסוד</a></li>
-    <li><a href="04-toposort.html" class="pending"><span class="nav-num">4</span>מיון טופולוגי</a></li>
-  </ul>
-
-  <div class="nav-label">סריקות</div>
-  <ul class="nav-list">
-    <li><a href="05-dfs.html" class="pending"><span class="nav-num">5</span>DFS</a></li>
-    <li><a href="06-dfs-apps.html" class="pending"><span class="nav-num">6</span>יישומי DFS</a></li>
-    <li><a href="07-bfs.html" class="pending"><span class="nav-num">7</span>BFS</a></li>
-  </ul>
-
-  <div class="nav-label">מסלולים קלים ביותר</div>
-  <ul class="nav-list">
-    <li><a href="08-shortest-paths-1.html" class="pending"><span class="nav-num">8</span>מק״בים א׳</a></li>
-    <li><a href="09-shortest-paths-2.html" class="active"><span class="nav-num">9</span>מק״בים ב׳</a></li>
-  </ul>
-
-  <div class="nav-label">אופטימיזציה ורשתות</div>
-  <ul class="nav-list">
-    <li><a href="10-mst.html" class="pending"><span class="nav-num">10</span>עצים פורשים</a></li>
-    <li><a href="11-dp.html" class="pending"><span class="nav-num">11</span>תכנות דינמי</a></li>
-    <li><a href="12-flow.html" class="pending"><span class="nav-num">12</span>זרימה</a></li>
-  </ul>
+<div class="brand"><a href="index.html">אלגוריתמים</a></div>
+<div class="brand-sub">ד״ר אלעזר גולדנברג · הגב׳ שלומית אריאן</div>
+<div class="brand-meta">MTA · קיץ 2026</div>
+<div class="nav-label">יסודות</div>
+<ul class="nav-list">
+<li><a class="pending" href="01-intro.html"><span class="nav-num">1</span>מושג האלגוריתם</a></li>
+<li><a class="pending" href="02-numbers.html"><span class="nav-num">2</span>ייצוג מספרים</a></li>
+</ul>
+<div class="nav-label">גרפים בסיסיים</div>
+<ul class="nav-list">
+<li><a class="pending" href="03-graph-basics.html"><span class="nav-num">3</span>מושגי יסוד</a></li>
+<li><a class="pending" href="04-toposort.html"><span class="nav-num">4</span>מיון טופולוגי</a></li>
+</ul>
+<div class="nav-label">סריקות</div>
+<ul class="nav-list">
+<li><a class="pending" href="05-dfs.html"><span class="nav-num">5</span>DFS</a></li>
+<li><a class="pending" href="06-dfs-apps.html"><span class="nav-num">6</span>יישומי DFS</a></li>
+<li><a class="pending" href="07-bfs.html"><span class="nav-num">7</span>BFS</a></li>
+</ul>
+<div class="nav-label">מסלולים קלים ביותר</div>
+<ul class="nav-list">
+<li><a class="pending" href="08-shortest-paths-1.html"><span class="nav-num">8</span>מק״בים א׳</a></li>
+<li><a class="active" href="09-shortest-paths-2.html"><span class="nav-num">9</span>מק״בים ב׳</a></li>
+</ul>
+<div class="nav-label">אופטימיזציה ורשתות</div>
+<ul class="nav-list">
+<li><a class="pending" href="10-mst.html"><span class="nav-num">10</span>עצים פורשים</a></li>
+<li><a class="pending" href="11-dp.html"><span class="nav-num">11</span>תכנות דינמי</a></li>
+<li><a class="pending" href="12-flow.html"><span class="nav-num">12</span>זרימה</a></li>
+</ul>
 </aside>
-
 <main>
 <span class="page-eyebrow">פרק 9 · מסלולים קלים ביותר ב׳ · חלק 2 מתוך 2</span>
 <h1 class="page-title">אלגוריתם <bdi dir="ltr">A*</bdi>, ובחירת אלגוריתם למסלולים</h1>
 <p class="hook">כשמחפשים דרך ליעד אחד, אין סיבה לחפש לכל הכיוונים.</p><p class="klead"><strong><bdi dir="ltr">A*</bdi></strong> הוא <bdi dir="ltr">Dijkstra</bdi> שמוסיף לכל קודקוד הערכה של המרחק שנשאר עד היעד. ההערכה נקראת <strong>יוריסטיקה</strong>, והיא חייבת לקיים שלושה תנאים כדי שהתשובה תהיה נכונה. בסוף העמוד נמצאים <strong>טבלת החלטה</strong> שעוזרת לבחור אלגוריתם לפי הקלט, ותרגילים על כל הפרק.</p>
-
 <h2>אלגוריתם A* — חיפוש מוכוון יעד</h2>
 <p>עד עכשיו פתרנו את <em>בעיית המוצא היחיד</em>: מצא את המרחק מ-\(s\) לכל הקודקודים. אבל לעיתים אנחנו רוצים רק את המרחק <strong>מ-s ל-t</strong> (זוג יחיד) — למשל בניווט. <strong>A*</strong> הוא וריאנט של Dijkstra שמשתמש ב<em>יוריסטיקה</em> כדי לחסוך עבודה: במקום לסרוק שווה-בשווה לכל הכיוונים, הוא מטה את החיפוש <em>אל היעד</em>.</p>
 <div class="kbox theory">
@@ -356,7 +349,6 @@
             הטענה הופרכה. סדר הקשתות יכול להוביל את BF לבחור בכל אחד משני המסלולים האופטימליים — האלגוריתם לא מבטיח את זה עם פחות קשתות.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -427,7 +419,6 @@
             עץ המק״בים: <span class="term">p[C]=D, p[E]=C, p[A]=E, p[B]=E, p[F]=E</span>. ההתכנסות בפועל הייתה אחרי 3 איטרציות (IV רק אישררה). <strong>לקח מרכזי:</strong> בתוך איטרציה אחת, סדר הקשתות חשוב — שיפור מוקדם יכול להפעיל שיפורים נוספים באותה איטרציה דרך קשתות שמופיעות מאוחר יותר בסדר.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -492,7 +483,6 @@
             הרדוקציה ל-BFS היא הטריק המרכזי. הוא עובד גם למשקלים \(\{1,2,3,...,k\}\) עם \(k\) קבוע — נחליף קשת במשקל \(k\) במסלול באורך \(k\). הגרף נשאר לינארי בגודלו (תוספת של עד \(k\cdot m\) קודקודים).
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -516,7 +506,6 @@
 <strong>תשובה: ב.</strong> מה שגורם לטעות הוא <em>הגזמה</em> בהערכה. תת-הערכה היא רק לא יעילה — היא לא פוסלת תוצאות נכונות.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -569,7 +558,6 @@
             \(1 \le \delta /\Delta \_E \le \sqrt{2}\). כיוון שהמרחק האוקלידי הוא תמיד \(\le\) המרחק בקשתות, <strong>\(\Delta \_E\) היא יוריסטיקה קבילה ל-A* על גרף מנהטן</strong> — היא לעולם לא משערכת יתר. זה בדיוק המקרה שהאלגוריתם A* תוכנן עבורו.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
@@ -621,16 +609,15 @@
             (א) A* עובד עם <em>כל</em> פונקציית שערוך שהיא הערכת חסר ומקיימת משולש. (ב) ניווט בפקקים — לחשב מראש את הזמנים ללא פקקים, ולהשתמש בהם כיוריסטיקה.
           </div>
 </div></details>
-
 </div>
 </div>
 </div>
 <!-- ============================================================== -->
 <!-- =================== 7. סיכום למבחן + טעויות ================= -->
 <!-- ============================================================== -->
-<h2>סיכום הפרק</h2>
+
 <div class="kbox summary">
-<div class="kbox-h"><span>שלוש שאלות שכמעט תמיד מופיעות</span></div>
+<div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
 <ol>
 <li><strong>הרצת Bellman-Ford על גרף נתון</strong> — בנו טבלת איטרציות עם <span class="term">d[v]</span> ו-<span class="term">p[v]</span> בכל איטרציה. סמנו תאים שעודכנו בצבע. ציירו את עץ המק״בים בסוף.</li>

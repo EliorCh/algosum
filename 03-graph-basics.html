@@ -173,7 +173,7 @@
 <main>
 <span class="page-eyebrow">פרק 3 · מושגי יסוד בגרפים</span>
 <h1 class="page-title">מושגי יסוד בגרפים</h1>
-<p class="hook">המילון שכל שאר הקורס משתמש בו.</p><p class="klead"><strong>גרף</strong> הוא קבוצה של <strong>קודקודים</strong> ו<strong>קשתות</strong> ביניהם, והוא יכול להיות מכוון או לא. על גרף מגדירים <strong>מסלול</strong>, <strong>מעגל</strong> ו<strong>קשירות</strong>. במחשב שומרים אותו כ<strong>רשימת שכנויות</strong> או כ<strong>מטריצה</strong>, והבחירה משפיעה על זמן הריצה.</p>
+<p class="hook">המילון שכל שאר הקורס משתמש בו.</p><p class="klead"><strong>גרף</strong> הוא קבוצה של <strong>קודקודים</strong> ו<strong>קשתות</strong> ביניהם, והוא יכול להיות מכוון או לא. על גרף מגדירים <strong>מסלול</strong>, <strong>מעגל</strong> ו<strong>קשירות</strong>. במחשב שומרים אותו כ<strong><span class="gt" data-tip="ייצוג של גרף: לכל קודקוד שומרים את רשימת השכנים שלו." tabindex="0">רשימת שכנויות</span></strong> או כ<strong>מטריצה</strong>, והבחירה משפיעה על זמן הריצה.</p>
 <!-- =============== 1. הגדרת גרף =============== -->
 <h2>גרפים — מכוונים ולא-מכוונים</h2>
 <div class="kbox theory">
@@ -202,13 +202,13 @@
 <!-- LEFT: directed graph -->
 <text fill="#1d4ed8" font-size="14" font-weight="700" text-anchor="middle" x="170" y="20">גרף מכוון</text>
 <circle cx="80" cy="60" fill="#fff" r="22" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="80" y="66" direction="ltr">a</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="80" y="66">a</text>
 <circle cx="260" cy="60" fill="#fff" r="22" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="260" y="66" direction="ltr">b</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="260" y="66">b</text>
 <circle cx="80" cy="170" fill="#fff" r="22" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="80" y="176" direction="ltr">c</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="80" y="176">c</text>
 <circle cx="260" cy="170" fill="#fff" r="22" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="260" y="176" direction="ltr">d</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="260" y="176">d</text>
 <line marker-end="url(#arrow-ch3a)" stroke="#475569" stroke-width="2" x1="102" x2="238" y1="60" y2="60"></line>
 <line marker-end="url(#arrow-ch3a)" stroke="#475569" stroke-width="2" x1="80" x2="80" y1="82" y2="148"></line>
 <line marker-end="url(#arrow-ch3a)" stroke="#475569" stroke-width="2" x1="260" x2="260" y1="82" y2="148"></line>
@@ -217,19 +217,19 @@
 <!-- RIGHT: undirected graph -->
 <text fill="#047857" font-size="14" font-weight="700" text-anchor="middle" x="600" y="20">גרף לא-מכוון</text>
 <circle cx="510" cy="60" fill="#fff" r="22" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="510" y="66" direction="ltr">a</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="510" y="66">a</text>
 <circle cx="690" cy="60" fill="#fff" r="22" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="690" y="66" direction="ltr">b</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="690" y="66">b</text>
 <circle cx="510" cy="170" fill="#fff" r="22" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="510" y="176" direction="ltr">c</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="510" y="176">c</text>
 <circle cx="690" cy="170" fill="#fff" r="22" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="690" y="176" direction="ltr">d</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="690" y="176">d</text>
 <line stroke="#475569" stroke-width="2" x1="532" x2="668" y1="60" y2="60"></line>
 <line stroke="#475569" stroke-width="2" x1="510" x2="510" y1="82" y2="148"></line>
 <line stroke="#475569" stroke-width="2" x1="690" x2="690" y1="82" y2="148"></line>
 <line stroke="#475569" stroke-width="2" x1="532" x2="668" y1="170" y2="170"></line>
 </svg>
-<div class="cap">משמאל: גרף מכוון עם 5 קשתות סדורות. מימין: גרף לא-מכוון עם 4 קשתות (ללא כיוון).</div>
+<div class="cap">משמאל: <span class="gt" data-tip="גרף שלכל קשת בו יש כיוון." tabindex="0">גרף מכוון</span> עם 5 קשתות סדורות. מימין: <span class="gt" data-tip="גרף שאפשר לעבור בכל קשת בו בשני הכיוונים." tabindex="0">גרף לא-מכוון</span> עם 4 קשתות (ללא כיוון).</div>
 </div>
 </div>
 </div>
@@ -244,7 +244,7 @@
 </ul>
 <p><strong>בגרף מכוון:</strong></p>
 <ul>
-<li><span class="term">d_in(v)</span> — דרגת כניסה (indegree): מספר הקשתות הנכנסות ל-\(v\)</li>
+<li><span class="term">d_in(v)</span> — <span class="gt" data-tip="מספר הקשתות שנכנסות לקודקוד." tabindex="0">דרגת כניסה</span> (indegree): מספר הקשתות הנכנסות ל-\(v\)</li>
 <li><span class="term">d_out(v)</span> — דרגת יציאה (outdegree): מספר הקשתות היוצאות מ-\(v\)</li>
 </ul>
 <p><strong>סך הדרגות:</strong> בגרף לא-מכוון, סכום הדרגות שווה ל-\(2m\) (כל קשת תורמת 1 לכל קצה). בגרף מכוון, סכום דרגות הכניסה = סכום דרגות היציאה = \(m\).</p>
@@ -276,13 +276,13 @@
 </div>
 </div>
 <h3>גרף אציקלי — DAG</h3>
-<p><strong>גרף אציקלי</strong> — גרף ללא מעגלים. בהקשר של גרפים מכוונים, <strong>DAG</strong> (Directed Acyclic Graph) הוא גרף מכוון חסר מעגלים. כל מסלול ב-DAG אינו חוזר על קודקוד.</p>
+<p><strong>גרף אציקלי</strong> — גרף ללא מעגלים. בהקשר של גרפים מכוונים, <strong><span class="gt" data-tip="גרף מכוון בלי מעגלים." tabindex="0">DAG</span></strong> (Directed Acyclic Graph) הוא גרף מכוון חסר מעגלים. כל מסלול ב-DAG אינו חוזר על קודקוד.</p>
 <!-- =============== 4. קשירות =============== -->
 <h2>קשירות</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>שלושה סוגים של קשירות</span></div>
 <div class="kbox-b">
-<p><strong>קשירות בגרף לא-מכוון:</strong> הגרף <em>קשיר</em> אם בין כל זוג קודקודים קיים מסלול. אחרת — לא קשיר, ויש לו כמה רכיבי קשירות.</p>
+<p><strong>קשירות בגרף לא-מכוון:</strong> הגרף <em><span class="gt" data-tip="גרף לא-מכוון שיש בו מסלול בין כל שני קודקודים." tabindex="0">קשיר</span></em> אם בין כל זוג קודקודים קיים מסלול. אחרת — לא קשיר, ויש לו כמה רכיבי קשירות.</p>
 <p><strong>קשירות חזקה בגרף מכוון:</strong> הגרף <em>קשיר חזק</em> (strongly connected) אם בין כל זוג קודקודים \(u, v\) קיים מסלול \(u\to v\) <em>וגם</em> מסלול \(v\to u\).</p>
 <p><strong>רכיב קשירות חזקה (SCC):</strong> תת-גרף שהוא קשיר חזק ו<em>מקסימלי בהכלה</em> — אי-אפשר להוסיף לו עוד קודקודים מבלי לאבד את הקשירות החזקה.</p>
 <p><strong>הבחנה:</strong> כל גרף ניתן לחלק לתת-גרפים זרים שהם רכיבי הקשירות (או הקשירות החזקה, בגרף מכוון).</p>
@@ -394,7 +394,6 @@
 </div>
 </div>
 <!-- =============== 8. סיכום =============== -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -428,5 +427,6 @@
 </div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

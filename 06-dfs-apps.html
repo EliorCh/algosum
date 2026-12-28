@@ -173,7 +173,7 @@
 <main>
 <span class="page-eyebrow">פרק 6 · סריקות גרף</span>
 <h1 class="page-title">יישומי <bdi dir="ltr">DFS</bdi>: מעגלים, רכיבי קשירות חזקה וגשרים</h1>
-<p class="hook">מה אפשר לגלות על גרף אחרי סריקה אחת או שתיים לעומק.</p><p class="klead">בעזרת <bdi dir="ltr">DFS</bdi> בודקים אם יש בגרף <strong>מעגל</strong>, ומוצאים <strong>רכיבי קשירות חזקה</strong> (<bdi dir="ltr">SCC</bdi>): קבוצות שבהן אפשר להגיע מכל קודקוד לכל קודקוד. אם מכווצים כל רכיב לקודקוד אחד, מקבלים את <strong>גרף-העל</strong>, ואין בו מעגלים.</p>
+<p class="hook">מה אפשר לגלות על גרף אחרי סריקה אחת או שתיים לעומק.</p><p class="klead">בעזרת <bdi dir="ltr"><span class="gt" data-tip="סריקה לעומק: ממשיכים קדימה כל עוד אפשר, ורק אז חוזרים אחורה." tabindex="0">DFS</span></bdi> בודקים אם יש בגרף <strong>מעגל</strong>, ומוצאים <strong><span class="gt" data-tip="קבוצה מרבית של קודקודים, שמכל אחד מהם אפשר להגיע לכל אחר." tabindex="0">רכיבי קשירות חזקה</span></strong> (<bdi dir="ltr"><span class="gt" data-tip="רכיב קשירות חזקה: קבוצה מרבית של קודקודים, שמכל אחד מהם אפשר להגיע לכל אחר." tabindex="0">SCC</span></bdi>): קבוצות שבהן אפשר להגיע מכל קודקוד לכל קודקוד. אם מכווצים כל רכיב לקודקוד אחד, מקבלים את <strong><span class="gt" data-tip="גרף שבו כל רכיב קשירות חזקה הופך לקודקוד אחד. אין בו מעגלים." tabindex="0">גרף-העל</span></strong>, ואין בו מעגלים.</p>
 <div style="text-align:center; margin: 18px 0 8px;">
 <svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 -8 480 148" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -188,11 +188,11 @@
 <!-- Group 1: cycle on left -->
 <ellipse cx="100" cy="70" fill="#fef9e7" opacity="0.6" rx="70" ry="50" stroke="#b45309" stroke-dasharray="4,3" stroke-width="1.5"></ellipse>
 <circle cx="70" cy="50" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="70" y="55" direction="ltr">a</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="70" y="55">a</text>
 <circle cx="130" cy="50" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="130" y="55" direction="ltr">b</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="130" y="55">b</text>
 <circle cx="100" cy="100" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="100" y="105" direction="ltr">c</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="100" y="105">c</text>
 <!-- Cycle edges within group 1 -->
 <line marker-end="url(#arrow-hero6)" stroke="#475569" stroke-width="1.5" x1="84" x2="114" y1="56" y2="92"></line>
 <line marker-end="url(#arrow-hero6)" stroke="#475569" stroke-width="1.5" x1="116" x2="124" y1="92" y2="62"></line>
@@ -201,19 +201,19 @@
 <!-- Group 2: cycle on right -->
 <ellipse cx="350" cy="70" fill="#ecfdf5" opacity="0.6" rx="70" ry="50" stroke="#047857" stroke-dasharray="4,3" stroke-width="1.5"></ellipse>
 <circle cx="320" cy="50" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="320" y="55" direction="ltr">d</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="320" y="55">d</text>
 <circle cx="380" cy="50" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="380" y="55" direction="ltr">e</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="380" y="55">e</text>
 <circle cx="350" cy="100" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="350" y="105" direction="ltr">f</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="350" y="105">f</text>
 <line marker-end="url(#arrow-hero6)" stroke="#475569" stroke-width="1.5" x1="334" x2="364" y1="56" y2="92"></line>
 <line marker-end="url(#arrow-hero6)" stroke="#475569" stroke-width="1.5" x1="366" x2="374" y1="92" y2="62"></line>
 <line marker-end="url(#arrow-hero6-back)" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2" x1="366" x2="336" y1="50" y2="50"></line>
 <!-- Inter-SCC edge -->
 <line marker-end="url(#arrow-hero6)" stroke="#9333ea" stroke-width="2" x1="146" x2="304" y1="50" y2="50"></line>
 <!-- Labels -->
-<text fill="#b45309" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="100" y="12" direction="ltr">SCC₁</text>
-<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="350" y="12" direction="ltr">SCC₂</text>
+<text direction="ltr" fill="#b45309" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="100" y="12">SCC₁</text>
+<text direction="ltr" fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="350" y="12">SCC₂</text>
 <text fill="#9333ea" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="225" y="40">קשת בין רק"חים</text>
 <text fill="#dc2626" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="240" y="135">קשתות Back — סימן למעגל</text>
 </svg>
@@ -239,9 +239,9 @@
 <div class="kbox formula">
 <div class="kbox-h"><span>הגדרות</span></div>
 <div class="kbox-b">
-<p><strong>קשירות חזקה:</strong> שני קודקודים \(u, v\) בגרף מכוון נקראים <em>קשירים-חזק</em> אם קיים מסלול מ-\(u\) ל-\(v\) וגם מ-\(v\) ל-\(u\).</p>
+<p><strong>קשירות חזקה:</strong> שני קודקודים \(u, v\) <span class="gt" data-tip="גרף שלכל קשת בו יש כיוון." tabindex="0">בגרף מכוון</span> נקראים <em>קשירים-חזק</em> אם קיים מסלול מ-\(u\) ל-\(v\) וגם מ-\(v\) ל-\(u\).</p>
 <p><strong>רכיב קשירות חזקה (SCC):</strong> תת-קבוצה מקסימלית של קודקודים שכל זוג בהם קשירים-חזק.</p>
-<p><strong>גרף-העל</strong> <span class="term">G^SCC</span>: גרף שצמתיו הם רכיבי הקשירות החזקה של \(G\), וקשתות בין רכיבים אם״ם יש קשת בין קודקוד שלהם ב-\(G\). <strong>טענה חשובה:</strong> <span class="term">G^SCC</span> תמיד DAG.</p>
+<p><strong>גרף-העל</strong> <span class="term">G^SCC</span>: גרף שצמתיו הם רכיבי הקשירות החזקה של \(G\), וקשתות בין רכיבים אם״ם יש קשת בין קודקוד שלהם ב-\(G\). <strong>טענה חשובה:</strong> <span class="term">G^SCC</span> תמיד <span class="gt" data-tip="גרף מכוון בלי מעגלים." tabindex="0">DAG</span>.</p>
 </div>
 </div>
 <div class="kbox example">
@@ -259,24 +259,24 @@
 <!-- SCC1: {a, b} - top-left -->
 <ellipse cx="80" cy="80" fill="#fef9e7" rx="60" ry="35" stroke="#b45309" stroke-dasharray="4,2" stroke-width="1.5"></ellipse>
 <circle cx="50" cy="80" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="50" y="86" direction="ltr">a</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="50" y="86">a</text>
 <circle cx="110" cy="80" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="110" y="86" direction="ltr">b</text>
-<text fill="#b45309" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="80" y="135" direction="ltr">SCC₁</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="110" y="86">b</text>
+<text direction="ltr" fill="#b45309" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="80" y="135">SCC₁</text>
 <!-- SCC2: {c, d, e} - middle -->
 <ellipse cx="170" cy="200" fill="#ecfdf5" rx="80" ry="40" stroke="#047857" stroke-dasharray="4,2" stroke-width="1.5"></ellipse>
 <circle cx="120" cy="200" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="120" y="206" direction="ltr">c</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="120" y="206">c</text>
 <circle cx="170" cy="200" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="170" y="206" direction="ltr">d</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="170" y="206">d</text>
 <circle cx="220" cy="200" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="206" direction="ltr">e</text>
-<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="170" y="255" direction="ltr">SCC₂</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="206">e</text>
+<text direction="ltr" fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="170" y="255">SCC₂</text>
 <!-- SCC3: {f} - top-right -->
 <ellipse cx="260" cy="80" fill="#eff6ff" rx="35" ry="32" stroke="#1d4ed8" stroke-dasharray="4,2" stroke-width="1.5"></ellipse>
 <circle cx="260" cy="80" fill="#fff" r="18" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="260" y="86" direction="ltr">f</text>
-<text fill="#1d4ed8" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="260" y="130" direction="ltr">SCC₃</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="260" y="86">f</text>
+<text direction="ltr" fill="#1d4ed8" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="260" y="130">SCC₃</text>
 <!-- Edges in SCC1 (a-b cycle) -->
 <path d="M 65 70 Q 80 60 95 70" fill="none" marker-end="url(#arrow-scc)" stroke="#475569" stroke-width="1.8"></path>
 <path d="M 95 90 Q 80 100 65 90" fill="none" marker-end="url(#arrow-scc)" stroke="#475569" stroke-width="1.8"></path>
@@ -296,11 +296,11 @@
 <!-- RIGHT SIDE: Super-graph G^SCC -->
 <text fill="#374151" font-family="Assistant" font-size="13" font-weight="700" text-anchor="middle" x="480" y="20">גרף-העל G^SCC</text>
 <circle cx="420" cy="90" fill="#fef9e7" r="28" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="420" y="96" direction="ltr">SCC₁</text>
+<text direction="ltr" fill="#b45309" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="420" y="96">SCC₁</text>
 <circle cx="480" cy="200" fill="#ecfdf5" r="28" stroke="#047857" stroke-width="2.5"></circle>
-<text fill="#047857" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="480" y="206" direction="ltr">SCC₂</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="480" y="206">SCC₂</text>
 <circle cx="540" cy="90" fill="#eff6ff" r="28" stroke="#1d4ed8" stroke-width="2.5"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="540" y="96" direction="ltr">SCC₃</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="540" y="96">SCC₃</text>
 <!-- Super-edges -->
 <line marker-end="url(#arrow-scc)" stroke="#be123c" stroke-width="2.5" x1="445" x2="465" y1="105" y2="180"></line>
 <line marker-end="url(#arrow-scc)" stroke="#be123c" stroke-width="2.5" x1="498" x2="525" y1="180" y2="110"></line>
@@ -339,7 +339,7 @@
 <div class="kbox formula">
 <div class="kbox-h"><span>הגדרה</span></div>
 <div class="kbox-b">
-<p><strong>גשר</strong> (Bridge): קשת בגרף לא-מכוון שהסרתה <em>מנתקת</em> את הגרף (יוצרת רכיב קשירות נוסף).</p>
+<p><strong>גשר</strong> (Bridge): קשת <span class="gt" data-tip="גרף שאפשר לעבור בכל קשת בו בשני הכיוונים." tabindex="0">בגרף לא-מכוון</span> שהסרתה <em>מנתקת</em> את הגרף (יוצרת רכיב קשירות נוסף).</p>
 <p><strong>אלגוריתם:</strong> הרץ DFS על הגרף. קשת \(\{u,v\}\) (כאשר \(u\) הוא אבא של \(v\) בעץ) היא גשר ⇔ אין קשת Back מ-\(v\) או צאצאיו לאחור מעבר ל-\(u\).</p>
 <p>פורמלית: ל-\(\{u,v\}\) להיות גשר, נדרש <span class="term">low[v] = d[v]</span>, כאשר <span class="term">low[v]</span> הוא הזמן המינימלי שאפשר להגיע אליו מ-\(v\) דרך תת-העץ + קשת Back אחת בכל היותר.</p>
 <p><strong>סיבוכיות:</strong> \(\Theta (n+m)\).</p>
@@ -349,7 +349,7 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>אלטרנטיבה לאלגוריתם של פרק 4</span></div>
 <div class="kbox-b">
-<p>בפרק 4 בנינו מיון טופולוגי דרך "איתור מקור והסרה" (Kahn). יש דרך שנייה דרך DFS:</p>
+<p>בפרק 4 בנינו <span class="gt" data-tip="סידור של הקודקודים כך שכל קשת הולכת מקודם למאוחר. קיים רק בגרף בלי מעגלים." tabindex="0">מיון טופולוגי</span> דרך "איתור מקור והסרה" (Kahn). יש דרך שנייה דרך DFS:</p>
 <ol>
 <li>הרץ DFS על הגרף, רושם את <span class="term">f[v]</span> לכל קודקוד.</li>
 <li>החזר את הקודקודים <strong>בסדר יורד</strong> של <span class="term">f[v]</span> (הגדול קודם).</li>
@@ -588,7 +588,6 @@
 </div>
 </div>
 </div>
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -597,10 +596,11 @@
 <li><strong>SCC ב-Kosaraju</strong> — שני DFS + סדר סיום. \(\Theta (n+m)\).</li>
 <li><strong>גשרים בגרף לא-מכוון</strong> — DFS עם <span class="term">low[v]</span>. \(\Theta (n+m)\).</li>
 </ol>
-<p><strong>כל יישומי DFS:</strong> סיבוכיות \(\Theta (n+m)\). כל פעם שאתה רואה בעיה על גרף עם תיוג זמני (לפני/אחרי, סדר) — חשוד ב-DFS.</p>
+<p><strong>כל יישומי DFS:</strong> <span class="gt" data-tip="איך מספר הפעולות גדל כשהקלט גדל." tabindex="0">סיבוכיות</span> \(\Theta (n+m)\). כל פעם שאתה רואה בעיה על גרף עם תיוג זמני (לפני/אחרי, סדר) — חשוד ב-DFS.</p>
 </div>
 </div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

@@ -173,7 +173,7 @@
 <main>
 <span class="page-eyebrow">פרק 4 · גרפים בסיסיים</span>
 <h1 class="page-title">מיון טופולוגי</h1>
-<p class="hook">איך מסדרים משימות בשורה, כשחלק מהן חייבות לבוא לפני אחרות.</p><p class="klead"><strong>מיון טופולוגי</strong> הוא סידור של הקודקודים בשורה, כך שכל קשת הולכת קדימה. הוא קיים בדיוק כשאין בגרף מעגל, כלומר כשהגרף הוא <strong><bdi dir="ltr">DAG</bdi></strong>. האלגוריתם מוציא כל פעם קודקוד שאין אליו קשתות נכנסות.</p>
+<p class="hook">איך מסדרים משימות בשורה, כשחלק מהן חייבות לבוא לפני אחרות.</p><p class="klead"><strong><span class="gt" data-tip="סידור של הקודקודים כך שכל קשת הולכת מקודם למאוחר. קיים רק בגרף בלי מעגלים." tabindex="0">מיון טופולוגי</span></strong> הוא סידור של הקודקודים בשורה, כך שכל קשת הולכת קדימה. הוא קיים בדיוק כשאין בגרף מעגל, כלומר כשהגרף הוא <strong><bdi dir="ltr"><span class="gt" data-tip="גרף מכוון בלי מעגלים." tabindex="0">DAG</span></bdi></strong>. האלגוריתם מוציא כל פעם קודקוד שאין אליו קשתות נכנסות.</p>
 <div style="text-align:center; margin: 18px 0 8px;">
 <svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 -28 480 166" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -184,24 +184,24 @@
 <!-- 5 DAG vertices in topological order: left to right -->
 <!-- a (1) -->
 <circle cx="60" cy="65" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="60" y="71" direction="ltr">a</text>
-<text fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="60" y="105" direction="ltr">1</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="60" y="71">a</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="60" y="105">1</text>
 <!-- b (2) -->
 <circle cx="160" cy="35" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="160" y="41" direction="ltr">b</text>
-<text fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="160" y="8" direction="ltr">2</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="160" y="41">b</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="160" y="8">2</text>
 <!-- c (3) -->
 <circle cx="160" cy="95" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="160" y="101" direction="ltr">c</text>
-<text fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="160" y="132" direction="ltr">3</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="160" y="101">c</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="160" y="132">3</text>
 <!-- d (4) -->
 <circle cx="270" cy="65" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="270" y="71" direction="ltr">d</text>
-<text fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="270" y="105" direction="ltr">4</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="270" y="71">d</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="270" y="105">4</text>
 <!-- e (5) -->
 <circle cx="380" cy="65" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="380" y="71" direction="ltr">e</text>
-<text fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="380" y="105" direction="ltr">5</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="380" y="71">e</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="10" text-anchor="middle" x="380" y="105">5</text>
 <!-- Edges respecting topological order -->
 <line marker-end="url(#arrow-hero4)" stroke="#1d4ed8" stroke-width="2" x1="78" x2="142" y1="55" y2="42"></line>
 <line marker-end="url(#arrow-hero4)" stroke="#1d4ed8" stroke-width="2" x1="78" x2="142" y1="75" y2="88"></line>
@@ -216,7 +216,7 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>הגדרה — מיון טופולוגי</span></div>
 <div class="kbox-b">
-<p>נתון גרף מכוון \(G=(V,E)\). <strong>מיון טופולוגי</strong> של \(G\) הוא סידור של כל הקודקודים בשורה — כל קודקוד מופיע פעם אחת — כך שלכל קשת \((u,v)\in E\):</p>
+<p>נתון <span class="gt" data-tip="גרף שלכל קשת בו יש כיוון." tabindex="0">גרף מכוון</span> \(G=(V,E)\). <strong>מיון טופולוגי</strong> של \(G\) הוא סידור של כל הקודקודים בשורה — כל קודקוד מופיע פעם אחת — כך שלכל קשת \((u,v)\in E\):</p>
 <p>\(u\) מופיע <strong>לפני</strong> \(v\) בסידור.</p>
 <p><strong>שקול לאמירה גיאומטרית:</strong> אם מציירים את הקודקודים בשורה (משמאל לימין) לפי הסידור, <em>כל הקשתות מצביעות ימינה</em>. אף קשת לא חוזרת אחורה.</p>
 </div>
@@ -252,7 +252,7 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>הרעיון — איתור מקור ומחיקה</span></div>
 <div class="kbox-b">
-<p><strong>טענה:</strong> בכל DAG עם לפחות קודקוד אחד, קיים <strong>מקור</strong> — קודקוד שדרגת הכניסה שלו 0.</p>
+<p><strong>טענה:</strong> בכל DAG עם לפחות קודקוד אחד, קיים <strong>מקור</strong> — קודקוד <span class="gt" data-tip="מספר הקשתות שנכנסות לקודקוד." tabindex="0">שדרגת הכניסה</span> שלו 0.</p>
 <p><strong>למה?</strong> אילו לכל קודקוד הייתה קשת נכנסת, היינו יכולים ללכת אחורה מקודקוד כלשהו לאינסוף — ובגרף סופי זה היה יוצר מעגל. סתירה ל-DAG.</p>
 <p><strong>הרעיון לאלגוריתם:</strong> מקור הוא תמיד "מועמד טבעי" לראש הסדר — אין לו תלויות. נדפיס אותו, נמחק אותו (ואת קשתותיו) מהגרף, ונחזור על התהליך עם הגרף שנותר.</p>
 </div>
@@ -326,7 +326,7 @@
 <div class="kbox-b">
 <ol>
 <li><strong>זיהוי מעגל בגרף מכוון:</strong> אם האלגוריתם מחזיר "אין מיון" — יש מעגל. זה אלגוריתם \(\Theta (n+m)\) לבעיית גילוי המעגלים.</li>
-<li><strong>DAG-Shortest-Paths (פרק 9):</strong> מסלולים קלים ביותר ב-DAG פותרים ב-\(\Theta (n+m)\) על-ידי עיבוד הקודקודים בסדר טופולוגי, ועל כל קודקוד מבצעים Relax על קשתותיו היוצאות. זה האלגוריתם המהיר ביותר ל-DAG, אפילו עם משקלים שליליים.</li>
+<li><strong>DAG-Shortest-Paths (פרק 9):</strong> מסלולים קלים ביותר ב-DAG פותרים ב-\(\Theta (n+m)\) על-ידי עיבוד הקודקודים בסדר טופולוגי, ועל כל קודקוד מבצעים <span class="gt" data-tip="אם הדרך ל-v שעוברת ב-u קצרה מהידועה, מעדכנים את המרחק של v." tabindex="0">Relax</span> על קשתותיו היוצאות. זה האלגוריתם המהיר ביותר ל-DAG, אפילו עם משקלים שליליים.</li>
 </ol>
 </div>
 </div>
@@ -336,7 +336,7 @@
 <ol>
 <li><strong>"כל מיון טופולוגי הוא יחיד".</strong> שגוי. אם יש מספר מקורות בו-זמנית, יש כמה מיונים אפשריים. דוגמה: בגרף עם 3 קודקודים מבודדים (ללא קשתות), כל <span class="term">3!=6</span> סדרים הם מיונים טופולוגיים.</li>
 <li><strong>"מיון טופולוגי קיים לכל גרף מכוון".</strong> שגוי. רק ל-DAG. אם יש מעגל, אין מיון.</li>
-<li><strong>"אפשר לעשות מיון טופולוגי לגרף לא-מכוון".</strong> שגוי. ההגדרה דורשת כיוון. גרף לא-מכוון לא יכול לקיים את התנאי "u לפני v" כי הקשת היא דו-כיוונית.</li>
+<li><strong>"אפשר לעשות מיון טופולוגי לגרף לא-מכוון".</strong> שגוי. ההגדרה דורשת כיוון. <span class="gt" data-tip="גרף שאפשר לעבור בכל קשת בו בשני הכיוונים." tabindex="0">גרף לא-מכוון</span> לא יכול לקיים את התנאי "u לפני v" כי הקשת היא דו-כיוונית.</li>
 </ol>
 </div>
 </div>
@@ -357,7 +357,7 @@
 <li>הרצת האלגוריתם המקורי + עיבוד על הפלט בלבד.</li>
 <li>הרצת האלגוריתם המקורי + עיבוד על הקלט בלבד.</li>
 </ol>
-<p>בכל אחת — סיבוכיות?</p>
+<p>בכל אחת — <span class="gt" data-tip="איך מספר הפעולות גדל כשהקלט גדל." tabindex="0">סיבוכיות</span>?</p>
 </div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="step">
@@ -433,7 +433,6 @@
 <!-- ============================================================== -->
 <!-- ===================== סיכום למבחן =========================== -->
 <!-- ============================================================== -->
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -448,9 +447,10 @@
 </div>
 </div>
 <div class="keypoint">
-<strong>איך זה מתחבר לפרק 9:</strong> כש-DAG-SP "סורק קודקודים בסדר טופולוגי" — זה בדיוק הסדר שאנחנו לומדים לחשב פה. בלי מיון טופולוגי, אין DAG-SP. בלי DAG-SP, חוזרים ל-Bellman-Ford ולסיבוכיות גרועה יותר.
+<strong>איך זה מתחבר לפרק 9:</strong> כש-DAG-SP "סורק קודקודים בסדר טופולוגי" — זה בדיוק הסדר שאנחנו לומדים לחשב פה. בלי מיון טופולוגי, אין DAG-SP. בלי DAG-SP, חוזרים ל-<span class="gt" data-tip="מסלולים קלים ממקור אחד, גם עם משקלים שליליים. מבצע Relax לכל הקשתות |V|−1 פעמים." tabindex="0">Bellman-Ford</span> ולסיבוכיות גרועה יותר.
   </div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

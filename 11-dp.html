@@ -171,34 +171,34 @@
 </ul>
 </aside>
 <main>
-<span class="page-eyebrow">פרק 11 · תכנות דינמי</span>
+<span class="page-eyebrow">פרק 11 · <span class="gt" data-tip="פותרים תת-בעיות פעם אחת, שומרים את התוצאות בטבלה ומשתמשים בהן שוב." tabindex="0">תכנות דינמי</span></span>
 <h1 class="page-title">תכנות דינמי: השיטה ושלושה יישומים</h1>
-<p class="hook">פותרים כל תת-בעיה פעם אחת, ורושמים את התשובה בטבלה.</p><p class="klead"><strong>תכנות דינמי</strong> מתאים כשפתרון טוב לבעיה בנוי מפתרונות טובים לבעיות קטנות יותר, וכשאותן <strong>תת-בעיות</strong> חוזרות שוב ושוב. במקום לחשב אותן כל פעם מחדש, ממלאים <strong>טבלה</strong> מהקטן לגדול. לכל בעיה עוברים אותם חמישה שלבים.</p>
+<p class="hook">פותרים כל תת-בעיה פעם אחת, ורושמים את התשובה בטבלה.</p><p class="klead"><strong>תכנות דינמי</strong> מתאים כשפתרון טוב לבעיה בנוי מפתרונות טובים לבעיות קטנות יותר, וכשאותן <strong><span class="gt" data-tip="גרסאות קטנות יותר של אותה בעיה, שמהן בונים את הפתרון המלא." tabindex="0">תת-בעיות</span></strong> חוזרות שוב ושוב. במקום לחשב אותן כל פעם מחדש, ממלאים <strong>טבלה</strong> מהקטן לגדול. לכל בעיה עוברים אותם חמישה שלבים.</p>
 <div style="text-align:center; margin: 18px 0 8px;">
 <svg style="max-width:100%;height:auto;max-width:540px;" viewbox="0 0 540 200" xmlns="http://www.w3.org/2000/svg">
 <!-- Fibonacci recursion tree showing overlapping subproblems -->
 <!-- Root: fib(5) -->
 <circle cx="270" cy="25" fill="#fef9e7" r="18" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="270" y="30" direction="ltr">f(5)</text>
+<text direction="ltr" fill="#b45309" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="270" y="30">f(5)</text>
 <!-- Level 1: fib(4), fib(3) -->
 <circle cx="180" cy="75" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="180" y="80" direction="ltr">f(4)</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="180" y="80">f(4)</text>
 <circle cx="360" cy="75" fill="#ecfdf5" r="18" stroke="#047857" stroke-width="2"></circle>
-<text fill="#047857" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="360" y="80" direction="ltr">f(3)</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="360" y="80">f(3)</text>
 <!-- Level 2: fib(3), fib(2), fib(2), fib(1) -->
 <circle cx="120" cy="125" fill="#ecfdf5" r="16" stroke="#047857" stroke-width="2"></circle>
-<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="120" y="130" direction="ltr">f(3)</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="120" y="130">f(3)</text>
 <circle cx="220" cy="125" fill="#fff1f2" r="16" stroke="#be123c" stroke-width="2"></circle>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="220" y="130" direction="ltr">f(2)</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="220" y="130">f(2)</text>
 <circle cx="320" cy="125" fill="#fff1f2" r="16" stroke="#be123c" stroke-width="2"></circle>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="320" y="130" direction="ltr">f(2)</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="320" y="130">f(2)</text>
 <circle cx="400" cy="125" fill="#fff" r="14" stroke="#94a3b8" stroke-width="1.5"></circle>
-<text fill="#475569" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="400" y="129" direction="ltr">f(1)</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="400" y="129">f(1)</text>
 <!-- Level 3 (partial, just showing overlap) -->
 <circle cx="80" cy="175" fill="#fff1f2" r="14" stroke="#be123c" stroke-width="2"></circle>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="80" y="179" direction="ltr">f(2)</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="80" y="179">f(2)</text>
 <circle cx="160" cy="175" fill="#fff" r="13" stroke="#94a3b8" stroke-width="1.5"></circle>
-<text fill="#475569" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="160" y="179" direction="ltr">f(1)</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="160" y="179">f(1)</text>
 <!-- Edges -->
 <line stroke="#94a3b8" stroke-width="1.5" x1="258" x2="192" y1="38" y2="62"></line>
 <line stroke="#94a3b8" stroke-width="1.5" x1="282" x2="348" y1="38" y2="62"></line>
@@ -299,7 +299,7 @@
 <div class="kbox example">
 <div class="kbox-h"><span>הבעיה</span></div>
 <div class="kbox-b">
-<p><strong>קלט:</strong> \(n\) פריטים. לכל פריט \(i\) נפח \(v_{i}\) וערך \(a_{i}\). תרמיל בעל קיבולת \(W\).</p>
+<p><strong>קלט:</strong> \(n\) פריטים. לכל פריט \(i\) נפח \(v_{i}\) וערך \(a_{i}\). תרמיל בעל <span class="gt" data-tip="הזרימה המרבית שמותר להעביר בקשת." tabindex="0">קיבולת</span> \(W\).</p>
 <p><strong>פלט:</strong> תת-קבוצה של פריטים בעלי נפח כולל \(\le W\) וערך כולל מקסימלי.</p>
 <p><strong>שים לב:</strong> זו בעיה NP-קשה במקרה הכללי. ה-DP הזה הוא <em>פסאודו-פולינומי</em> — פולינומי בנפח \(W\), אבל W יכול להיות אקספוננציאלי בגודל הקלט.</p>
 </div>
@@ -430,12 +430,11 @@
 </ul>
 <p><strong>סימנים שצריך גישה אחרת:</strong></p>
 <ul>
-<li>אם חמדני עובד (וקל להוכיח שעובד) — חמדני זול יותר ב-זיכרון.</li>
+<li>אם <span class="gt" data-tip="אלגוריתם שבוחר בכל צעד את מה שנראה הכי טוב באותו רגע, ולא חוזר בו." tabindex="0">חמדני</span> עובד (וקל להוכיח שעובד) — חמדני זול יותר ב-זיכרון.</li>
 <li>אם הבעיה NP-קשה ואין מבנה אופטימלי — DP פסאודו-פולינומי לא מספיק, צריך הקירוב.</li>
 </ul>
 </div>
 </div>
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -450,5 +449,6 @@
 </div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

@@ -173,40 +173,40 @@
 <main>
 <span class="page-eyebrow">פרק 10 · אופטימיזציה ברשתות</span>
 <h1 class="page-title">עצים פורשים מינימליים: <bdi dir="ltr">Prim</bdi> ו-<bdi dir="ltr">Kruskal</bdi></h1>
-<p class="hook">איך מחברים את כל הקודקודים במחיר הכולל הנמוך ביותר.</p><p class="klead"><strong>עץ פורש מינימלי</strong> (<bdi dir="ltr">MST</bdi>) מחבר את כל הקודקודים, בלי מעגלים, במשקל הקטן ביותר. לפי <strong>משפט הקשת הבטוחה</strong>, הקשת הקלה ביותר שחוצה חתך תמיד מתאימה. <strong><bdi dir="ltr">Prim</bdi></strong> מגדיל עץ אחד קודקוד אחרי קודקוד, ו-<strong><bdi dir="ltr">Kruskal</bdi></strong> מוסיף קשתות מהקלה לכבדה.</p>
+<p class="hook">איך מחברים את כל הקודקודים במחיר הכולל הנמוך ביותר.</p><p class="klead"><strong><span class="gt" data-tip="עץ שמחבר את כל הקודקודים, במשקל הכולל הקטן ביותר." tabindex="0">עץ פורש מינימלי</span></strong> (<bdi dir="ltr"><span class="gt" data-tip="עץ פורש מינימלי: מחבר את כל הקודקודים, במשקל הכולל הקטן ביותר." tabindex="0">MST</span></bdi>) מחבר את כל הקודקודים, בלי מעגלים, במשקל הקטן ביותר. לפי <strong>משפט הקשת הבטוחה</strong>, הקשת הקלה ביותר שחוצה <span class="gt" data-tip="חלוקה של הקודקודים לשתי קבוצות." tabindex="0">חתך</span> תמיד מתאימה. <strong><bdi dir="ltr"><span class="gt" data-tip="בונה עץ פורש מינימלי מקודקוד אחד: בכל צעד מוסיף את הקשת הקלה ביותר שיוצאת מהעץ." tabindex="0">Prim</span></bdi></strong> מגדיל עץ אחד קודקוד אחרי קודקוד, ו-<strong><bdi dir="ltr"><span class="gt" data-tip="בונה עץ פורש מינימלי: עובר על הקשתות מהקלה לכבדה, ומוסיף קשת אם לא נסגר מעגל." tabindex="0">Kruskal</span></bdi></strong> מוסיף קשתות מהקלה לכבדה.</p>
 <div style="text-align:center; margin: 18px 0 8px;">
 <svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
 <!-- Graph with MST edges highlighted in green, non-MST edges in light gray -->
 <!-- Vertices -->
 <circle cx="100" cy="40" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="100" y="44" direction="ltr">a</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="100" y="44">a</text>
 <circle cx="240" cy="20" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="24" direction="ltr">b</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="24">b</text>
 <circle cx="380" cy="40" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="380" y="44" direction="ltr">c</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="380" y="44">c</text>
 <circle cx="100" cy="110" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="100" y="114" direction="ltr">d</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="100" y="114">d</text>
 <circle cx="240" cy="120" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="124" direction="ltr">e</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="124">e</text>
 <circle cx="380" cy="110" fill="#fff" r="16" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="380" y="114" direction="ltr">f</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="380" y="114">f</text>
 <!-- Non-MST edges (gray, thin, dashed) -->
 <line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="116" x2="364" y1="40" y2="40"></line>
-<text fill="#94a3b8" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="240" y="48" direction="ltr">9</text>
+<text direction="ltr" fill="#94a3b8" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="240" y="48">9</text>
 <line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="100" x2="100" y1="56" y2="94"></line>
 <line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="380" x2="380" y1="56" y2="94"></line>
 <!-- MST edges (green, thick) -->
 <line stroke="#047857" stroke-width="3" x1="113" x2="226" y1="48" y2="28"></line>
-<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="160" y="34" direction="ltr">2</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="160" y="34">2</text>
 <line stroke="#047857" stroke-width="3" x1="254" x2="367" y1="28" y2="48"></line>
-<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="318" y="34" direction="ltr">3</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="318" y="34">3</text>
 <line stroke="#047857" stroke-width="3" x1="113" x2="224" y1="118" y2="120"></line>
-<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="160" y="135" direction="ltr">1</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="160" y="135">1</text>
 <line stroke="#047857" stroke-width="3" x1="256" x2="367" y1="120" y2="118"></line>
-<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="318" y="135" direction="ltr">4</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="318" y="135">4</text>
 <line stroke="#047857" stroke-width="3" x1="246" x2="246" y1="36" y2="104"></line>
-<text fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" x="258" y="74" direction="ltr">5</text>
-<text fill="#047857" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="430" y="35" direction="ltr">MST</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="10" font-weight="700" x="258" y="74">5</text>
+<text direction="ltr" fill="#047857" font-family="Assistant" font-size="10" font-weight="700" text-anchor="middle" x="430" y="35">MST</text>
 <text fill="#475569" font-family="Assistant" font-size="9" text-anchor="middle" x="430" y="50">סכום=15</text>
 </svg>
 </div>
@@ -215,8 +215,8 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>הגדרות</span></div>
 <div class="kbox-b">
-<p><strong>קלט:</strong> גרף לא-מכוון, קשיר, ממושקל \(G = (V, E, w)\) כאשר \(w: E \to \mathbb{R}\).</p>
-<p><strong>עץ פורש</strong> (Spanning Tree): תת-קבוצה \(T \subseteq E\) שמהווה <em>עץ</em> (קשיר, ללא מעגלים), המכיל את כל הקודקודים. תמיד יש לעץ פורש בדיוק \(|V| - 1\) קשתות.</p>
+<p><strong>קלט:</strong> <span class="gt" data-tip="גרף שאפשר לעבור בכל קשת בו בשני הכיוונים." tabindex="0">גרף לא-מכוון</span>, <span class="gt" data-tip="גרף לא-מכוון שיש בו מסלול בין כל שני קודקודים." tabindex="0">קשיר</span>, ממושקל \(G = (V, E, w)\) כאשר \(w: E \to \mathbb{R}\).</p>
+<p><strong><span class="gt" data-tip="קבוצת קשתות שמחברת את כל הקודקודים בלי מעגלים." tabindex="0">עץ פורש</span></strong> (Spanning Tree): תת-קבוצה \(T \subseteq E\) שמהווה <em>עץ</em> (קשיר, ללא מעגלים), המכיל את כל הקודקודים. תמיד יש לעץ פורש בדיוק \(|V| - 1\) קשתות.</p>
 <p><strong>עץ פורש מינימלי</strong> (MST): עץ פורש \(T\) שמשקלו \(w(T) = \Sigma \_\{e \in T\} w(e)\) מינימלי בין כל העצים הפורשים האפשריים.</p>
 <p><strong>הערה:</strong> ה-MST לא בהכרח יחיד. אם כל המשקלים שונים — יחיד.</p>
 </div>
@@ -273,7 +273,7 @@
 יעילות עם ערימה בינארית: O(m log n)
 יעילות עם פיבונאצ׳י: O(m + n log n)
 </code></pre>
-<p><strong>שים לב לדמיון ל-Dijkstra:</strong> זה בעצם אותה תבנית. ההבדל היחיד: ב-Dijkstra <span class="term">key[v] = d[u] + w(u,v)</span> (מצטבר), ב-Prim <span class="term">key[v] = w(u,v)</span> (רק הקשת האחרונה).</p>
+<p><strong>שים לב לדמיון ל-Dijkstra:</strong> זה בעצם אותה תבנית. ההבדל היחיד: ב-<span class="gt" data-tip="מסלולים קלים ממקור אחד, כשאין משקלים שליליים. בכל צעד מטפל בקודקוד הקרוב ביותר." tabindex="0">Dijkstra</span> <span class="term">key[v] = d[u] + w(u,v)</span> (מצטבר), ב-Prim <span class="term">key[v] = w(u,v)</span> (רק הקשת האחרונה).</p>
 <h2>אלגוריתם Kruskal</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>הרעיון</span></div>
@@ -304,7 +304,7 @@
 <div class="kbox formula">
 <div class="kbox-h"><span>שתי פעולות, יעילות אינ-אקרמן הפוך</span></div>
 <div class="kbox-b">
-<p>Union-Find הוא מבנה נתונים שתומך בקבוצות זרות:</p>
+<p><span class="gt" data-tip="מבנה נתונים שבודק מהר אם שני איברים באותה קבוצה, ומאחד קבוצות." tabindex="0">Union-Find</span> הוא מבנה נתונים שתומך בקבוצות זרות:</p>
 <ul>
 <li><span class="term">MakeSet(v)</span> — יוצר קבוצה חדשה {v}.</li>
 <li><span class="term">FindSet(v)</span> — מחזיר נציג של הקבוצה ש-\(v\) שייכת אליה.</li>
@@ -318,7 +318,7 @@
 <tr><th>אפיון</th><th>Prim</th><th>Kruskal</th></tr>
 <tr><td>אסטרטגיה</td><td>הרחבה מנקודה</td><td>מיון לפי משקל</td></tr>
 <tr><td>מבנה נתונים</td><td>תור קדימויות</td><td>Union-Find</td></tr>
-<tr><td>סיבוכיות (ערימה בינארית)</td><td>\(O(m \log n)\)</td><td>\(O(m \log n)\)</td></tr>
+<tr><td><span class="gt" data-tip="איך מספר הפעולות גדל כשהקלט גדל." tabindex="0">סיבוכיות</span> (ערימה בינארית)</td><td>\(O(m \log n)\)</td><td>\(O(m \log n)\)</td></tr>
 <tr><td>סיבוכיות (פיבונאצ׳י)</td><td>\(O(m + n \log n)\)</td><td>\(O(m \log n)\)</td></tr>
 <tr><td>מתי עדיף?</td><td>גרף צפוף (m≈n²)</td><td>גרף דליל</td></tr>
 </table>
@@ -351,37 +351,37 @@
 <svg style="max-width:100%;height:auto;" viewbox="0 0 460 280" xmlns="http://www.w3.org/2000/svg">
 <!-- 5 vertices: a (top), b, c, d, e -->
 <circle cx="230" cy="40" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="230" y="46" direction="ltr">a</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="230" y="46">a</text>
 <circle cx="80" cy="120" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="80" y="126" direction="ltr">b</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="80" y="126">b</text>
 <circle cx="380" cy="120" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="380" y="126" direction="ltr">c</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="380" y="126">c</text>
 <circle cx="140" cy="240" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="140" y="246" direction="ltr">d</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="140" y="246">d</text>
 <circle cx="320" cy="240" fill="#fff" r="24" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="320" y="246" direction="ltr">e</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="320" y="246">e</text>
 <!-- Edges (undirected, no arrows) -->
 <!-- a-b = 3 -->
 <line stroke="#475569" stroke-width="2" x1="212" x2="98" y1="56" y2="104"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="145" y="72" direction="ltr">3</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="145" y="72">3</text>
 <!-- a-c = 5 -->
 <line stroke="#475569" stroke-width="2" x1="248" x2="362" y1="56" y2="104"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="315" y="72" direction="ltr">5</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="315" y="72">5</text>
 <!-- b-c = 6 (through middle) -->
 <line stroke="#475569" stroke-width="2" x1="104" x2="356" y1="120" y2="120"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="230" y="115" direction="ltr">6</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="230" y="115">6</text>
 <!-- b-d = 2 -->
 <line stroke="#475569" stroke-width="2" x1="92" x2="128" y1="142" y2="218"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="98" y="185" direction="ltr">2</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="98" y="185">2</text>
 <!-- c-e = 4 -->
 <line stroke="#475569" stroke-width="2" x1="368" x2="332" y1="142" y2="218"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="358" y="185" direction="ltr">4</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="358" y="185">4</text>
 <!-- d-e = 7 -->
 <line stroke="#475569" stroke-width="2" x1="164" x2="296" y1="240" y2="240"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="230" y="232" direction="ltr">7</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" text-anchor="middle" x="230" y="232">7</text>
 <!-- a-d = 9 (long diagonal) -->
 <line opacity="0.5" stroke="#475569" stroke-dasharray="3,3" stroke-width="2" x1="218" x2="158" y1="61" y2="219"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" opacity="0.6" x="170" y="155" direction="ltr">9</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" opacity="0.6" x="170" y="155">9</text>
 </svg>
 </div>
 <p><strong>קשתות (לא מכוון):</strong> \(\{a,b\}=3, \{a,c\}=5, \{a,d\}=9, \{b,c\}=6, \{b,d\}=2, \{c,e\}=4, \{d,e\}=7\)</p>
@@ -593,7 +593,6 @@
 </div>
 </div>
 </div>
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -608,5 +607,6 @@
 </div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

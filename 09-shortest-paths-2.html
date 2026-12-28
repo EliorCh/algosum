@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>פרק 9.1 · מסלולים קלים ביותר: DAG ו-Dijkstra</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&amp;family=Frank+Ruhl+Libre:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/atom-one-dark.min.css" rel="stylesheet"/>
+<script defer="" src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
 <script>
   window.addEventListener('load', () => {
     if (window.renderMathInElement) {
@@ -132,55 +133,47 @@
   .algo-compare table { margin: 0; border-radius: 0; box-shadow: none; }
   @media (max-width: 900px) { .app { grid-template-columns: 1fr; } .sidebar { position: static; height: auto; } main { padding: 32px 24px 80px; } h1.page-title { font-size: 36px; } h2 { font-size: 26px; } }
 </style>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="algo" data-fam="ind" data-footer="body"></script><!-- /mta-theme -->
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="algo" data-fam="ind" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-  <div class="brand"><a href="index.html">אלגוריתמים</a></div>
-  <div class="brand-sub">ד״ר אלעזר גולדנברג · הגב׳ שלומית אריאן</div>
-  <div class="brand-meta">MTA · קיץ 2026</div>
-
-  <div class="nav-label">יסודות</div>
-  <ul class="nav-list">
-    <li><a href="01-intro.html" class="pending"><span class="nav-num">1</span>מושג האלגוריתם</a></li>
-    <li><a href="02-numbers.html" class="pending"><span class="nav-num">2</span>ייצוג מספרים</a></li>
-  </ul>
-
-  <div class="nav-label">גרפים בסיסיים</div>
-  <ul class="nav-list">
-    <li><a href="03-graph-basics.html" class="pending"><span class="nav-num">3</span>מושגי יסוד</a></li>
-    <li><a href="04-toposort.html" class="pending"><span class="nav-num">4</span>מיון טופולוגי</a></li>
-  </ul>
-
-  <div class="nav-label">סריקות</div>
-  <ul class="nav-list">
-    <li><a href="05-dfs.html" class="pending"><span class="nav-num">5</span>DFS</a></li>
-    <li><a href="06-dfs-apps.html" class="pending"><span class="nav-num">6</span>יישומי DFS</a></li>
-    <li><a href="07-bfs.html" class="pending"><span class="nav-num">7</span>BFS</a></li>
-  </ul>
-
-  <div class="nav-label">מסלולים קלים ביותר</div>
-  <ul class="nav-list">
-    <li><a href="08-shortest-paths-1.html" class="pending"><span class="nav-num">8</span>מק״בים א׳</a></li>
-    <li><a href="09-shortest-paths-2.html" class="active"><span class="nav-num">9</span>מק״בים ב׳</a></li>
-  </ul>
-
-  <div class="nav-label">אופטימיזציה ורשתות</div>
-  <ul class="nav-list">
-    <li><a href="10-mst.html" class="pending"><span class="nav-num">10</span>עצים פורשים</a></li>
-    <li><a href="11-dp.html" class="pending"><span class="nav-num">11</span>תכנות דינמי</a></li>
-    <li><a href="12-flow.html" class="pending"><span class="nav-num">12</span>זרימה</a></li>
-  </ul>
+<div class="brand"><a href="index.html">אלגוריתמים</a></div>
+<div class="brand-sub">ד״ר אלעזר גולדנברג · הגב׳ שלומית אריאן</div>
+<div class="brand-meta">MTA · קיץ 2026</div>
+<div class="nav-label">יסודות</div>
+<ul class="nav-list">
+<li><a class="pending" href="01-intro.html"><span class="nav-num">1</span>מושג האלגוריתם</a></li>
+<li><a class="pending" href="02-numbers.html"><span class="nav-num">2</span>ייצוג מספרים</a></li>
+</ul>
+<div class="nav-label">גרפים בסיסיים</div>
+<ul class="nav-list">
+<li><a class="pending" href="03-graph-basics.html"><span class="nav-num">3</span>מושגי יסוד</a></li>
+<li><a class="pending" href="04-toposort.html"><span class="nav-num">4</span>מיון טופולוגי</a></li>
+</ul>
+<div class="nav-label">סריקות</div>
+<ul class="nav-list">
+<li><a class="pending" href="05-dfs.html"><span class="nav-num">5</span>DFS</a></li>
+<li><a class="pending" href="06-dfs-apps.html"><span class="nav-num">6</span>יישומי DFS</a></li>
+<li><a class="pending" href="07-bfs.html"><span class="nav-num">7</span>BFS</a></li>
+</ul>
+<div class="nav-label">מסלולים קלים ביותר</div>
+<ul class="nav-list">
+<li><a class="pending" href="08-shortest-paths-1.html"><span class="nav-num">8</span>מק״בים א׳</a></li>
+<li><a class="active" href="09-shortest-paths-2.html"><span class="nav-num">9</span>מק״בים ב׳</a></li>
+</ul>
+<div class="nav-label">אופטימיזציה ורשתות</div>
+<ul class="nav-list">
+<li><a class="pending" href="10-mst.html"><span class="nav-num">10</span>עצים פורשים</a></li>
+<li><a class="pending" href="11-dp.html"><span class="nav-num">11</span>תכנות דינמי</a></li>
+<li><a class="pending" href="12-flow.html"><span class="nav-num">12</span>זרימה</a></li>
+</ul>
 </aside>
-
 <main>
 <span class="page-eyebrow">פרק 9 · מסלולים קלים ביותר ב׳ · חלק 1 מתוך 2</span>
 <h1 class="page-title">מסלולים קלים ביותר: <bdi dir="ltr">DAG</bdi> ו-<bdi dir="ltr">Dijkstra</bdi></h1>
-<p class="hook">אם יודעים משהו על הגרף, אפשר למצוא מסלולים מהר יותר מ-<bdi dir="ltr">Bellman-Ford</bdi>.</p><p class="klead">כשאין בגרף מעגלים (<strong><bdi dir="ltr">DAG</bdi></strong>), עוברים על הקודקודים לפי מיון טופולוגי, ומספיק מעבר אחד. כשכל המשקלים אינם שליליים, <strong><bdi dir="ltr">Dijkstra</bdi></strong> בוחר כל פעם את הקודקוד הקרוב ביותר שעוד לא טופל. את הקודקוד הזה הוא שולף מ<strong>תור קדימויות</strong>, וסוג התור קובע את זמן הריצה.</p>
-
+<p class="hook">אם יודעים משהו על הגרף, אפשר למצוא מסלולים מהר יותר מ-<bdi dir="ltr"><span class="gt" data-tip="מסלולים קלים ממקור אחד, גם עם משקלים שליליים. מבצע Relax לכל הקשתות |V|−1 פעמים." tabindex="0">Bellman-Ford</span></bdi>.</p><p class="klead">כשאין בגרף מעגלים (<strong><bdi dir="ltr"><span class="gt" data-tip="גרף מכוון בלי מעגלים." tabindex="0">DAG</span></bdi></strong>), עוברים על הקודקודים לפי <span class="gt" data-tip="סידור של הקודקודים כך שכל קשת הולכת מקודם למאוחר. קיים רק בגרף בלי מעגלים." tabindex="0">מיון טופולוגי</span>, ומספיק מעבר אחד. כשכל המשקלים אינם שליליים, <strong><bdi dir="ltr"><span class="gt" data-tip="מסלולים קלים ממקור אחד, כשאין משקלים שליליים. בכל צעד מטפל בקודקוד הקרוב ביותר." tabindex="0">Dijkstra</span></bdi></strong> בוחר כל פעם את הקודקוד הקרוב ביותר שעוד לא טופל. את הקודקוד הזה הוא שולף מ<strong>תור קדימויות</strong>, וסוג התור קובע את זמן הריצה.</p>
 <h2>תזכורת: שיטת Ford + ארבע ההבחנות</h2>
 <p>לפני שנעבור לאלגוריתמים החדשים, חשוב לוודא שאתה זוכר את <strong>הבסיס</strong>. כל אלגוריתם בפרק הזה הוא ניסוח של שיטת פורד עם החלטה ספציפית על סדר הקשתות.</p>
 <div class="kbox theory">
@@ -191,7 +184,7 @@
       $$d[v] &gt; d[u] + w(u,v)$$
       <p>אז מעדכנים:</p>
       $$d[v] \leftarrow d[u] + w(u,v), \quad p[v] \leftarrow u$$
-      <p><strong>קשת משפרת</strong> היא קשת שעבורה תנאי ה-Relax מתקיים — הפעלת Relax עליה תשנה את המצב.</p>
+      <p><strong>קשת משפרת</strong> היא קשת שעבורה תנאי ה-<span class="gt" data-tip="אם הדרך ל-v שעוברת ב-u קצרה מהידועה, מעדכנים את המרחק של v." tabindex="0">Relax</span> מתקיים — הפעלת Relax עליה תשנה את המצב.</p>
 <p><strong>שיטת Ford:</strong> כל עוד קיימת קשת משפרת — בצע Relax עליה. ההבדל בין האלגוריתמים השונים הוא <em>בסדר</em> שבו בוחרים את הקשתות.</p>
 </div>
 </div>
@@ -209,7 +202,7 @@
 </div>
 </div>
 <h3>תזכורת קצרה — Bellman-Ford</h3>
-<p>זה האלגוריתם המכליל ביותר. עובד על כל גרף מכוון, כולל משקלים שליליים, ויודע לזהות מעגלים שליליים. הוא מבצע \(n-1\) איטרציות; בכל איטרציה הוא עובר על <em>כל</em> קשתות הגרף ומבצע Relax.</p>
+<p>זה האלגוריתם המכליל ביותר. עובד על כל <span class="gt" data-tip="גרף שלכל קשת בו יש כיוון." tabindex="0">גרף מכוון</span>, כולל משקלים שליליים, ויודע לזהות <span class="gt" data-tip="מעגל שסכום המשקלים שלו שלילי. אם הוא בדרך, אין מסלול קל ביותר." tabindex="0">מעגלים שליליים</span>. הוא מבצע \(n-1\) איטרציות; בכל איטרציה הוא עובר על <em>כל</em> קשתות הגרף ומבצע Relax.</p>
 <div class="kbox theory">
 <div class="kbox-h"><span>למה דווקא n−1 איטרציות?</span></div>
 <div class="kbox-b">
@@ -281,33 +274,33 @@
 </defs>
 <!-- nodes: s (top-left), a (top-right), b (bottom-left), c (bottom-right) -->
 <circle cx="80" cy="60" fill="#fff" r="26" stroke="#1d4ed8" stroke-width="2.5"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="66" direction="ltr">s</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="80" y="22" direction="ltr">0</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="66">s</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="80" y="22">0</text>
 <circle cx="360" cy="60" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="360" y="66" direction="ltr">a</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="360" y="22" direction="ltr">5</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="360" y="66">a</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="360" y="22">5</text>
 <circle cx="80" cy="200" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="206" direction="ltr">b</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="80" y="244" direction="ltr">6</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="206">b</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="80" y="244">6</text>
 <circle cx="360" cy="200" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="360" y="206" direction="ltr">c</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="360" y="244" direction="ltr">‎−2</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="360" y="206">c</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="360" y="244">‎−2</text>
 <!-- s → a (weight 5) -->
 <line marker-end="url(#arrow)" stroke="#475569" stroke-width="2" x1="106" x2="334" y1="60" y2="60"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="48" direction="ltr">5</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="48">5</text>
 <!-- s → b (weight 6) -->
 <line marker-end="url(#arrow)" stroke="#475569" stroke-width="2" x1="80" x2="80" y1="86" y2="174"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="62" y="135" direction="ltr">6</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="62" y="135">6</text>
 <!-- a → c (weight -4) -->
 <line marker-end="url(#arrow)" stroke="#475569" stroke-width="2" x1="360" x2="360" y1="86" y2="174"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="378" y="135" direction="ltr">‎−4</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="378" y="135">‎−4</text>
 <!-- b → c (weight -3) -->
 <line marker-end="url(#arrow)" stroke="#475569" stroke-width="2" x1="106" x2="334" y1="200" y2="200"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="220" direction="ltr">‎−3</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="220">‎−3</text>
 <!-- s → c (weight -2), diagonal -->
 <line marker-end="url(#arrow)" stroke="#475569" stroke-width="2" x1="103" x2="338" y1="80" y2="180"></line>
-<text class="halo" aria-hidden="true" stroke="#fffefa" stroke-width="7" stroke-linejoin="round" fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="200" y="125" direction="ltr">‎−2</text>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="200" y="125" direction="ltr">‎−2</text>
+<text aria-hidden="true" class="halo" direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" stroke="#fffefa" stroke-linejoin="round" stroke-width="7" text-anchor="middle" x="200" y="125">‎−2</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="200" y="125">‎−2</text>
 </svg>
 <div class="cap">משקלי הקשתות (אדום) וערכי \(\delta (s,v)\) הסופיים (ירוק). שני משקלים שליליים — DAG-SP מטפל בזה ללא בעיה.</div>
 </div>
@@ -415,28 +408,28 @@
 </marker>
 </defs>
 <circle cx="60" cy="110" fill="#fef9e7" r="26" stroke="#b45309" stroke-width="2"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="116" direction="ltr">s</text>
+<text direction="ltr" fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="116">s</text>
 <circle cx="220" cy="50" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="220" y="56" direction="ltr">x</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="220" y="56">x</text>
 <circle cx="220" cy="170" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="220" y="176" direction="ltr">w</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="220" y="176">w</text>
 <circle cx="380" cy="110" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="380" y="116" direction="ltr">t</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="380" y="116">t</text>
 <!-- s -> x : 4 -->
 <line marker-end="url(#arrow2)" stroke="#475569" stroke-width="2" x1="80" x2="200" y1="93" y2="63"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="135" y="68" direction="ltr">4</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="135" y="68">4</text>
 <!-- s -> w : 8 -->
 <line marker-end="url(#arrow2)" stroke="#475569" stroke-width="2" x1="80" x2="200" y1="125" y2="158"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="130" y="160" direction="ltr">8</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="130" y="160">8</text>
 <!-- x -> w : 2 -->
 <line marker-end="url(#arrow2)" stroke="#475569" stroke-width="2" x1="220" x2="220" y1="76" y2="144"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="232" y="115" direction="ltr">2</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="232" y="115">2</text>
 <!-- x -> t : 20 -->
 <line marker-end="url(#arrow2)" stroke="#475569" stroke-width="2" x1="244" x2="360" y1="62" y2="98"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="295" y="68" direction="ltr">20</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="295" y="68">20</text>
 <!-- w -> t : 7 -->
 <line marker-end="url(#arrow2)" stroke="#475569" stroke-width="2" x1="244" x2="360" y1="160" y2="125"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="295" y="160" direction="ltr">7</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="295" y="160">7</text>
 </svg>
 <div class="cap">הצהוב הוא \(s\). נריץ Dijkstra ונציג את התור בכל שלב.</div>
 </div>
@@ -463,21 +456,21 @@
 </marker>
 </defs>
 <circle cx="60" cy="100" fill="#fef9e7" r="26" stroke="#b45309" stroke-width="2"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="106" direction="ltr">s</text>
+<text direction="ltr" fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="106">s</text>
 <circle cx="190" cy="50" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="190" y="56" direction="ltr">x</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="190" y="56">x</text>
 <circle cx="190" cy="150" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="190" y="156" direction="ltr">w</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="190" y="156">w</text>
 <circle cx="380" cy="100" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="380" y="106" direction="ltr">t</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="380" y="106">t</text>
 <line marker-end="url(#arrow3)" stroke="#475569" stroke-width="2" x1="80" x2="170" y1="88" y2="62"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="115" y="65" direction="ltr">2</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="115" y="65">2</text>
 <line marker-end="url(#arrow3)" stroke="#475569" stroke-width="2" x1="80" x2="170" y1="115" y2="140"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="115" y="145" direction="ltr">1</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="115" y="145">1</text>
 <line marker-end="url(#arrow3)" stroke="#be123c" stroke-width="2.5" x1="210" x2="200" y1="73" y2="125"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" x="222" y="105" direction="ltr">‎-2</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="14" font-weight="700" x="222" y="105">‎-2</text>
 <line marker-end="url(#arrow3)" stroke="#475569" stroke-width="2" x1="214" x2="360" y1="160" y2="113"></line>
-<text fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="280" y="155" direction="ltr">2</text>
+<text direction="ltr" fill="#be123c" font-family="JetBrains Mono" font-size="13" font-weight="700" x="280" y="155">2</text>
 </svg>
 <div class="cap">הקשת מ-\(x\) ל-\(w\) שלילית. Dijkstra יוציא את \(w\) מהתור עם <span class="term">d[w]=1</span>, אבל המסלול הקצר באמת הוא \(s\to x\to w\) במשקל 0.</div>
 </div>
@@ -491,5 +484,6 @@
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><p><strong>המשותף:</strong> שני האלגוריתמים מבצעים <bdi dir="ltr">Relax</bdi>. ההבדל הוא רק בסדר שבו עוברים על הקשתות.</p><p><strong>גרף בלי מעגלים:</strong> עוברים לפי מיון טופולוגי בזמן <span class="ltr" style="white-space:nowrap">Θ(n+m)</span>, וזה עובד גם עם משקלים שליליים.</p><p><strong>משקלים לא שליליים:</strong> משתמשים ב-<bdi dir="ltr">Dijkstra</bdi>. כשקודקוד יוצא מהתור, המרחק שלו כבר סופי.</p><p><strong>אם יש אפילו קשת שלילית אחת,</strong> <bdi dir="ltr">Dijkstra</bdi> עלול להחזיר תשובה שגויה. אם יש בגרף גם מעגלים, עוברים ל-<bdi dir="ltr">Bellman-Ford</bdi>.</p><p><strong>זמן הריצה של <bdi dir="ltr">Dijkstra</bdi>:</strong> תלוי במימוש התור. מערך מתאים לגרף צפוף, וערימה מתאימה לגרף דליל.</p></div></div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

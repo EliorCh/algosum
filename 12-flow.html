@@ -173,7 +173,7 @@
 <main>
 <span class="page-eyebrow">פרק 12 · אופטימיזציה ברשתות</span>
 <h1 class="page-title">זרימה ברשתות: <bdi dir="ltr">Ford-Fulkerson</bdi> וחתך מינימלי</h1>
-<p class="hook">כמה אפשר להעביר ברשת של צינורות, ומה עוצר אותנו מלהעביר יותר.</p><p class="klead">ב<strong>רשת זרימה</strong> לכל קשת יש <strong>קיבולת</strong>. <strong>הגרף השיורי</strong> מראה כמה עוד אפשר להזרים בכל קשת, וגם כמה אפשר לבטל. <strong><bdi dir="ltr">Ford-Fulkerson</bdi></strong> מוסיף זרימה כל עוד יש מסלול בגרף הזה. בסוף הזרימה המקסימלית שווה ל<strong>חתך המינימלי</strong>.</p>
+<p class="hook">כמה אפשר להעביר ברשת של צינורות, ומה עוצר אותנו מלהעביר יותר.</p><p class="klead">ב<strong><span class="gt" data-tip="גרף מכוון עם מקור, בור וקיבול לכל קשת." tabindex="0">רשת זרימה</span></strong> לכל קשת יש <strong><span class="gt" data-tip="הזרימה המרבית שמותר להעביר בקשת." tabindex="0">קיבולת</span></strong>. <strong><span class="gt" data-tip="גרף שמראה כמה עוד אפשר להוסיף או לבטל בכל קשת." tabindex="0">הגרף השיורי</span></strong> מראה כמה עוד אפשר להזרים בכל קשת, וגם כמה אפשר לבטל. <strong><bdi dir="ltr"><span class="gt" data-tip="מוצא זרימה מרבית: כל עוד יש מסלול שיפור, מזרימים בו עוד." tabindex="0">Ford-Fulkerson</span></bdi></strong> מוסיף זרימה כל עוד יש מסלול בגרף הזה. בסוף הזרימה המקסימלית שווה ל<strong><span class="gt" data-tip="חלוקה של הקודקודים לשתי קבוצות." tabindex="0">חתך</span> המינימלי</strong>.</p>
 <div style="text-align:center; margin: 18px 0 8px;">
 <svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -183,31 +183,31 @@
 </defs>
 <!-- Flow network: s, two paths, t -->
 <circle cx="50" cy="70" fill="#fef9e7" r="22" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="50" y="76" direction="ltr">s</text>
+<text direction="ltr" fill="#b45309" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="50" y="76">s</text>
 <circle cx="180" cy="30" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="180" y="36" direction="ltr">a</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="180" y="36">a</text>
 <circle cx="180" cy="110" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="180" y="116" direction="ltr">b</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="180" y="116">b</text>
 <circle cx="310" cy="30" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="310" y="36" direction="ltr">c</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="310" y="36">c</text>
 <circle cx="310" cy="110" fill="#eff6ff" r="18" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="310" y="116" direction="ltr">d</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="310" y="116">d</text>
 <circle cx="430" cy="70" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2.5"></circle>
-<text fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="430" y="76" direction="ltr">t</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="430" y="76">t</text>
 <!-- Flow edges with values -->
 <line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="3" x1="70" x2="162" y1="58" y2="38"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="110" y="42" direction="ltr">10/10</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="110" y="42">10/10</text>
 <line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="2.5" x1="70" x2="162" y1="82" y2="102"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="110" y="107" direction="ltr">7/8</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="110" y="107">7/8</text>
 <line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="3" x1="198" x2="292" y1="30" y2="30"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="245" y="22" direction="ltr">10/12</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="245" y="22">10/12</text>
 <line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="2.5" x1="198" x2="292" y1="110" y2="110"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="245" y="126" direction="ltr">7/7</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="245" y="126">7/7</text>
 <line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="3" x1="328" x2="412" y1="38" y2="58"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="370" y="42" direction="ltr">10/15</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="370" y="42">10/15</text>
 <line marker-end="url(#arrow-hero12)" stroke="#1d4ed8" stroke-width="2.5" x1="328" x2="412" y1="102" y2="82"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="370" y="107" direction="ltr">7/9</text>
-<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="240" y="75" direction="ltr">|f| = 17</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" x="370" y="107">7/9</text>
+<text direction="ltr" fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="240" y="75">|f| = 17</text>
 </svg>
 </div>
 <div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> לחשב ביד זרימה מקסימלית ברשת קטנה, להשתמש במשפט <bdi dir="ltr">max-flow min-cut</bdi> כדי להוכיח או להפריך טענה, ולפתור התאמה מקסימלית בגרף דו-צדדי בעזרת זרימה.</div>
@@ -215,7 +215,7 @@
 <div class="kbox theory">
 <div class="kbox-h"><span>רשת זרימה</span></div>
 <div class="kbox-b">
-<p><strong>רשת זרימה</strong>: גרף מכוון \(G = (V, E)\) עם:</p>
+<p><strong>רשת זרימה</strong>: <span class="gt" data-tip="גרף שלכל קשת בו יש כיוון." tabindex="0">גרף מכוון</span> \(G = (V, E)\) עם:</p>
 <ul>
 <li><strong>פונקציית קיבול</strong> \(c: E \to \mathbb{R}^{+}\) (קיבול כל קשת חיובי).</li>
 <li>שני קודקודים מיוחדים: <strong>מקור</strong> \(s\) ו<strong>בור</strong> \(t\).</li>
@@ -250,37 +250,37 @@
 </defs>
 <!-- s -->
 <circle cx="60" cy="110" fill="#fef9e7" r="28" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="117" direction="ltr">s</text>
+<text direction="ltr" fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="117">s</text>
 <!-- a (top) -->
 <circle cx="240" cy="50" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="57" direction="ltr">a</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="57">a</text>
 <!-- b (bottom) -->
 <circle cx="240" cy="170" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="177" direction="ltr">b</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="177">b</text>
 <!-- t -->
 <circle cx="420" cy="110" fill="#ecfdf5" r="28" stroke="#047857" stroke-width="2.5"></circle>
-<text fill="#047857" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="420" y="117" direction="ltr">t</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="420" y="117">t</text>
 <!-- Edges with f/c labels -->
 <!-- s→a -->
 <line marker-end="url(#arrow-f1)" stroke="#1d4ed8" stroke-width="2.5" x1="84" x2="218" y1="96" y2="62"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="145" y="68" direction="ltr">8/10</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="145" y="68">8/10</text>
 <!-- s→b -->
 <line marker-end="url(#arrow-f1)" stroke="#1d4ed8" stroke-width="2.5" x1="84" x2="218" y1="125" y2="158"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="145" y="170" direction="ltr">4/5</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="145" y="170">4/5</text>
 <!-- a→b -->
 <line marker-end="url(#arrow-f1)" stroke="#94a3b8" stroke-width="2" x1="240" x2="240" y1="76" y2="144"></line>
-<text fill="#475569" font-family="JetBrains Mono" font-size="12" font-weight="700" x="252" y="115" direction="ltr">0/15</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="12" font-weight="700" x="252" y="115">0/15</text>
 <!-- a→t -->
 <line marker-end="url(#arrow-f1)" stroke="#1d4ed8" stroke-width="2.5" x1="262" x2="396" y1="62" y2="96"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="328" y="68" direction="ltr">8/10</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="328" y="68">8/10</text>
 <!-- b→t -->
 <line marker-end="url(#arrow-f1)" stroke="#1d4ed8" stroke-width="2.5" x1="262" x2="396" y1="158" y2="125"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="328" y="170" direction="ltr">4/10</text>
+<text direction="ltr" fill="#1d4ed8" font-family="JetBrains Mono" font-size="12" font-weight="700" x="328" y="170">4/10</text>
 </svg>
 </div>
 <p><strong>הפורמט בכל קשת:</strong> \(f(e) / c(e)\) — זרימה נוכחית / קיבול.</p>
 <ul>
-<li><strong>שימור זרימה</strong> ב-\(a\): נכנס 8, יוצא 8+0=8. ✓</li>
+<li><strong><span class="gt" data-tip="בכל קודקוד, חוץ מהמקור ומהבור, מה שנכנס שווה למה שיוצא." tabindex="0">שימור זרימה</span></strong> ב-\(a\): נכנס 8, יוצא 8+0=8. ✓</li>
 <li><strong>שימור זרימה</strong> ב-\(b\): נכנס 4+0=4, יוצא 4. ✓</li>
 <li><strong>ערך הזרימה</strong>: יוצא מ-\(s\): \(8+4 = 12\). נכנס ל-\(t\): \(8+4 = 12\). ✓</li>
 </ul>
@@ -316,41 +316,41 @@
 </marker>
 </defs>
 <circle cx="60" cy="110" fill="#fef9e7" r="28" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="117" direction="ltr">s</text>
+<text direction="ltr" fill="#b45309" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="60" y="117">s</text>
 <circle cx="240" cy="50" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="57" direction="ltr">a</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="57">a</text>
 <circle cx="240" cy="170" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="177" direction="ltr">b</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="177">b</text>
 <circle cx="420" cy="110" fill="#ecfdf5" r="28" stroke="#047857" stroke-width="2.5"></circle>
-<text fill="#047857" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="420" y="117" direction="ltr">t</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="420" y="117">t</text>
 <!-- Forward residual: s→a (cap 10-8=2) -->
 <line marker-end="url(#arrow-resid)" stroke="#94a3b8" stroke-width="2" x1="78" x2="216" y1="92" y2="60"></line>
-<text fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700" x="138" y="64" direction="ltr">2</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700" x="138" y="64">2</text>
 <!-- Backward residual: a→s (cap 8) RED -->
 <line marker-end="url(#arrow-back)" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="2" x1="222" x2="84" y1="74" y2="106"></line>
-<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="158" y="100" direction="ltr">8</text>
+<text direction="ltr" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="158" y="100">8</text>
 <!-- Forward s→b (cap 5-4=1) -->
 <line marker-end="url(#arrow-resid)" stroke="#94a3b8" stroke-width="2" x1="78" x2="216" y1="128" y2="160"></line>
-<text fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700" x="138" y="160" direction="ltr">1</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700" x="138" y="160">1</text>
 <!-- Backward b→s (cap 4) RED -->
 <line marker-end="url(#arrow-back)" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="2" x1="222" x2="84" y1="146" y2="114"></line>
 <!-- a→b forward (cap 15-0=15) -->
 <line marker-end="url(#arrow-aug)" stroke="#047857" stroke-width="3" x1="240" x2="240" y1="76" y2="144"></line>
-<text fill="#047857" font-family="JetBrains Mono" font-size="11" font-weight="700" x="252" y="115" direction="ltr">15</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="11" font-weight="700" x="252" y="115">15</text>
 <!-- a→t forward (cap 2) and backward t→a (cap 8) -->
 <line marker-end="url(#arrow-resid)" stroke="#94a3b8" stroke-width="2" x1="256" x2="394" y1="58" y2="98"></line>
-<text fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700" x="328" y="62" direction="ltr">2</text>
+<text direction="ltr" fill="#475569" font-family="JetBrains Mono" font-size="11" font-weight="700" x="328" y="62">2</text>
 <line marker-end="url(#arrow-back)" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="2" x1="398" x2="262" y1="118" y2="74"></line>
 <!-- b→t forward (cap 6) and backward t→b (cap 4) -->
 <line marker-end="url(#arrow-aug)" stroke="#047857" stroke-width="3" x1="256" x2="394" y1="162" y2="122"></line>
-<text fill="#047857" font-family="JetBrains Mono" font-size="11" font-weight="700" x="328" y="172" direction="ltr">6</text>
+<text direction="ltr" fill="#047857" font-family="JetBrains Mono" font-size="11" font-weight="700" x="328" y="172">6</text>
 <line marker-end="url(#arrow-back)" stroke="#dc2626" stroke-dasharray="5,3" stroke-width="2" x1="398" x2="262" y1="102" y2="146"></line>
-<text class="halo" aria-hidden="true" stroke="#fffefa" stroke-width="7" stroke-linejoin="round" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="158" y="135" direction="ltr">4</text>
-<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="158" y="135" direction="ltr">4</text>
-<text class="halo" aria-hidden="true" stroke="#fffefa" stroke-width="7" stroke-linejoin="round" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="332" y="100" direction="ltr">8</text>
-<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="332" y="100" direction="ltr">8</text>
-<text class="halo" aria-hidden="true" stroke="#fffefa" stroke-width="7" stroke-linejoin="round" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="332" y="140" direction="ltr">4</text>
-<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="332" y="140" direction="ltr">4</text>
+<text aria-hidden="true" class="halo" direction="ltr" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" stroke="#fffefa" stroke-linejoin="round" stroke-width="7" x="158" y="135">4</text>
+<text direction="ltr" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="158" y="135">4</text>
+<text aria-hidden="true" class="halo" direction="ltr" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" stroke="#fffefa" stroke-linejoin="round" stroke-width="7" x="332" y="100">8</text>
+<text direction="ltr" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="332" y="100">8</text>
+<text aria-hidden="true" class="halo" direction="ltr" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" stroke="#fffefa" stroke-linejoin="round" stroke-width="7" x="332" y="140">4</text>
+<text direction="ltr" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" x="332" y="140">4</text>
 </svg>
 </div>
 <p><strong>הסבר הקווים:</strong></p>
@@ -359,7 +359,7 @@
 <li><strong>ירוק עבה:</strong> קשתות קדמיות עם קיבול שיורי גדול — יש איפה לזרום</li>
 <li><strong>אדום מקווקו:</strong> קשתות אחוריות חדשות שלא קיימות ב-\(G\) המקורי — מאפשרות "ביטול" זרימה קיימת</li>
 </ul>
-<p><strong>מסלול משפר!</strong> בגרף השיורי קיים מסלול \(s \to b \to a \to ... \to t\)? לא במקרה זה. אבל יש מסלול \(s \to a \to b \to t\) דרך הקשת הירוקה \((a,b)\)! קיבול שיורי מינימלי: \(\min (2, 15, 6) = 2\). נגדיל את הזרימה ב-2 יחידות, ונקבל \(|f| = 14\).</p>
+<p><strong><span class="gt" data-tip="מסלול מהמקור לבור ברשת השיורית, שאפשר להזרים בו עוד." tabindex="0">מסלול משפר</span>!</strong> בגרף השיורי קיים מסלול \(s \to b \to a \to ... \to t\)? לא במקרה זה. אבל יש מסלול \(s \to a \to b \to t\) דרך הקשת הירוקה \((a,b)\)! קיבול שיורי מינימלי: \(\min (2, 15, 6) = 2\). נגדיל את הזרימה ב-2 יחידות, ונקבל \(|f| = 14\).</p>
 </div>
 </div>
 <h2>אלגוריתם Ford-Fulkerson</h2>
@@ -385,7 +385,7 @@
         update G_f
     return f
 </code></pre>
-<p><strong>איך מוצאים מסלול משפר?</strong> BFS על הגרף השיורי. כל קודקוד נגיש מ-\(s\) דרך קשתות עם קיבול שיורי \(&gt; 0\) — אם \(t\) נגיש, יש מסלול.</p>
+<p><strong>איך מוצאים מסלול משפר?</strong> <span class="gt" data-tip="סריקה לרוחב: עוברים על הקודקודים לפי המרחק שלהם מהמקור, שכבה אחרי שכבה." tabindex="0">BFS</span> על הגרף השיורי. כל קודקוד נגיש מ-\(s\) דרך קשתות עם קיבול שיורי \(&gt; 0\) — אם \(t\) נגיש, יש מסלול.</p>
 <h2>משפט max-flow min-cut</h2>
 <div class="kbox formula">
 <div class="kbox-h"><span>הגדרת חתך ברשת זרימה</span></div>
@@ -434,14 +434,14 @@
 <div class="kbox-b">
 <p><strong>סיבוכיות גרועה:</strong> <span class="term">O(|E| · max-flow)</span>. במילים: בכל איטרציה מוצאים מסלול ב-\(O(|E|)\), ומספר האיטרציות חסום ב-max-flow.</p>
 <p>אם הקיבולות גדולות (אקספוננציאליות בגודל הקלט) — האלגוריתם פסאודו-פולינומי.</p>
-<p><strong>פתרון: אלגוריתם Edmonds-Karp.</strong> כש-Ford-Fulkerson משתמש ב-BFS למציאת מסלול משפר (קצר ביותר במספר קשתות), הסיבוכיות הופכת \(O(|V| \cdot |E|^{2})\) — לחלוטין פולינומית.</p>
+<p><strong>פתרון: אלגוריתם Edmonds-Karp.</strong> כש-Ford-Fulkerson משתמש ב-BFS למציאת מסלול משפר (קצר ביותר במספר קשתות), <span class="gt" data-tip="איך מספר הפעולות גדל כשהקלט גדל." tabindex="0">הסיבוכיות</span> הופכת \(O(|V| \cdot |E|^{2})\) — לחלוטין פולינומית.</p>
 </div>
 </div>
 <h2>אלגוריתם Edmonds-Karp — Ford-Fulkerson עם BFS</h2>
 <div class="kbox theory">
 <div class="kbox-h"><span>הרעיון</span></div>
 <div class="kbox-b">
-<p>Edmonds-Karp הוא בדיוק Ford-Fulkerson עם <strong>אבחנה אחת חיונית</strong>: בכל איטרציה בוחרים את המסלול המשפר ה<em>קצר ביותר</em> (במספר קשתות). זאת אומרת — משתמשים ב-BFS במקום DFS למציאת המסלול בגרף השיורי.</p>
+<p>Edmonds-Karp הוא בדיוק Ford-Fulkerson עם <strong>אבחנה אחת חיונית</strong>: בכל איטרציה בוחרים את המסלול המשפר ה<em>קצר ביותר</em> (במספר קשתות). זאת אומרת — משתמשים ב-BFS במקום <span class="gt" data-tip="סריקה לעומק: ממשיכים קדימה כל עוד אפשר, ורק אז חוזרים אחורה." tabindex="0">DFS</span> למציאת המסלול בגרף השיורי.</p>
 <p><strong>השינוי הקטן הזה משנה את הסיבוכיות באופן דרמטי</strong> — מ-<span class="term">O(|E| · max-flow)</span> (פסאודו-פולינומי) ל-\(O(|V| \cdot |E|^{2})\) (פולינומי לחלוטין).</p>
 </div>
 </div>
@@ -515,24 +515,24 @@
 </defs>
 <!-- s (source) -->
 <circle cx="50" cy="120" fill="#fef9e7" r="24" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="50" y="126" direction="ltr">s</text>
+<text direction="ltr" fill="#b45309" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="50" y="126">s</text>
 <!-- Students (left side) -->
 <circle cx="190" cy="60" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="190" y="66" direction="ltr">A</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="190" y="66">A</text>
 <circle cx="190" cy="120" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="190" y="126" direction="ltr">B</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="190" y="126">B</text>
 <circle cx="190" cy="180" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="190" y="186" direction="ltr">C</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="190" y="186">C</text>
 <!-- Rooms (right side) -->
 <circle cx="370" cy="60" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="66" direction="ltr">1</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="66">1</text>
 <circle cx="370" cy="120" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="126" direction="ltr">2</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="126">2</text>
 <circle cx="370" cy="180" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="186" direction="ltr">3</text>
+<text direction="ltr" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="186">3</text>
 <!-- t (sink) -->
 <circle cx="510" cy="120" fill="#fef9e7" r="24" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="510" y="126" direction="ltr">t</text>
+<text direction="ltr" fill="#b45309" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="510" y="126">t</text>
 <!-- s→students (all cap 1) -->
 <line marker-end="url(#arrow-bp)" stroke="#475569" stroke-width="1.8" x1="70" x2="170" y1="108" y2="68"></line>
 <line marker-end="url(#arrow-bp)" stroke="#475569" stroke-width="1.8" x1="74" x2="168" y1="120" y2="120"></line>
@@ -571,7 +571,6 @@
 <p>סיבוכיות: \(O(V \cdot E)\) כי הזרימה המקסימלית חסומה על-ידי \(|L|\).</p>
 </div>
 </div>
-
 <div class="kbox summary">
 <div class="kbox-h"><span>סיכום הפרק</span></div>
 <div class="kbox-b">
@@ -587,5 +586,6 @@
 </div>
 </main>
 </div>
+<script src="../main/gtips.js" defer></script>
 </body>
 </html>

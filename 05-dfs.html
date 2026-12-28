@@ -184,20 +184,20 @@
 <!-- DFS Tree visualization with edge colors showing classifications -->
 <!-- Root -->
 <circle cx="240" cy="25" fill="#fef9e7" r="18" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="30">a</text>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="30" direction="ltr">a</text>
 <!-- Children -->
 <circle cx="140" cy="80" fill="#eff6ff" r="16" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="140" y="85">b</text>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="140" y="85" direction="ltr">b</text>
 <circle cx="340" cy="80" fill="#eff6ff" r="16" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="340" y="85">d</text>
+<text font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="340" y="85" direction="ltr">d</text>
 <circle cx="90" cy="120" fill="#eff6ff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="90" y="124">c</text>
+<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="90" y="124" direction="ltr">c</text>
 <circle cx="190" cy="120" fill="#eff6ff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="190" y="124">e</text>
+<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="190" y="124" direction="ltr">e</text>
 <circle cx="290" cy="120" fill="#eff6ff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="290" y="124">f</text>
+<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="290" y="124" direction="ltr">f</text>
 <circle cx="390" cy="120" fill="#eff6ff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="390" y="124">g</text>
+<text font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="390" y="124" direction="ltr">g</text>
 <!-- Tree edges (blue solid) -->
 <line stroke="#1d4ed8" stroke-width="2.5" x1="228" x2="152" y1="38" y2="68"></line>
 <line stroke="#1d4ed8" stroke-width="2.5" x1="252" x2="328" y1="38" y2="68"></line>
@@ -207,13 +207,13 @@
 <line stroke="#1d4ed8" stroke-width="2.5" x1="350" x2="382" y1="93" y2="109"></line>
 <!-- Back edge (red dashed) -->
 <path d="M 188 116 Q 165 95 142 80" fill="none" marker-end="url(#arrow-hero5)" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2"></path>
-<text fill="#dc2626" font-family="JetBrains Mono" font-size="9" font-weight="700" x="200" y="93">B</text>
+<text fill="#dc2626" font-family="JetBrains Mono" font-size="9" font-weight="700" x="200" y="93" direction="ltr">B</text>
 <!-- Cross edge (purple dashed) -->
 <line marker-end="url(#arrow-hero5)" stroke="#9333ea" stroke-dasharray="4,3" stroke-width="2" x1="304" x2="376" y1="120" y2="120"></line>
-<text fill="#9333ea" font-family="JetBrains Mono" font-size="9" font-weight="700" x="338" y="115">C</text>
-<text fill="#1d4ed8" font-family="Assistant" font-size="10" font-weight="700" x="60" y="30">— Tree</text>
-<text fill="#dc2626" font-family="Assistant" font-size="10" font-weight="700" x="60" y="45">- - Back</text>
-<text fill="#9333ea" font-family="Assistant" font-size="10" font-weight="700" x="60" y="60">- - Cross</text>
+<text fill="#9333ea" font-family="JetBrains Mono" font-size="9" font-weight="700" x="338" y="115" direction="ltr">C</text>
+<text fill="#1d4ed8" font-family="Assistant" font-size="10" font-weight="700" x="60" y="30" direction="ltr">— Tree</text>
+<text fill="#dc2626" font-family="Assistant" font-size="10" font-weight="700" x="60" y="45" direction="ltr">- - Back</text>
+<text fill="#9333ea" font-family="Assistant" font-size="10" font-weight="700" x="60" y="60" direction="ltr">- - Cross</text>
 </svg>
 </div>
 <div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> להריץ <bdi dir="ltr">DFS</bdi> ביד, לחשב לכל קודקוד את זמן הגילוי ואת זמן הסיום, ולסווג כל קשת: <bdi dir="ltr">tree, back, forward</bdi> או <bdi dir="ltr">cross</bdi>.</div>
@@ -322,49 +322,50 @@ VISIT(u):
 </defs>
 <!-- Top row: a, b, e -->
 <circle cx="80" cy="60" fill="#fff" r="26" stroke="#1d4ed8" stroke-width="2.5"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="66">a</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="80" y="22">1/12</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="66" direction="ltr">a</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="80" y="22" direction="ltr">1/12</text>
 <circle cx="240" cy="60" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="66">b</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="240" y="22">2/7</text>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="66" direction="ltr">b</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="240" y="22" direction="ltr">2/7</text>
 <circle cx="400" cy="60" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="400" y="66">e</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="400" y="22">3/6</text>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="400" y="66" direction="ltr">e</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="400" y="22" direction="ltr">3/6</text>
 <!-- Bottom row: c, d, f -->
 <circle cx="80" cy="190" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="196">c</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="80" y="232">9/10</text>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="80" y="196" direction="ltr">c</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="80" y="232" direction="ltr">9/10</text>
 <circle cx="240" cy="190" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="196">d</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="240" y="232">8/11</text>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="240" y="196" direction="ltr">d</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="240" y="232" direction="ltr">8/11</text>
 <circle cx="400" cy="190" fill="#fff" r="26" stroke="#475569" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="400" y="196">f</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="400" y="232">4/5</text>
+<text font-family="JetBrains Mono" font-size="18" font-weight="700" text-anchor="middle" x="400" y="196" direction="ltr">f</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="12" font-weight="700" text-anchor="middle" x="400" y="232" direction="ltr">4/5</text>
 <!-- Edges -->
 <!-- a→b -->
 <line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="106" x2="214" y1="60" y2="60"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="160" y="48">T</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="160" y="48" direction="ltr">T</text>
 <!-- b→e -->
 <line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="266" x2="374" y1="60" y2="60"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="320" y="48">T</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="320" y="48" direction="ltr">T</text>
 <!-- e→f -->
 <line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="400" x2="400" y1="86" y2="164"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="412" y="125">T</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="412" y="125" direction="ltr">T</text>
 <!-- f→b (back) -->
 <path d="M 380 175 Q 270 180 245 86" fill="none" marker-end="url(#arrow-dfs)" stroke="#dc2626" stroke-width="2.5"></path>
-<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="330" y="175">B</text>
 <!-- a→d (tree) -->
 <line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="100" x2="220" y1="80" y2="172"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="155" y="135">T</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="155" y="135" direction="ltr">T</text>
 <!-- d→c (tree) -->
 <line marker-end="url(#arrow-dfs)" stroke="#1d4ed8" stroke-width="2.5" x1="214" x2="106" y1="190" y2="190"></line>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="160" y="208">T</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" text-anchor="middle" x="160" y="208" direction="ltr">T</text>
 <!-- d→f (cross) -->
 <line marker-end="url(#arrow-dfs)" stroke="#9333ea" stroke-dasharray="5,3" stroke-width="2.5" x1="266" x2="374" y1="190" y2="190"></line>
-<text fill="#9333ea" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="320" y="208">C</text>
+<text fill="#9333ea" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="320" y="208" direction="ltr">C</text>
 <!-- a→e (forward) -->
 <path d="M 102 42 Q 240 5 378 42" fill="none" marker-end="url(#arrow-dfs)" stroke="#ea580c" stroke-dasharray="5,3" stroke-width="2.5"></path>
-<text fill="#ea580c" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="240" y="13">F</text>
+<text fill="#ea580c" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="192" y="13" direction="ltr">F</text>
+<text class="halo" aria-hidden="true" stroke="#fffefa" stroke-width="7" stroke-linejoin="round" fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="330" y="175" direction="ltr">B</text>
+<text fill="#dc2626" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle" x="330" y="175" direction="ltr">B</text>
 </svg>
 </div>
 <p><strong>קשתות:</strong> \(a\to b, a\to d, a\to e, b\to e, e\to f, f\to b, d\to c, d\to f\)</p>

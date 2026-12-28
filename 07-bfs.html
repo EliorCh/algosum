@@ -175,7 +175,7 @@
 <h1 class="page-title">חיפוש לרוחב (<bdi dir="ltr">BFS</bdi>)</h1>
 <p class="hook">סורקים את הגרף בשכבות: קודם כל השכנים, אחר כך השכנים שלהם.</p><p class="klead"><strong><bdi dir="ltr">BFS</bdi></strong> מבקר קודם בכל הקודקודים במרחק 1 מהמקור, אחר כך במרחק 2, וכן הלאה. לכן הוא מוצא מסלול עם <strong>הכי מעט קשתות</strong> בגרף לא ממושקל. הרבה חידות אפשר לפתור כך: כל מצב הוא קודקוד, וכל צעד הוא קשת.</p>
 <div style="text-align:center; margin: 18px 0 8px;">
-<svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 140" xmlns="http://www.w3.org/2000/svg">
+<svg style="max-width:100%;height:auto;max-width:480px;" viewbox="0 0 480 152" xmlns="http://www.w3.org/2000/svg">
 <!-- Concentric layers showing BFS expansion -->
 <!-- Layer 2 (outermost ring) -->
 <ellipse cx="240" cy="70" fill="#ecfdf5" opacity="0.5" rx="200" ry="55" stroke="#047857" stroke-dasharray="4,3" stroke-width="1.5"></ellipse>
@@ -183,21 +183,21 @@
 <ellipse cx="240" cy="70" fill="#eff6ff" opacity="0.6" rx="120" ry="35" stroke="#1d4ed8" stroke-dasharray="4,3" stroke-width="1.5"></ellipse>
 <!-- Layer 0 (center, source) -->
 <circle cx="240" cy="70" fill="#fef9e7" r="20" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="240" y="76">s</text>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="240" y="76" direction="ltr">s</text>
 <!-- Layer 1 vertices -->
 <circle cx="160" cy="70" fill="#fff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="160" y="74">a</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="160" y="74" direction="ltr">a</text>
 <circle cx="320" cy="70" fill="#fff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="320" y="74">b</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="320" y="74" direction="ltr">b</text>
 <circle cx="240" cy="45" fill="#fff" r="14" stroke="#1d4ed8" stroke-width="2"></circle>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="240" y="49">c</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="10" font-weight="700" text-anchor="middle" x="240" y="49" direction="ltr">c</text>
 <!-- Layer 2 vertices -->
 <circle cx="80" cy="70" fill="#fff" r="13" stroke="#047857" stroke-width="2"></circle>
-<text fill="#047857" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="80" y="74">d</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="80" y="74" direction="ltr">d</text>
 <circle cx="400" cy="70" fill="#fff" r="13" stroke="#047857" stroke-width="2"></circle>
-<text fill="#047857" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="400" y="74">e</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="400" y="74" direction="ltr">e</text>
 <circle cx="240" cy="115" fill="#fff" r="13" stroke="#047857" stroke-width="2"></circle>
-<text fill="#047857" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="240" y="119">f</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" x="240" y="119" direction="ltr">f</text>
 <!-- Tree edges -->
 <line stroke="#475569" stroke-width="1.8" x1="225" x2="173" y1="65" y2="70"></line>
 <line stroke="#475569" stroke-width="1.8" x1="255" x2="307" y1="65" y2="70"></line>
@@ -206,8 +206,8 @@
 <line stroke="#475569" stroke-width="1.8" x1="332" x2="387" y1="70" y2="70"></line>
 <line stroke="#475569" stroke-width="1.8" x1="246" x2="246" y1="84" y2="102"></line>
 <!-- Labels -->
-<text fill="#1d4ed8" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="240" y="20">שכבה 1 (d=1)</text>
-<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="240" y="135">שכבה 2 (d=2)</text>
+<text fill="#1d4ed8" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="178" y="34">שכבה 1 (d=1)</text>
+<text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="240" y="145">שכבה 2 (d=2)</text>
 </svg>
 </div>
 <div class="keypoint"><strong>מה צריך לדעת לעשות:</strong> לקחת בעיה (כדים, חידה או רובוט על לוח) ולתאר אותה כגרף. אז <bdi dir="ltr">BFS</bdi> מוצא את הפתרון עם הכי מעט צעדים.</div>
@@ -269,28 +269,25 @@
 <text fill="#047857" font-family="Assistant" font-size="11" font-weight="700" text-anchor="middle" x="510" y="220">שכבה 2</text>
 <!-- Layer 0: s -->
 <circle cx="240" cy="50" fill="#fef9e7" r="24" stroke="#b45309" stroke-width="2.5"></circle>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="240" y="56">s</text>
-<text fill="#b45309" font-family="JetBrains Mono" font-size="11" x="270" y="56">d=0</text>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="16" font-weight="700" text-anchor="middle" x="240" y="56" direction="ltr">s</text>
+<text fill="#b45309" font-family="JetBrains Mono" font-size="11" x="270" y="56" direction="ltr">d=0</text>
 <!-- Layer 1: a, b, c -->
 <circle cx="120" cy="135" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="120" y="141">a</text>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="148" y="141">d=1</text>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="120" y="141" direction="ltr">a</text>
 <circle cx="240" cy="135" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="240" y="141">b</text>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="268" y="141">d=1</text>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="240" y="141" direction="ltr">b</text>
 <circle cx="360" cy="135" fill="#eff6ff" r="22" stroke="#1d4ed8" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="360" y="141">c</text>
-<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="388" y="141">d=1</text>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="360" y="141" direction="ltr">c</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="388" y="141" direction="ltr">d=1</text>
 <!-- Layer 2: d, e, f -->
 <circle cx="90" cy="220" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="90" y="226">d</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="11" x="118" y="226">d=2</text>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="90" y="226" direction="ltr">d</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="11" x="118" y="226" direction="ltr">d=2</text>
 <circle cx="220" cy="220" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="226">e</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="11" x="248" y="226">d=2</text>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="220" y="226" direction="ltr">e</text>
 <circle cx="370" cy="220" fill="#ecfdf5" r="22" stroke="#047857" stroke-width="2"></circle>
-<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="226">f</text>
-<text fill="#047857" font-family="JetBrains Mono" font-size="11" x="398" y="226">d=2</text>
+<text font-family="JetBrains Mono" font-size="14" font-weight="700" text-anchor="middle" x="370" y="226" direction="ltr">f</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="11" x="398" y="226" direction="ltr">d=2</text>
 <!-- Tree edges (solid black) -->
 <line stroke="#1d4ed8" stroke-width="2.5" x1="223" x2="135" y1="65" y2="120"></line>
 <line stroke="#1d4ed8" stroke-width="2.5" x1="240" x2="240" y1="74" y2="113"></line>
@@ -303,6 +300,12 @@
 <line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="142" x2="218" y1="135" y2="135"></line>
 <line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="262" x2="338" y1="135" y2="135"></line>
 <line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1.5" x1="242" x2="348" y1="220" y2="220"></line>
+<text class="halo" aria-hidden="true" stroke="#fffefa" stroke-width="7" stroke-linejoin="round" fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="148" y="141" direction="ltr">d=1</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="148" y="141" direction="ltr">d=1</text>
+<text class="halo" aria-hidden="true" stroke="#fffefa" stroke-width="7" stroke-linejoin="round" fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="268" y="141" direction="ltr">d=1</text>
+<text fill="#1d4ed8" font-family="JetBrains Mono" font-size="11" x="268" y="141" direction="ltr">d=1</text>
+<text class="halo" aria-hidden="true" stroke="#fffefa" stroke-width="7" stroke-linejoin="round" fill="#047857" font-family="JetBrains Mono" font-size="11" x="248" y="226" direction="ltr">d=2</text>
+<text fill="#047857" font-family="JetBrains Mono" font-size="11" x="248" y="226" direction="ltr">d=2</text>
 </svg>
 </div>
 <p><strong>סדר התור (FIFO):</strong></p>
